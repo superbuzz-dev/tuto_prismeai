@@ -1,0 +1,15 @@
+slug: uc2-signalement-lire
+name: UC2/Données/Lire un signalement
+description: >-
+  Couche données (variante A, app Collection « Signalements ») : renvoie le signalement dont le numéro
+  est donné, ou rien s'il n'existe pas. Interne : pas de webhook.
+arguments:
+  numero:
+    type: string
+do:
+  - Signalements.find:
+      query:
+        numero: '{{numero}}'
+      options: { limit: 1 }
+      output: resultats
+output: '{{resultats[0]}}'

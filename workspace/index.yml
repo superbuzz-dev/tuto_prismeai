@@ -2,11 +2,22 @@
 # Le nom vient de config/<env>.yml ; ici : la configuration commune à tous les environnements.
 #
 # config.value est lu dans les automations avec {{config.<clé>}}.
-# Les secrets n'y apparaissent QUE sous forme de référence {{secret.<nom>}} : la valeur est
-# envoyée dans le coffre du workspace par scripts/deploy.py (depuis .env), jamais écrite ici.
+# Secrets : la valeur va dans le coffre du workspace (scripts/deploy.py, depuis .env) ; ici on ne
+# met qu'une RÉFÉRENCE '{{secret.<nom>}}', résolue à l'exécution (l'API de config renvoie la référence,
+# pas la valeur). Vérifié : dans une automation, {{secret.x}} n'est PAS résolu dans set, conditions
+# ni paramètres Custom Code ; {{config.x}} pointant vers le secret l'est.
 #
-# deploy.py ajoute lui-même config.value.deployedAgents (ids des agents déployés, par UC).
+# Écrits par le code, pas ici : deployedAgents (scripts/deploy.py, ids des agents par UC),
+# knowledgeBases (pipeline RAG, ids des bases par UC).
 config:
   value:
     ville: Marseille
-    webhookSigningKey: '{{secret.webhookSigningKey}}'
+    webhookApiKey: '{{secret.webhookApiKey}}'   # clé exigée par les webhooks des UCs (en-tête x-api-key)
+    signalement:
+      delaiRelanceJours: 7        # uc2-relance-retards : un signalement « nouveau » plus vieux est relancé
+      services:                   # type de signalement → service destinataire
+        voirie: Direction de la voirie
+        eclairage: Direction de l'éclairage public
+        proprete: Direction de la propreté urbaine
+        mobilier: Direction de l'espace public
+        autre: Allô Mairie

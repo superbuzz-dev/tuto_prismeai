@@ -1,0 +1,65 @@
+# Custom Code : fonctions Python appelées par les automations (Custom Code.run function).
+# Le code est le CORPS de la fonction : les paramètres déclarés y sont des variables, `return` renvoie
+# le résultat dans `output`. Bibliothèque standard seulement (ce que la plateforme autorise).
+slug: Custom Code
+appSlug: Custom Code
+config:
+  functions:
+
+    # UC2 (M6) — valide et qualifie un signalement reçu par le webhook public.
+    # Tout ce qui vient de l'habitant est contrôlé ici, AVANT l'enregistrement.
+    qualifier_signalement:
+      language: python
+      parameters:
+        categorie: { type: string, description: "voirie | eclairage | proprete | mobilier | autre" }
+        adresse: { type: string }
+        description: { type: string }
+        services: { type: object, description: "type -> service destinataire (config.signalement.services)" }
+      code: |
+        import re
+        import secrets
+        from datetime import datetime, timezone
+
+        TYPES = ("voirie", "eclairage", "proprete", "mobilier", "autre")
+        BASE = {"voirie": 2, "eclairage": 2, "proprete": 1, "mobilier": 1, "autre": 1}
+        DANGER = ("danger", "accident", "bless", "enfant", "école", "ecole", "profond",
+                  "câble", "cable", "fil électrique", "inond", "effondr", "chute", "feu")
+
+        erreurs = []
+        t = (categorie or "").strip().lower()
+        if t not in TYPES:
+            erreurs.append("type inconnu (voirie, eclairage, proprete, mobilier ou autre)")
+        adr = " ".join(str(adresse or "").split())
+        if not 5 <= len(adr) <= 200:
+            erreurs.append("adresse manquante ou trop longue (5 à 200 caractères)")
+        desc = " ".join(str(description or "").split())
+        if not 5 <= len(desc) <= 1000:
+            erreurs.append("description manquante ou trop longue (5 à 1000 caractères)")
+
+        # arrondissement : code postal 13001…13016, ou « 6e », « 1er », « 12ème »
+        arrondissement = None
+        m = re.search(r"\b130(0[1-9]|1[0-6])\b", adr)
+        if m:
+            arrondissement = int(m.group(1))
+        else:
+            m = re.search(r"\b(1[0-6]|[1-9])\s*(?:e|er|ème|eme)\b", adr, re.IGNORECASE)
+            if m:
+                arrondissement = int(m.group(1))
+
+        texte = (desc + " " + adr).lower()
+        danger = any(mot in texte for mot in DANGER)
+        priorite = BASE.get(t, 1) + (2 if danger else 0)
+
+        services = services or {}
+        return {
+            "valide": not erreurs,
+            "erreurs": erreurs,
+            "numero": "SIG-" + datetime.now(timezone.utc).strftime("%Y%m%d") + "-" + secrets.token_hex(3).upper(),
+            "type": t,
+            "adresse": adr,
+            "description": desc,
+            "arrondissement": arrondissement,
+            "danger": danger,
+            "priorite": priorite,
+            "service": services.get(t) or services.get("autre") or "Allô Mairie",
+        }

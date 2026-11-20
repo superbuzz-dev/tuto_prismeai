@@ -37,3 +37,33 @@ def output_text(response: dict[str, Any]) -> str:
 def context_id(response: dict[str, Any]) -> str | None:
     """Identifiant de la conversation, à renvoyer pour continuer le fil."""
     return (response.get("task") or response).get("contextId")
+
+
+# ---------- Approbation humaine (tool_permissions : always_ask) ----------
+
+def en_attente(response: dict[str, Any]) -> dict[str, Any] | None:
+    """Appel d'outil en attente d'approbation, sinon None.
+
+    La tâche est alors à l'état « input-required » et porte pendingApproval :
+    {"toolName", "toolCallId", "arguments" (JSON en texte), "policy"}.
+    """
+    task = response.get("task") or response
+    if (task.get("status") or {}).get("state") != "input-required":
+        return None
+    return task.get("pendingApproval")
+
+
+def repondre_approbation(client: PrismeAI, agent_id: str, response: dict[str, Any], approuve: bool) -> dict[str, Any]:
+    """Approuve (ou refuse) l'appel en attente, comme le bouton du chat.
+
+    On répond À LA TÂCHE en pause (taskId + contextId) par une partie de données
+    {"approved": …, "toolCallId": …}. tasks.resolve est réservé aux approbateurs désignés (approvers).
+    """
+    task = response.get("task") or response
+    attente = en_attente(response)
+    if attente is None:
+        raise ValueError("aucun appel d'outil en attente d'approbation")
+    message = {"role": "user", "contextId": task["contextId"], "taskId": task["id"],
+               "parts": [{"data": {"approved": approuve, "toolCallId": attente["toolCallId"]},
+                          "mediaType": "application/json"}]}
+    return client.agents.messages.send(agent_id, message=message)

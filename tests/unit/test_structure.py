@@ -25,7 +25,8 @@ def test_index_sans_secret_en_clair():
 def test_chaque_uc_configure_a_un_agent_complet():
     for conf_file in CONFIGS:
         conf = yaml.safe_load(conf_file.read_text(encoding="utf-8"))
-        ctx = {"models": conf["models"], "webhooks": "https://x/webhooks", "workspace_id": "x", "api_url": "https://x/v2"}
+        ctx = {"models": conf["models"], "webhooks": "https://x/webhooks", "workspace_id": "x", "api_url": "https://x/v2",
+               "secrets": {nom: "x" for nom in conf.get("secrets", [])}}
         for uc in conf["ucs"]:
             d = agents.load(ROOT / "ucs" / uc / "agent", ctx)    # rend aussi les {{ }} : clé inconnue = échec
             for champ in ("name", "description", "profile", "model", "instructions"):
@@ -34,3 +35,20 @@ def test_chaque_uc_configure_a_un_agent_complet():
 
 def test_noms_d_outils_valides():
     assert agents.tool_name("Marseille - Démarches usagers") == "marseille_demarches_usagers"
+
+
+def test_pas_de_cle_booleenne_yaml():
+    """YAML 1.1 lit on / off / yes / no comme des booléens : `on:` d'un repeat devient `true:`
+    et la boucle ne s'exécute jamais, sans erreur. Écrire 'on': entre guillemets."""
+    def cles(o, chemin=""):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                assert not isinstance(k, bool), f"clé booléenne {k!r} sous {chemin or '/'} (mettre la clé entre guillemets)"
+                yield from cles(v, f"{chemin}/{k}")
+        elif isinstance(o, list):
+            for i, v in enumerate(o):
+                yield from cles(v, f"{chemin}[{i}]")
+        yield chemin
+    d = load_definition()
+    for auto in d.automations + d.imports:
+        list(cles(auto, auto["slug"]))

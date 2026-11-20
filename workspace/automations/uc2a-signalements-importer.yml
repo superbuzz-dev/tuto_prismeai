@@ -1,0 +1,44 @@
+slug: uc2a-signalements-importer
+name: UC2/Variante A/Importer des signalements
+description: >-
+  Variante A (M7 / M14) : insère un lot de signalements dans l'app Collection « Signalements »
+  (insert en boucle : l'app Collection d'Alten n'a pas insertMany). Webhook protégé par la clé x-api-key ; 500 lignes maximum par appel.
+  Réponse : 200 {inseres} | 400 | 401.
+arguments:
+  body:
+    type: object
+    properties:
+      records: { type: array }
+  headers:
+    type: object
+when:
+  endpoint: true
+do:
+  - conditions:
+      '!{{config.webhookApiKey}} or !{{headers["x-api-key"]}} or {{headers["x-api-key"]}} != {{config.webhookApiKey}}':
+        - set:
+            name: $http
+            value: { status: 401 }
+        - set:
+            name: reponse
+            value: { erreur: NonAutorise }
+      '!isArray({{body.records}}) or {{body.records.length}} == 0 or {{body.records.length}} > 500':
+        - set:
+            name: $http
+            value: { status: 400 }
+        - set:
+            name: reponse
+            value: { erreur: LotInvalide, message: "records : tableau de 1 à 500 signalements." }
+      default:
+        - repeat:
+            'on': '{{body.records}}'
+            batch:
+              size: 10                 # 10 insertions en parallèle
+            do:
+              - Signalements.insert:
+                  data: '{{item}}'
+        - set:
+            name: reponse
+            value:
+              inseres: '{{body.records.length}}'
+output: '{{reponse}}'

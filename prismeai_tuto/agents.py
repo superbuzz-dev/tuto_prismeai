@@ -5,7 +5,8 @@ plus des sections propres au tuto, retirées avant l'envoi et traduites en outil
 
     publish: true                 publier après création / mise à jour
     knowledge_bases: [...]        un outil file_search par base, désignée par sa clé (id lu dans `kbs`)
-    functions: [...]              un outil function par webhook (url, parameters = JSON Schema)
+    functions: [...]              un outil function par webhook (url, parameters = JSON Schema,
+                                  headers optionnels : ex. x-api-key: "{{ secrets.webhookApiKey }}")
     mcp_servers: [...]            un outil mcp par serveur
     sub_agents: [uc1-demarches]   orchestrateur : sous-agents désignés par leur UC (id lu dans `deployed`)
 
@@ -51,8 +52,11 @@ def _desired_tools(d: dict, kbs: dict) -> list[dict]:
         tools.append(dict(type="file_search", name=kb["tool_name"], description=kb["description"],
                           vector_store_id=kbs[kb["base"]], max_num_results=kb.get("max_num_results", 5)))
     for fn in d.get("functions", []):
-        tools.append(dict(type="function", name=fn["name"], description=fn["description"],
-                          url=fn["url"], parameters=fn["parameters"]))
+        tool = dict(type="function", name=fn["name"], description=fn["description"],
+                    url=fn["url"], parameters=fn["parameters"])
+        if fn.get("headers"):
+            tool["headers"] = fn["headers"]
+        tools.append(tool)
     for srv in d.get("mcp_servers", []):
         tools.append(dict(type="mcp", **srv))
     return tools
@@ -93,8 +97,11 @@ def deploy(client: PrismeAI, d: dict, agent_id: str | None, deployed: dict, kbs:
     agent = client.agents.update(existant["id"], **payload) if existant else client.agents.create(**payload)
     log(f"  agent {verbe} : {d['name']} ({agent['id']})")
 
-    if not existant and on_created:
-        on_created(agent["id"])          # id enregistré AVANT la suite : une erreur ne crée pas de doublon
+    if not existant:
+        if on_created:
+            on_created(agent["id"])      # id enregistré AVANT la suite : une erreur ne crée pas de doublon
+        # create ignore guardrails et tool_permissions (vérifié sur Alten) : on les repasse en update
+        agent = client.agents.update(agent["id"], **payload)
 
     # Outils gérés par agent.yml : on supprime ceux en place, puis on (re)crée la cible.
     # Les outils « system » ajoutés par la plateforme (memory…) ne sont pas touchés.
@@ -104,6 +111,12 @@ def deploy(client: PrismeAI, d: dict, agent_id: str | None, deployed: dict, kbs:
     for t in voulus:
         client.tools.create(agent["id"], **t)
         log(f"  outil {t['type']} : {t['name']}")
+
+    # Permissions d'outils (HITL) : relues sur le brouillon, comme les garde-fous
+    for regle in (d.get("tool_permissions") or {}).get("tools", []):
+        lues = {(r.get("tool"), r.get("policy")) for r in ((agent.get("tool_permissions") or {}).get("tools") or [])}
+        ok = (regle["tool"], regle["policy"]) in lues
+        log(f"  permission {regle['tool']} = {regle['policy']} : {'✓ active' if ok else '✗ NON prise en compte'}")
 
     # Garde-fous : vérifiés sur la réponse de create / update (= le brouillon).
     # agents.get renvoie la version PUBLIÉE : avant publish, elle n'a pas encore nos changements.
