@@ -35,6 +35,7 @@ config/<env>.yml     réglages par environnement : nom du workspace, modèles, s
 prismeai_tuto/       bibliothèque commune (connexion, workspace, agents, conversation, gabarits)
 workspace/           le workspace au format de la plateforme (index.yml, imports/, automations/)
 ucs/<uc>/agent/      un agent par UC : agent.yml (réglages, outils, garde-fous) + AGENT.md (prompt)
+ucs/<uc>/<uc>.md     fiche de l'UC : composants, garde-fous, scripts, commandes de déploiement
 ucs/uc1-demarches/rag/       sources.yml (registre : URL, date, sha256), raw/ (8 originaux), rag.yml,
                              data_model.yml, eval/questions.jsonl ; build/ régénérable (ignoré par git)
 ucs/uc1-demarches/pipeline/  convert → chunk → enrich → build → upload → check (ingest.py), search, eval
