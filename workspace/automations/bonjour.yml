@@ -1,0 +1,29 @@
+# M2 — première automatisation du workspace : déclencheur, instructions, résultat.
+slug: bonjour
+name: Bonjour
+description: Souhaite la bienvenue à la personne passée en paramètre (lit la configuration du workspace)
+when:
+  endpoint: true            # webhook : POST <api>/workspaces/<id>/webhooks/bonjour  {"prenom": "Alice"}
+arguments:                  # champs proposés par le bouton « Exécuter » du Studio
+  prenom:
+    type: string
+    title: Prénom
+do:
+  # Bouton Exécuter -> {{prenom}} ; webhook -> {{body.prenom}}
+  - conditions:
+      '{{prenom}}':
+        - set:
+            name: nom
+            value: '{{prenom}}'
+      '{{body.prenom}}':
+        - set:
+            name: nom
+            value: '{{body.prenom}}'
+      default:
+        - set:
+            name: nom
+            value: inconnu
+  - set:
+      name: message
+      value: 'Bonjour {{nom}}, bienvenue sur les services de la Ville de {{config.ville}} !'
+output: '{{message}}'

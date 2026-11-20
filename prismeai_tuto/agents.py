@@ -1,0 +1,116 @@
+"""Déploiement déclaratif d'un agent : ucs/<uc>/agent/agent.yml + AGENT.md → Agent Factory.
+
+agent.yml = champs de l'agent (name, description, profile, model, guardrails…) envoyés tels quels,
+plus des sections propres au tuto, retirées avant l'envoi et traduites en outils :
+
+    publish: true                 publier après création / mise à jour
+    knowledge_bases: [...]        un outil file_search par base (retrouvée par son nom)
+    functions: [...]              un outil function par webhook (url, parameters = JSON Schema)
+    mcp_servers: [...]            un outil mcp par serveur
+    sub_agents: [uc1-demarches]   orchestrateur : sous-agents désignés par leur UC (id lu dans `deployed`)
+
+Identité : l'agent est retrouvé par l'id enregistré dans `deployed` (config du workspace),
+JAMAIS par son nom : un agent homonyme créé à la main ou par un ancien tuto n'est pas touché.
+
+Outils : réconciliation complète. Les outils de l'agent sont ceux de agent.yml, et seulement eux
+(un outil ajouté à la main dans la console est supprimé au déploiement suivant : le code fait foi).
+"""
+import re
+import unicodedata
+from pathlib import Path
+
+import yaml
+from prismeai import PrismeAI
+from prismeai._exceptions import NotFoundError
+
+from .templating import render
+
+SECTIONS_TUTO = ("publish", "knowledge_bases", "functions", "mcp_servers", "sub_agents", "access")
+TYPES_GERES = {"file_search", "function", "mcp"}   # types d'outils pilotés par agent.yml
+
+
+def tool_name(name: str) -> str:
+    """« Marseille - Démarches » -> « marseille_demarches » (format exigé : ^[a-zA-Z0-9_-]+$)."""
+    ascii_name = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", "_", ascii_name.lower()).strip("_")
+
+
+def load(agent_dir: Path, ctx: dict) -> dict:
+    """Lit et rend agent.yml ({{ ... }} remplacés), ajoute AGENT.md comme instructions."""
+    d = render(yaml.safe_load((agent_dir / "agent.yml").read_text(encoding="utf-8")), ctx)
+    d["instructions"] = (agent_dir / "AGENT.md").read_text(encoding="utf-8")
+    return d
+
+
+def _desired_tools(client: PrismeAI, d: dict, deployed: dict) -> list[dict]:
+    tools = []
+    for kb in d.get("knowledge_bases", []):
+        base = next((b for b in client.knowledge_bases.list(name=kb["base"], limit=50) if b["name"] == kb["base"]), None)
+        if base is None:
+            raise RuntimeError(f"Base Knowledges introuvable : {kb['base']} (la construire d'abord)")
+        tools.append(dict(type="file_search", name=kb["tool_name"], description=kb["description"],
+                          vector_store_id=base["id"], max_num_results=kb.get("max_num_results", 5)))
+    for fn in d.get("functions", []):
+        tools.append(dict(type="function", name=fn["name"], description=fn["description"],
+                          url=fn["url"], parameters=fn["parameters"]))
+    for srv in d.get("mcp_servers", []):
+        tools.append(dict(type="mcp", **srv))
+    return tools
+
+
+def _sub_agents(client: PrismeAI, ucs: list[str], deployed: dict) -> list[dict]:
+    subs = []
+    for uc in ucs:
+        if uc not in deployed:
+            raise RuntimeError(f"Sous-agent {uc} pas encore déployé (le déployer avant l'orchestrateur)")
+        a = client.agents.get(deployed[uc])
+        subs.append({"agent_id": a["id"], "name": tool_name(a["name"]), "description": a.get("description")})
+    return subs
+
+
+def deploy(client: PrismeAI, d: dict, agent_id: str | None, deployed: dict, dry_run=False, log=print,
+           on_created=None) -> str | None:
+    """Crée ou met à jour l'agent, réconcilie ses outils, publie si demandé. Renvoie son id.
+
+    on_created(id) est appelé juste après une création, pour enregistrer l'id avant toute autre étape.
+    """
+    payload = {k: v for k, v in d.items() if k not in SECTIONS_TUTO}
+    if "sub_agents" in d:
+        payload["sub_agents"] = _sub_agents(client, d["sub_agents"], deployed)
+
+    existant = None
+    if agent_id:
+        try:
+            existant = client.agents.get(agent_id)
+        except NotFoundError:
+            log(f"  agent {agent_id} introuvable (supprimé ?) : il sera recréé")
+    verbe = "mis à jour" if existant else "créé"
+    if dry_run:
+        log(f"  (simulation) agent {verbe} : {d['name']}")
+        return agent_id
+    agent = client.agents.update(existant["id"], **payload) if existant else client.agents.create(**payload)
+    log(f"  agent {verbe} : {d['name']} ({agent['id']})")
+
+    if not existant and on_created:
+        on_created(agent["id"])          # id enregistré AVANT la suite : une erreur ne crée pas de doublon
+
+    # Outils gérés par agent.yml : on supprime ceux en place, puis on (re)crée la cible.
+    # Les outils « system » ajoutés par la plateforme (memory…) ne sont pas touchés.
+    voulus = _desired_tools(client, d, deployed)
+    for old in list(client.tools.list(agent["id"])):   # liste figée avant de supprimer
+        if old.get("type") in TYPES_GERES and old.get("id"):
+            client.tools.delete(agent["id"], old["id"])
+    for t in voulus:
+        client.tools.create(agent["id"], **t)
+        log(f"  outil {t['type']} : {t['name']}")
+
+    # Garde-fous : relus pour vérifier que la plateforme les a acceptés
+    lu = client.agents.get(agent["id"])
+    actifs = {g.get("id") for g in (lu.get("guardrails") or [])}
+    for g in d.get("guardrails", []):
+        log(f"  garde-fou {g['id']} : {'✓ actif' if g['id'] in actifs else '✗ NON pris en compte'}")
+
+    if d.get("publish"):
+        client.agents.publish(agent["id"])
+        log("  publié")
+    return agent["id"]

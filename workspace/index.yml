@@ -1,0 +1,12 @@
+# Workspace « Marseille - Services » : conteneur unique de tous les cas d'usage.
+# Le nom vient de config/<env>.yml ; ici : la configuration commune à tous les environnements.
+#
+# config.value est lu dans les automations avec {{config.<clé>}}.
+# Les secrets n'y apparaissent QUE sous forme de référence {{secret.<nom>}} : la valeur est
+# envoyée dans le coffre du workspace par scripts/deploy.py (depuis .env), jamais écrite ici.
+#
+# deploy.py ajoute lui-même config.value.deployedAgents (ids des agents déployés, par UC).
+config:
+  value:
+    ville: Marseille
+    webhookSigningKey: '{{secret.webhookSigningKey}}'
