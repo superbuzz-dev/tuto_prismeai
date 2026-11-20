@@ -1,0 +1,65 @@
+# Registre des documents sources du RAG « Démarches usagers » (UC1).
+#
+# Un document n'entre dans le RAG que s'il est listé ici avec son empreinte :
+# convert.py refuse un fichier de raw/ absent du registre ou dont le sha256 a changé
+# (document remplacé sans mise à jour du registre = version non tracée).
+#
+#   fichier   nom dans raw/ : <doc_type>__<sujet>__v<version>__<date_effet>.<ext>
+#   url       page d'origine ; elle est citée à l'usager comme source (source_uri)
+#   publie_sur  pour un PDF dont l'URL directe n'est pas connue : la page qui le publie
+#   recupere  date de téléchargement
+#   sha256    empreinte du fichier (sha256sum raw/<fichier>)
+#
+# Mise à jour d'un document : nouveau fichier (version / date dans le nom), nouvelle entrée,
+# l'ancienne entrée passe en « retire: <date> » ; puis pipeline/ingest.py.
+
+documents:
+  - fichier: fiche_demarche__acte-etat-civil__v1__2026-11-18.html
+    titre: Demande d'acte d'état civil
+    url: https://mes-demarches.marseille.fr/famille/demande-dacte-detat-civil/
+    recupere: 2026-11-18
+    sha256: 3c34390caf914afecf5622ef3c5d1f6de2315d5ffe450c45bf68581e6bb1a417
+
+  - fichier: fiche_demarche__cni-passeport__v1__2026-11-18.html
+    titre: Faire une demande de passeport ou de carte d'identité
+    url: https://mes-demarches.marseille.fr/citoyennete/faire-une-demande-de-passeport-ou-de-carte-didentite/
+    recupere: 2026-11-18
+    sha256: 07c8a31eca6623016bbf98dc0e8f2376ccc15b9e2cca7783e6d4780b57f6b43f
+
+  - fichier: fiche_demarche__elections-comment-voter__v1__2026-11-18.html
+    titre: Élections, comment voter ?
+    url: https://mes-demarches.marseille.fr/citoyennete/elections-comment-voter/
+    recupere: 2026-11-18
+    sha256: b7d8faf4c9966125e180b3944cc7723f9e3c919d89c2bfda55299c5990b4c2e5
+
+  - fichier: fiche_demarche__ecoles__v1__2026-11-18.html
+    titre: Informations pratiques sur les écoles
+    url: https://superminot.marseille.fr/familles/fr/p/130/informations-pratiques-sur-les-ecoles.xhtml
+    recupere: 2026-11-18
+    sha256: 1477df9d0734b1e0f23bc323c54065e5f45d1a0d25eb5220a2c41e98468179ab
+
+  - fichier: fiche_demarche__cantines__v1__2026-11-18.html
+    titre: Informations pratiques sur les cantines
+    url: https://superminot.marseille.fr/familles/fr/p/131/informations-pratiques-sur-les-cantines.xhtml
+    recupere: 2026-11-18
+    sha256: 85503349ab9538680f12340c4443331176b4c81070e820b1197382ac5ecdcc99
+
+  - fichier: fiche_demarche__periscolaire__v1__2026-11-18.html
+    titre: Informations pratiques sur le périscolaire
+    url: https://superminot.marseille.fr/familles/fr/p/132/informations-pratiques-sur-le-periscolaire.xhtml
+    recupere: 2026-11-18
+    sha256: fcea013ebff2cef75989cf31c1e52df2639cea7b2a8617abfdb9f0f45ae9f9b2
+
+  - fichier: faq__subventions-associations__v2026__2026-01-01.pdf
+    titre: Foire aux questions — Portail des aides, campagne de subvention 2026
+    url: null                                   # URL directe du PDF à compléter
+    publie_sur: https://subventions.marseille.fr
+    recupere: 2026-11-18
+    sha256: c01665cb56460e9158c73dae09083d8417c9800a246bf7e6d646d62d32012a2f
+
+  - fichier: reglement_aide__pause-fraicheur__v2026__2026-01-01.pdf
+    titre: Règlement de l'appel à projet « Réseau Pause Fraîcheur »
+    url: null                                   # URL directe du PDF à compléter
+    publie_sur: https://www.marseille.fr/appels-a-projets-de-la-ville-de-marseille
+    recupere: 2026-11-18
+    sha256: f4f334b90f16d4ab60c59f86dfb3441e64ae787b448973f0508c9010344d298d

@@ -11,7 +11,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-rag = ["markitdown>=0.1", "beautifulsoup4>=4.12", "tiktoken>=0.7"]   # UC1 : chaîne RAG
+rag = ["markitdown[pdf]", "beautifulsoup4>=4.12", "tiktoken>=0.7"]   # UC1 : chaîne RAG
 mcp = ["mcp>=2.3"]                                                    # clients / serveurs MCP
 dev = ["pytest>=8"]
 

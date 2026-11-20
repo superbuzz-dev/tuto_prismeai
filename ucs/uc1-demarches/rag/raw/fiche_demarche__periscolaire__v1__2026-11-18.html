@@ -1,0 +1,3185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head id="j_idt2">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+        <meta name="viewport" content="user-scalable=no, width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+        <meta name="apple-mobile-web-app-capable" content="yes" /><link type="text/css" rel="stylesheet" href="/familles/javax.faces.resource/theme.css.xhtml?ln=primefaces-bootstrap" /><link type="text/css" rel="stylesheet" href="/familles/javax.faces.resource/font-awesome/5.14.0/css/all.min-jsf.css.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9?ln=webjars" /><link type="text/css" rel="stylesheet" href="/familles/javax.faces.resource/font-awesome/5.14.0/css/v4-shims.min-jsf.css.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9?ln=webjars" /><link type="text/css" rel="stylesheet" href="/familles/javax.faces.resource/components.css.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9?ln=primefaces&amp;v=6.1" /><script type="text/javascript" src="/familles/javax.faces.resource/jquery/jquery.js.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9?ln=primefaces&amp;v=6.1"></script><script type="text/javascript" src="/familles/javax.faces.resource/core.js.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9?ln=primefaces&amp;v=6.1"></script><script type="text/javascript" src="/familles/javax.faces.resource/components.js.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9?ln=primefaces&amp;v=6.1"></script><script type="text/javascript" src="/familles/javax.faces.resource/jquery/jquery-plugins.js.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9?ln=primefaces&amp;v=6.1"></script><script type="text/javascript">if(window.PrimeFaces){PrimeFaces.settings.locale='fr';}</script>
+		<meta name="description" />
+		<meta name="keywords" />
+
+    <title>Informations pratiques sur le périscolaire</title><link href="/maelisportail/custom-data/cms/media/favicon/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180" />
+<link href="/maelisportail/custom-data/cms/media/favicon/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png" />
+<link href="/maelisportail/custom-data/cms/media/favicon/favicon-16x16.png" rel="icon" sizes="16x16" type="image/png" />
+<link href="/maelisportail/custom-data/cms/media/favicon/site.webmanifest" rel="manifest" />
+<link color="#5bbad5" href="/maelisportail/custom-data/cms/media/favicon/safari-pinned-tab.svg" rel="mask-icon" />
+<link href="/maelisportail/custom-data/cms/media/favicon/favicon.ico" rel="shortcut icon" /><meta name="msapplication-TileColor" content="#da532c"><meta name="msapplication-config" content="/maelisportail/custom-data/cms/media/favicon/browserconfig.xml"><meta name="theme-color" content="#ffffff">
+    
+    <link rel="stylesheet" href="/familles/view/custom/css/style_public.css" />
+
+    
+	
+    
+    <link rel="stylesheet" href="/familles/view/custom/script/bootstrap/3.3.6/css/bootstrap-custom.min.css" />
+		<style>
+			/* Custom styles */
+    		/*gestion responsive des preinscriptions*/
+@media only screen and (max-width: 650px){
+  th.registration-activity-presence-days {
+    font-size: 0;
+}
+
+th.registration-activity-presence-days::after {
+    content: "";
+    font-size: initial;
+}
+  input.align-center.mae-required.hasDatepicker {
+    display: inline-block;
+  }
+  .school2 .registration .step-activities table.activity-choices > tbody > tr > td {
+    padding: .5em;
+    line-height: 2em;
+    vertical-align: top;
+    display: inline-grid;
+  }
+  .school2 .registration .step-activities .activity-presences td {
+  padding-right:0em!important;
+  }
+  .school2 .registration .step-schoolCafeteria .school-cafeteria-calendar label.week-day {
+  font-weight: bold;
+  display: inline-grid;
+  padding-left: 2px;
+}
+.school2 .registration .step-schoolCafeteria .school-cafeteria-calendar td {
+  padding-left: 0em;
+  padding-right: .5em;
+  text-align: center;
+}
+}
+/* date picker*/
+.ui-datepicker-prev:hover,
+.ui-datepicker-next:hover {
+  background-color: transparent !important;
+  border: none !important;
+}
+
+
+.ui-datepicker-prev span,
+.ui-datepicker-next span {
+  filter: brightness(0) invert(1);
+
+}
+
+
+
+
+/*supprimer l'espace sur le planning de réservation entre l'activité et les jours--Axel 20/05/25*/
+.unit-label {
+    display: revert;
+    width: 12em;
+    max-width: 25em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: middle;
+}
+/*MASQUER PAYEUR PERISCO*/
+th.activity-paymentModalities,td.activity-paymentModalities{display:none!important;}
+/*FONTS*/
+@font-face {
+    font-family: Orkney;
+    src: url(/maelisportail/custom-data/cms/media/font/Orkney_Regular.woff);
+  }
+  html,
+  body,
+  div,
+  span,
+  applet,
+  object,
+  iframe,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  p,
+  blockquote,
+  pre,
+  a,
+  abbr,
+  acronym,
+  address,
+  big,
+  cite,
+  code,
+  del,
+  dfn,
+  em,
+  img,
+  ins,
+  kbd,
+  q,
+  s,
+  samp,
+  small,
+  strike,
+  strong,
+  sub,
+  sup,
+  tt,
+  var,
+  b,
+  u,
+  i,
+  center,
+  dl,
+  dt,
+  dd,
+  ol,
+  ul,
+  li,
+  fieldset,
+  form,
+  label,
+  legend,
+  table,
+  caption,
+  tbody,
+  tfoot,
+  thead,
+  tr,
+  th,
+  td,
+  article,
+  aside,
+  canvas,
+  details,
+  embed,
+  figure,
+  figcaption,
+  footer,
+  header,
+  hgroup,
+  menu,
+  nav,
+  output,
+  ruby,
+  section,
+  summary,
+  time,
+  mark,
+  audio,
+  video {font-family: 'Orkney' !important;}
+
+.glyphicon {
+  font-family: "Glyphicons Halfings" !important;
+}
+.fa, .far, .fas{
+  font-family: "Font awesome 5 Free" !important;
+}
+/*Centrage des checkbox sur le calendrier v2*/
+.person-schedule {
+  left: -9px;
+  position relative;
+}
+
+/*Changement de couleur du texte du bouton "aujourd'hui"*/
+.ui-button-text.ui-c{
+  color: black;
+}
+/*Position à gauch des rérimes alim.*/
+.school2 .radio-choice {
+  height: 2em;
+  line-height: 2em;
+  position: relative;
+  text-align: left;
+}
+
+  /*JUSTIFIER TEXTES*/
+  .container, .container-fluid {
+     text-align:justify;
+  }
+  div.template-vertical-menu{
+     text-align:left;
+  }
+  /*BANNER*/
+  #template-banner img, {max-width:85%!important}
+
+  /*NOMS FICHIERS*/
+  div.label.label-default.spec-form-reference {
+  display:none;
+  }
+
+/*LABEL JOUR ACTIVITÉ*/
+.person-schedule div.activity-schedule-act-label{
+display:none;
+}
+
+  /*CALL TO ACTION*/
+  input.linkButton {
+      max-width: 250px;
+      padding:15px!important;
+      color:#FFF!important;
+  }
+  .linkButton.btn.btn-back {
+      color:#FFF!important;
+  }
+
+/*IMAGES ENFANTS*/
+#maelisportail-content .img-responsive{
+    max-width:40px;
+}
+/* #spec-iframe-24 div.row {
+    display: flex;
+    align-items: center;
+} */
+
+  /*WARNING*/
+  #helpDiv {
+     background:none !important;
+  }
+
+  /*ACTUS HP*/
+  div.actus_content-item.education{
+      -webkit-box-shadow: 0 0 8px 0 #d2d2d2;
+      box-shadow: 0 0 8px 0 #d2d2d2;
+      -webkit-transition: all .3s ease;
+      transition: all .3s ease;
+      color:#000;
+      margin:10px;
+  }
+  div.actus_content-item.education div.content {
+      padding: 1.25rem;
+      position: relative;
+      /*display: flex;*/
+      display:block;
+      flex-wrap: wrap;
+     align-items: end;
+     min-height: 180px;
+  }
+  div.actus_content-item.education div.content div.content_title div.field-content {
+      margin-bottom: 0.625rem;
+      text-transform: uppercase;
+      color:#fb8c00;
+      font-weight: 800 !important;
+  }
+  div.actus_content-item.education div.content p.content_desc a{
+      margin-bottom: 0.8125rem;
+      font-size: 1rem;
+      font-family: "Orkney",sans-serif;
+      display: block;
+      outline: none;
+      line-height: 1.5;
+      font-weight: 800 !important;
+      color: #0e3e7c !important;
+  }
+
+  template-content {
+      margin-top: 0px !important;
+  }
+
+  body.template-body {
+      background-color: #fff;
+      background-image: none;
+      color: #082833;
+      font-family: "Orkney", sans-serif !important
+  }
+
+  #maelisportail-content h1 {
+      font-weight: 700 !important;
+      font-size: 22px !important;
+      line-height: 30px !important;
+      color: #0e3e7c;
+  }
+
+  @media (max-width: 768px) {
+    table.table-responsive {
+      border: 0;
+      width: 100% !important;
+    }
+    table.table-responsive tr {
+      border-bottom: 3px solid #ddd;
+      display: block;
+      margin-bottom: .625em;
+      border: 0;
+    }
+    table.table-responsive td {
+      border-bottom: 1px solid #ddd;
+      display: block;
+      font-size: .8em;
+      /*text-align: right;*/
+      border: 0;
+    }
+  }
+
+  table.actualite {
+  background-color: #fff;
+  border-collapse: collapse;
+    border-radius: 1em;
+    overflow: hidden;
+  }
+  table.actualite tr:first-child td {
+  background-color: #e7eaf2;
+  color: #0e3e7c;
+  }
+
+  table.actualite tr td {
+  padding: 10px;
+  }
+  .spec-page-121 table.actualite tr td a {
+  background-color: #293b48;
+  color: #fff !important;
+  padding: 10px 15px;
+  border-radius: 5px;
+  line-height: 4em;
+  }
+  /*MENU*/
+  .ui-widget-content .template-vertical-menu a {
+    /*background-color: #fff;*/
+    color: #333;
+  }
+  nav#spec-cms-front-menu-nav .ui-panel .template-vertical-menu div.level1 a::after{
+    content: ">";
+    float:right;
+  }
+  nav#spec-cms-front-menu-nav .ui-panel .template-vertical-menu div.level1.menu-item-48 a::after, nav#spec-cms-front-menu-nav .ui-panel .template-vertical-menu div.level1.menu-item-46 a::after{
+    content: ""!important;
+  }
+  nav#spec-cms-front-menu-nav .ui-panel .template-vertical-menu div.level1.parentActive a::after{
+    content: "v";
+  }
+  nav#spec-cms-front-menu-nav .ui-panel .template-vertical-menu div.level2 a::after {
+    content: ""!important;
+  }
+  nav#spec-cms-front-menu-nav .ui-panel .template-vertical-menu div.level1 a.active::after{
+    content: "";
+  }
+  nav#spec-cms-front-menu-nav .ui-panel .template-vertical-menu div.level1.parentActive a{
+    background-color: #1a4798;
+    color:#FFF;
+  }
+  nav#spec-cms-front-menu-nav .ui-panel .template-vertical-menu div.level2.parentActive a{
+    background-color: #efefef !important;
+  }
+  nav#spec-cms-front-menu-nav .ui-panel .template-vertical-menu div.level2 a.active{
+    background-color: #2c74fa!important;
+  }
+  nav#spec-cms-front-menu-nav .ui-panel .template-vertical-menu div.level2 a{
+    background-color: #efefef !important;
+    color: #333!important;
+  }
+  nav#spec-cms-front-menu-nav .ui-panel .template-vertical-menu div.level1 a.active {
+    background-color: #1a4798;
+    color: #fff !important;
+  }
+  nav#spec-cms-front-menu-nav .ui-panel .template-vertical-menu div.level1 a:hover:not(.active){
+    background-color: #1a4798!important;
+    color: #FFF !important;
+    transition-duration: 500ms;
+  }
+  nav#spec-cms-front-menu-nav .ui-panel .template-vertical-menu div.level2 a:hover:not(.active){
+    background-color: #2c74fa!important;
+    color: #FFF !important;
+  }
+  nav#spec-cms-front-menu-nav .ui-panel .template-vertical-menu div.level1 a .glyphicon {
+   display: none;
+  }
+  nav#spec-cms-front-menu-nav .ui-panel .template-vertical-menu div.level1 a {
+    font-size:16px;
+    line-height:20px;
+    padding: 17px;
+  }
+
+  #spec-cms-front-menu-nav-mobile, #spec-cms-front-menu-nav-mobile-item {
+  background-color: #1a4798!important;
+  color:#FFF!important;
+  border-radius: 0;
+  }
+  #spec-cms-front-menu-nav-mobile_content a.btn-default {
+      color: #1a4798!important;
+  }
+  #spec-cms-front-menu-nav-mobile, #spec-cms-front-menu-nav-mobile-item a, a.spec-menu-hamburger  {
+      color: white!important;
+      font-size: 1.125rem;
+      text-decoration: none;
+  }
+  a.spec-menu-hamburger  {
+      padding:15px;
+  }
+  #spec-cms-front-menu-nav-mobile-item .template-vertical-menu a:hover {
+      color: #eee !important;
+  }
+
+  .template-content .col-md-9 .ui-widget-content {
+    /*background-color: #FCFCFE !important;*/
+  }
+
+  /* désactivé pour éviter le chevauchement des textes (en particulier le position : absolute) !
+  .activity-schedule-nav-bar {
+      position: absolute;
+      margin: auto;
+      top: 121px;
+      width: 70% !important;
+  } */
+  /*
+  .person-schedule table.activity-schedule { white-space: initial; }
+  .person-schedule .activity-schedule { font-size: .8em; }
+  .person-schedule div.activity-schedule-act-unit-label {
+    display: block;
+    float: left;
+    width: 90%;
+    font-size: .9em;
+  }
+  .person-schedule button.row-selector {
+    display: block;
+    line-height: normal;
+    float: right;
+  }
+  .person-schedule table.activity-schedule td { min-width: 1.4em; padding: 0; margin: 0;  }
+  .person-schedule [type="checkbox"]:not(:checked) + label::after, .person-schedule [type="checkbox"]:checked + label::after {
+    top: -9px;
+    left: 4px;
+    font-size: 1.2em;
+    color: #ffa71e;
+  }
+  */
+  .person-schedule div.activity-schedule-act-unit-label { line-height: 2em; }
+  .person-schedule table.activity-schedule td { min-width: 1.4em; padding: 0; margin: 0; vertical-align:middle; }
+  .person-schedule [type="checkbox"]:not(:checked) + label,
+  .person-schedule [type="checkbox"]:checked + label {
+      padding-left: 18px;
+  }
+  .person-schedule [type="checkbox"]:not(:checked) + label:before,
+  .person-schedule [type="checkbox"]:checked + label:before {
+      left: 1px;
+      width: 16px;
+      height: 16px;
+      background: transparent;
+  }
+  .person-schedule [type="checkbox"]:checked + label::after {
+    top: -2px;
+    left: 3px;
+    font-size: 1em;
+    line-height: 1;
+  }
+  .person-schedule button.row-selector { font-size: 1em; }
+
+  @media (min-width: 1200px) and (max-width: 1400px) {
+    .container {
+      width: 85%;
+    }
+    .template-content .col-md-3 {
+        border-right: 3px solid #1a4798;
+        position:sticky;
+        top:90px;
+    }
+  }
+  @media (min-width: 1400px) {
+    .container {
+      width: 90%;
+    }
+    .template-content .col-md-3 {
+        border-right: 3px solid #1a4798;
+        position:sticky;
+        top:90px;
+    }
+  }
+  /*
+  .template-vertical-menu div:nth-child(10) a {
+      background-color: #0275d8 !important;
+      color: white  !important;
+      }
+  */
+  #permalinkHeader { padding: 10px; }
+  #permalinkHeaderAuthentication {
+  float: right;
+      position: relative;
+      top: -43px;
+      right: 10px;
+      color: #333;
+  }
+  #permalinkHeaderAuthentication a {
+      background-color: #e7eaf2 !important ;
+      border : 1px solid #e7eaf2 !important;
+      color: #293b48 !important;
+      padding: 7px 10px;
+      border-radius: 5px;
+  }
+  #permalinkHeaderAuthentication a.spec-btn-logon {
+      top: -7px;
+      position: relative;
+  }
+  #permalinkHeader img {max-height:72px;}
+  .spec-logon-separator {
+  display: none;
+  }
+  #permalinkHeader .col-md-6 a {
+    background-color: #fcc900; /* #d5943d non compatible RGAA */
+    color: #fff !important;
+    padding: 10px 15px;
+    border-radius: 5px;
+  }
+
+  @media (max-width: 768px) {
+  #permalinkHeader .col-md-2 img {
+  width: 45px;
+  height: 45px;
+  /* content: url('https://famille.montreuil.fr/maelisportail/custom-data/cms/media/favicon/apple-touch-icon.png'); */
+  }
+  }
+
+  .ui-widget-content {
+      border: 1px solid #dddddd;
+      background: #ffffff;
+      color: #1a4798;
+  }
+  .template-footer #permalinkFooter .container {
+      margin-top: 46px;
+      text-align: center;
+  }
+  .template-footer #permalinkFooter div.container, .template-footer #baselineFooter div.container {
+      text-align: center;
+  }
+  #permalinkFooter a,  .template-footer .ui-link {
+     color:#000!important;
+  }
+  .template-footer .ui-link
+  #spec-cms-front-menu-nav .template-vertical-menu div a {
+       padding: 7px 10px 7px 30px;
+  }
+
+  .ui-widget, .ui-widget-content {
+      font-family: "Orkney", sans-serif !important;
+      border: none
+  }
+
+  span {
+      font-size: unset
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+      font-family: "Orkney", sans-serif !important
+  }
+
+  span, p, a {
+      font-family: "Orkney", sans-serif !important
+  }
+
+  a, .ui-widget-content a {
+      font-family: "Orkney", sans-serif !important;
+      color: #0059cb;
+  }
+
+  .glyphicon {
+      font-family: "Glyphicons Halflings" !important
+  }
+
+  h1 {
+      font-weight: 900 !important;
+      font-size: 32px !important;
+      line-height: 45px !important
+  }
+
+  .template-content h1 {
+      margin-top: 0;
+      margin-bottom: 0
+  }
+
+  hr {
+      height: 1px;
+      color: #333;
+      background-color: #333;
+      border: none
+  }
+
+  html, body, div, span, applet, object, iframe, p, blockquote, pre, a,
+      abbr, acronym, address, big, cite, code, del, dfn, em, img, ins, kbd, q,
+      s, samp, small, strike, strong, sub, sup, tt, var, b, u, i, center, dl,
+      dt, dd, ol, ul, li, fieldset, form, label, legend, table, caption,
+      tbody, tfoot, thead, tr, th, td, article, aside, canvas, details, embed,
+      figure, figcaption, footer, header, hgroup, menu, nav, output, ruby,
+      section, summary, time, mark, audio, video {
+      font-family: "Orkney", sans-serif;
+      font-size: 14px;
+      line-height: 19.6px;
+      font-weight: 400
+  }
+
+  @media all and (max-device-width: 767px) {
+      html, body, div, span, applet, object, iframe, p, blockquote, pre, a,
+          abbr, acronym, address, big, cite, code, del, dfn, em, img, ins, kbd,
+          q, s, samp, small, strike, strong, sub, sup, tt, var, b, u, i, center,
+          dl, dt, dd, ol, ul, li, fieldset, form, label, legend, table, caption,
+          tbody, tfoot, thead, tr, th, td, article, aside, canvas, details,
+          embed, figure, figcaption, footer, header, hgroup, menu, nav, output,
+          ruby, section, summary, time, mark, audio, video {
+          font-size: 12px;
+          line-height: 16.8px
+      }
+      #permalinkHeaderAuthentication a.spec-btn-logon {
+        top: -7px;
+        left: 15px;
+      }
+      #permalinkHeaderAuthentication a {
+        background-color: #1a4798!important;
+        border: 0!important;
+        color: white!important;
+        border-radius:0!important;
+      }
+      span.spec-logon-message{display:none;}
+  }
+  @media all and (max-device-width: 540px) {
+      div.actus_content-item.education{
+        max-width:100%;
+        float:none;
+        margin:5px;
+        min-height:auto;
+      }
+  }
+
+  #template-header {
+      position: relative;
+      height: 87px;
+  }
+
+  #template-header #logo-header {
+      position: relative;
+      top: -12px;
+      width: auto;
+      height: auto;
+  }
+
+  #template-header #permalinkHeader {
+      height: 72px
+  }
+
+  #template-header #permalinkHeader>div {
+      height: 72px
+  }
+
+  #template-header #permalinkHeader #spec-title-header {
+      -webkit-flex-basis: 100%;
+      -ms-flex-preferred-size: 100%;
+      flex-basis: 100%;
+      -webkit-box-pack: center;
+      -webkit-justify-content: center;
+      -ms-flex-pack: center;
+      justify-content: center
+  }
+
+  #template-header #permalinkHeader #spec-title-header .container-title {
+      position: relative;
+      top: 10px;
+      display: inline;
+      height: 36px;
+      border-bottom: 10px solid #dceffa
+  }
+
+  #template-header #permalinkHeader #spec-title-header .container-title .title-portail
+      {
+      display: inline;
+      position: relative;
+      top: 10px;
+      z-index: 1
+  }
+
+  #template-header #permalinkHeader #spec-title-header .container-title .title-portail span a
+      {
+      font-family: "Orkney", sans-serif !important;
+      font-weight: 700;
+      font-size: 22px;
+      line-height: 28px;
+      font-style: italic;
+      color: #0e3e7c !important;
+      text-decoration: none
+  }
+
+  #template-header #permalinkHeader #spec-title-header .container-title .title-portail span a:hover
+      {
+      text-decoration: none
+  }
+
+  @media all and (max-device-width: 991px) {
+      #template-header {
+          position: relative;
+          height: 90px;
+          /*border-bottom: 1px solid #e5e5e5*/
+      }
+      #template-header #logo-header {
+          position: relative;
+          top: 0;
+          width: auto;
+          height: auto!important;
+      }
+    }
+  @media (min-width: 768px) and (max-width: 991px) {
+      div.actus_content-item.education{
+        max-width:48%;
+        float:left;
+        margin:5px;
+      }
+    }
+
+  @media all and (max-device-width: 991px)and (min-device-width: 768px) {
+      #template-header #logo-header {
+          /* width: 100%; */
+          height: auto!important;
+          /* background-color: #1a4798; */
+      }
+  }
+
+  @media all and (max-device-width: 991px) {
+      #template-header #permalinkHeader {
+          height: 90px;
+          padding : 0 5px;
+      }
+  }
+
+  @media all and (max-device-width: 991px)and (min-device-width: 768px) {
+      #template-header #permalinkHeader {
+          -webkit-box-pack: start;
+          -webkit-justify-content: flex-start;
+          -ms-flex-pack: start;
+          justify-content: flex-start
+      }
+  }
+
+  @media all and (max-device-width: 991px) {
+      #template-header #permalinkHeader .col-md-3 {
+          width: 25% !important;
+          max-width: 25% !important
+      }
+  }
+
+  @media all and (max-device-width: 991px) {
+      #template-header #permalinkHeader .col-md-6 {
+          width: 50% !important;
+          max-width: 50% !important
+      }
+  }
+
+  #spec-cms-front-menu-nav-horizontal {
+      display: none
+  }
+
+  nav#spec-cms-front-menu-nav .ui-panel {
+      background: transparent;
+      padding: 0;
+      border: none
+  }
+
+  nav#spec-cms-front-menu-nav .ui-panel .ui-panel-content {
+      padding: 0
+  }
+
+  nav#spec-cms-front-menu-nav .ui-panel .ui-widget-content {
+      border: 0;
+      color: inherit
+  }
+
+  nav#spec-cms-front-menu-nav .ui-panel .template-vertical-menu div.level1
+      {
+      margin-bottom: 10px;
+      padding: 0;
+      border: none;
+      background-color: transparent
+  }
+
+
+  #permalinkMenuHeader.ui-panel {
+      background-color: #f1ece8;
+      padding: 16px
+  }
+
+  #permalinkMenuHeader .ui-panel-content.ui-widget-content {
+      background-color: #f1ece8;
+      color: #082833;
+      padding: 0
+  }
+
+  #permalinkMenuHeader h4 {
+      color: #f96262;
+      margin-top: 0;
+      font-size: 16px !important;
+      line-height: 20px !important;
+      font-weight: 700 !important
+  }
+
+  #helpDiv {
+      padding-bottom: 35px;
+      background-color: #f7f6f5
+  }
+
+  #helpDiv .alert-warning {
+      background-color: #e7eaf2;
+      color: #1296f5;
+      border-color: #f96262;
+      border: 0;
+      border-left: 4px solid #f96262
+  }
+
+  #helpDiv .alert {
+      border-left: 4px solid #1296f5;
+      border-radius: 0;
+      padding: 24px 16px
+  }
+
+  .card {
+      position: relative;
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: -ms-flexbox;
+      display: flex;
+      -webkit-box-orient: vertical;
+      -webkit-box-direction: normal;
+      -webkit-flex-direction: column;
+      -ms-flex-direction: column;
+      flex-direction: column;
+      min-width: 0;
+      word-wrap: break-word;
+      background-color: #fff;
+      background-clip: border-box;
+      border: 1px solid rgba(0, 0, 0, .125);
+      border-radius: .25rem
+  }
+
+  .card>hr {
+      margin-right: 0;
+      margin-left: 0
+  }
+
+  .card>.list-group {
+      border-top: inherit;
+      border-bottom: inherit
+  }
+
+  .card>.list-group:first-child {
+      border-top-width: 0;
+      border-top-left-radius: subtract(0.25rem, 1px);
+      border-top-right-radius: subtract(0.25rem, 1px)
+  }
+
+  .card>.list-group:last-child {
+      border-bottom-width: 0;
+      border-bottom-right-radius: subtract(0.25rem, 1px);
+      border-bottom-left-radius: subtract(0.25rem, 1px)
+  }
+
+  .card>.card-header+.list-group, .card>.list-group+.card-footer {
+      border-top: 0
+  }
+
+  .card-body {
+      -webkit-box-flex: 1;
+      -webkit-flex: 1 1 auto;
+      -ms-flex: 1 1 auto;
+      flex: 1 1 auto;
+      min-height: 1px;
+      padding: 1.25rem
+  }
+
+  .card-title {
+      margin-bottom: .75rem
+  }
+
+  .card-subtitle {
+      margin-top: -0.375rem;
+      margin-bottom: 0
+  }
+
+  .card-text:last-child {
+      margin-bottom: 0
+  }
+
+  .card-link:hover {
+      text-decoration: none
+  }
+
+  .card-link+.card-link {
+      margin-left: 1.25rem
+  }
+
+  .card-header {
+      padding: .75rem 1.25rem;
+      margin-bottom: 0;
+      background-color: rgba(0, 0, 0, .03);
+      border-bottom: 1px solid rgba(0, 0, 0, .125)
+  }
+
+  .card-header:first-child {
+      border-radius: subtract(0.25rem, 1px) subtract(0.25rem, 1px) 0 0
+  }
+
+  .card-footer {
+      padding: .75rem 1.25rem;
+      background-color: rgba(0, 0, 0, .03);
+      border-top: 1px solid rgba(0, 0, 0, .125)
+  }
+
+  .card-footer:last-child {
+      border-radius: 0 0 subtract(0.25rem, 1px) subtract(0.25rem, 1px)
+  }
+
+  .card-header-tabs {
+      margin-right: -0.625rem;
+      margin-bottom: -0.75rem;
+      margin-left: -0.625rem;
+      border-bottom: 0
+  }
+
+  .card-header-pills {
+      margin-right: -0.625rem;
+      margin-left: -0.625rem
+  }
+
+  .card-img-overlay {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      padding: 1.25rem;
+      border-radius: subtract(0.25rem, 1px)
+  }
+
+  .card-img, .card-img-top, .card-img-bottom {
+      -webkit-flex-shrink: 0;
+      -ms-flex-negative: 0;
+      flex-shrink: 0;
+      width: 100%
+  }
+
+  .card-img, .card-img-top {
+      border-top-left-radius: subtract(0.25rem, 1px);
+      border-top-right-radius: subtract(0.25rem, 1px)
+  }
+
+  .card-img, .card-img-bottom {
+      border-bottom-right-radius: subtract(0.25rem, 1px);
+      border-bottom-left-radius: subtract(0.25rem, 1px)
+  }
+
+  .card-deck .card {
+      margin-bottom: 15px
+  }
+
+  @media ( min-width : 576px) {
+      .card-deck {
+          display: -webkit-box;
+          display: -webkit-flex;
+          display: -ms-flexbox;
+          display: flex;
+          -webkit-box-orient: horizontal;
+          -webkit-box-direction: normal;
+          -webkit-flex-flow: row wrap;
+          -ms-flex-flow: row wrap;
+          flex-flow: row wrap;
+          margin-right: -15px;
+          margin-left: -15px
+      }
+      .card-deck .card {
+          -webkit-box-flex: 1;
+          -webkit-flex: 1 0 0%;
+          -ms-flex: 1 0 0%;
+          flex: 1 0 0%;
+          margin-right: 15px;
+          margin-bottom: 0;
+          margin-left: 15px
+      }
+  }
+
+  .card-group>.card {
+      margin-bottom: 15px
+  }
+
+  @media ( min-width : 576px) {
+      .card-group {
+          display: -webkit-box;
+          display: -webkit-flex;
+          display: -ms-flexbox;
+          display: flex;
+          -webkit-box-orient: horizontal;
+          -webkit-box-direction: normal;
+          -webkit-flex-flow: row wrap;
+          -ms-flex-flow: row wrap;
+          flex-flow: row wrap
+      }
+      .card-group>.card {
+          -webkit-box-flex: 1;
+          -webkit-flex: 1 0 0%;
+          -ms-flex: 1 0 0%;
+          flex: 1 0 0%;
+          margin-bottom: 0
+      }
+      .card-group>.card+.card {
+          margin-left: 0;
+          border-left: 0
+      }
+      .card-group>.card:not(:last-child) {
+          border-top-right-radius: 0;
+          border-bottom-right-radius: 0
+      }
+      .card-group>.card:not(:last-child) .card-img-top, .card-group>.card:not(:last-child) .card-header
+          {
+          border-top-right-radius: 0
+      }
+      .card-group>.card:not(:last-child) .card-img-bottom, .card-group>.card:not(:last-child) .card-footer
+          {
+          border-bottom-right-radius: 0
+      }
+      .card-group>.card:not(:first-child) {
+          border-top-left-radius: 0;
+          border-bottom-left-radius: 0
+      }
+      .card-group>.card:not(:first-child) .card-img-top, .card-group>.card:not(:first-child) .card-header
+          {
+          border-top-left-radius: 0
+      }
+      .card-group>.card:not(:first-child) .card-img-bottom, .card-group>.card:not(:first-child) .card-footer
+          {
+          border-bottom-left-radius: 0
+      }
+  }
+
+  .card-columns .card {
+      margin-bottom: .75rem
+  }
+
+  @media ( min-width : 576px) {
+      .card-columns {
+          -webkit-column-count: 3;
+          -moz-column-count: 3;
+          column-count: 3;
+          -webkit-column-gap: 1.25rem;
+          -moz-column-gap: 1.25rem;
+          column-gap: 1.25rem;
+          orphans: 1;
+          widows: 1
+      }
+      .card-columns .card {
+          display: inline-block;
+          width: 100%
+      }
+  }
+
+  .accordion {
+      overflow-anchor: none
+  }
+
+  .accordion>.card {
+      overflow: hidden
+  }
+
+  .accordion>.card:not(:last-of-type) {
+      border-bottom: 0;
+      border-bottom-right-radius: 0;
+      border-bottom-left-radius: 0
+  }
+
+  .accordion>.card:not(:first-of-type) {
+      border-top-left-radius: 0;
+      border-top-right-radius: 0
+  }
+
+  .accordion>.card>.card-header {
+      border-radius: 0;
+      margin-bottom: -1px
+  }
+
+  #container-home-cards a {
+      text-decoration: none
+  }
+
+  #container-home-cards a:hover .card-image {
+      opacity: .9
+  }
+
+  #container-home-cards .card {
+      width: 100%;
+      margin-top: 16px;
+      margin-bottom: 16px;
+      border-radius: 8px;
+      background-color: #fff;
+      border: 0
+  }
+
+  #container-home-cards .card-image {
+      position: relative;
+      width: 100%;
+      height: 250px;
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: top center;
+      border-top-left-radius: 8px;
+      border-top-right-radius: 8px;
+      opacity: 1
+  }
+
+  @media all and (max-device-width: 991px) {
+      #container-home-cards .card-image {
+          min-height: 450px
+      }
+  }
+
+  #container-home-cards .card-image .card-date {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      background-color: #fff;
+      color: #333;
+      padding: 4px 6px;
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 12px
+  }
+
+  #container-home-cards .card-body {
+      padding: 16px
+  }
+
+  #container-home-cards h5.card-title, #container-home-cards h5.card-title a
+      {
+      font-size: 18px;
+      line-height: 25px;
+      font-weight: 800;
+      color: #0e3e7c !important;
+      margin-top: 0;
+      margin-bottom: 13px
+  }
+
+  #container-home-cards .card-text, #container-home-cards .card-text a {
+      font-size: 12px;
+      line-height: 16.8px;
+      font-weight: 400;
+      color: #333 !important
+  }
+
+  #container-cards-button .card {
+      width: 100%;
+      margin-top: 16px;
+      margin-bottom: 16px;
+      border-radius: 8px;
+      background-color: #e7eaf2;
+      border: 0
+  }
+
+  #container-cards-button .card-header {
+      padding: 16px 16px 0 16px;
+      margin-bottom: 0;
+      border-radius: 8px;
+      background-color: #e7eaf2;
+      border-bottom: 0
+  }
+
+  #container-cards-button .card-header .card-icon {
+      margin-right: 16px
+  }
+
+  #container-cards-button .card-header .card-icon .bi {
+      font-size: 18px;
+      line-height: 24px;
+      color: #7ec7b4
+  }
+
+  #container-cards-button .card-header .card-title h6 {
+      font-size: 16px;
+      line-height: 22px;
+      font-weight: 700;
+      color: #0e3e7c;
+      margin: 0
+  }
+
+  #container-cards-button .card-body {
+      padding: 16px
+  }
+
+  #container-cards-button .card-body a.cards-btn {
+      display: inline-block;
+      width: 100%;
+      margin-bottom: 8px;
+      font-weight: normal;
+      text-decoration: none;
+      background-color: #fff;
+      color: #0e3e7c;
+      text-align: left;
+      vertical-align: middle;
+      -ms-touch-action: manipulation;
+      touch-action: manipulation;
+      cursor: pointer;
+      background-image: none;
+      border: 1px solid transparent;
+      padding: 6px 12px;
+      font-size: 14px;
+      line-height: 1.42857143;
+      border-radius: 4px;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none
+  }
+
+  #container-cards-button .card-body a.cards-btn:hover {
+      background-color: #e7eaf2;
+      border: 1px solid #fff
+  }
+
+  #container-cards-action .card {
+      width: 100%;
+      margin-top: 16px;
+      margin-bottom: 16px;
+      border-radius: 8px;
+      background-color: #e7eaf2;
+      border: 0
+  }
+
+  #container-cards-action .card-header {
+      padding: 16px 16px 0 16px;
+      margin-bottom: 0;
+      border-radius: 8px;
+      background-color: #e7eaf2;
+      border-bottom: 0
+  }
+
+  #container-cards-action .card-header .card-icon {
+      margin-right: 16px
+  }
+
+  #container-cards-action .card-header .card-icon .bi {
+      font-size: 18px;
+      line-height: 24px;
+      color: #7ec7b4
+  }
+
+  #container-cards-action .card-header .card-title h3 {
+      font-size: 24px !important;
+      line-height: 33px !important;
+      font-weight: 800 !important;
+      color: #082833 !important;
+      margin: 0 !important
+  }
+
+  #container-cards-action .card-body {
+      padding: 16px;
+      background-color: #fff;
+      border-bottom-left-radius: 8px;
+      border-bottom-right-radius: 8px
+  }
+
+  #container-cards-action .card-body h4 {
+      font-size: 20px;
+      line-height: 28px;
+      font-weight: 700;
+      color: #0e3e7c;
+      margin: 0
+  }
+
+  #container-cards-action .card-body h4+p {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: #575757;
+      margin: 16px 0 25px 0
+  }
+
+  #container-cards-action .card-body a.btn-action {
+      display: inline-block;
+      width: 100%;
+      margin-bottom: 0;
+      font-weight: normal;
+      text-decoration: none;
+      background-color: #fff;
+      color: #0059cb;
+      text-align: left;
+      vertical-align: middle;
+      -ms-touch-action: manipulation;
+      touch-action: manipulation;
+      cursor: pointer;
+      background-image: none;
+      border: 1px solid transparent;
+      padding: 6px 12px;
+      font-size: 16px;
+      line-height: 22px;
+      border-radius: 4px;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none
+  }
+
+  #container-cards-action .card-body a.btn-action:hover {
+      background-color: #e7eaf2
+  }
+
+  #container-cards-action .card-body a.btn-action span.file-name {
+      width: calc(100% - 64px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis
+  }
+
+  #container-cards-action .card-body a.btn-action .bi {
+      font-size: 18px;
+      line-height: 24px
+  }
+
+  #container-cards-action .card-body .card-filet {
+      width: 100%;
+      height: 8px;
+      background-color: #e7eaf2;
+      margin: 16px 0;
+      border-radius: 20px
+  }
+
+  div.cellTitle {
+      width: 100%;
+      margin-top: 16px;
+      margin-bottom: 16px;
+      padding:  0px 10px;
+      background-color: #1a4798;
+      color: #FFF;
+      font-size: 16px;;
+      line-height: 33px;
+      font-weight: 800;
+      border: 0
+  }
+
+  input.linkButton.linkButtonLogon {
+          background-color: #1a4798;
+      color: #fff !important;
+      width: 100%;
+      border: 0
+  }
+
+  input.linkButton.linkButtonLogon:hover {
+      /*background-color: rgba(54, 86, 105, .8)*/
+
+  }
+
+  button[name='BTN_SAVE'].activity-schedule-button {
+      background-color: #1a4798 !important;
+      border-color: #1a4798 !important;
+      color: #fff;
+      border: 0;
+      text-decoration: none !important;
+
+      width: auto;
+  }
+
+  button[name='BTN_CANCEL'].activity-schedule-button {
+      background-color: #e7eaf2!important;
+      border-color: #e7eaf2!important;
+      color: #1a4798;
+      border: 0;
+      text-decoration: none !important;
+
+      width: auto;
+  }
+
+  .linkButton, .linkButton:visited, .linkButton:hover, .linkButton:link,
+  a.linkButton, a.linkButton:hover, a.linkButton:active, a.linkButton:link {
+      background-color: #1a4798!important;
+      border-color: #1a4798!important;
+      color: #fff !important;
+      /*width: 100%;*/
+      border: 0;
+      text-decoration: none !important;
+  }
+
+  a.linkButton:hover {
+      background-color: rgba(14, 62, 124, .8)
+  }
+
+  input.linkButton.linkButtonSubscribe {
+      background-color: #0e3e7c;
+      color: #fff !important;
+      width: 100%;
+      border: 0;
+      text-decoration: none !important
+  }
+
+  input.linkButton.linkButtonSubscribe:hover {
+      background-color: rgba(14, 62, 124, .8)
+  }
+
+  button.linkButtonAdd, a.linkButtonAdd, a.linkButtonValidate {
+      background-color: #0e3e7c;
+      color: #fff;
+      width: 100%;
+      border: 0
+  }
+
+  button.linkButtonAdd:hover, a.linkButtonAdd:hover, a.linkButtonValidate:hover
+      {
+      background-color: rgba(14, 62, 124, .8)
+  }
+
+  a.linkButtonPrevious, a.linkButtonUpdate {
+      background-color: #868e96;
+      color: #fff;
+      width: 100%;
+      border: 0
+  }
+
+  a.linkButtonPrevious:hover, a.linkButtonUpdate:hover {
+      background-color: rgba(134, 142, 150, .8)
+  }
+
+  input.linkButtonSave {
+      background-color: #293b48;
+      color: #fff !important;
+      width: 100%;
+      border: 0
+  }
+
+  input.linkButtonSave:hover {
+      background-color: rgba(54, 86, 105, .8)
+  }
+
+  .btn-danger {
+      background-color: #c35151; /* #f96262; non compatible RGAA */
+      border-color: #f96262
+  }
+  .btn-success {
+      background-color: #2C882C;
+  }
+
+  td.cellTitle, caption {
+      font-weight: 700
+  }
+
+  td {
+      font-weight: 600
+  }
+
+  tr.impaireTab {
+      background-color: #fff;
+      color: #082833
+  }
+
+  tr.paireTab {
+      background-color: #f5f4f8;
+      color: #082833
+  }
+
+  form#familyForm div.col-sm-4 {
+      -webkit-box-flex: 0;
+      -webkit-flex: 0 0 100%;
+      -ms-flex: 0 0 100%;
+      flex: 0 0 100%;
+      max-width: 100%
+  }
+
+  form#familyForm input.linkButton {
+      background-color: rgba(14, 62, 124, .8);
+      color: #fff;
+      width: 100%;
+      border: 0
+  }
+
+  form#familyForm input.linkButton:hover {
+      background-color: #0e3e7c
+  }
+
+  span.boy, span.girl {
+      color: #0e3e7c
+  }
+
+  div.cellService {
+      width: 100%;
+      margin-top: 16px;
+      margin-bottom: 16px;
+      padding: 16px 24px;
+      border-top-left-radius: 16px;
+      border-top-right-radius: 16px;
+      background-color: #e7eaf2;
+      color: #082833;
+      font-size: 20px;
+      line-height: 24px;
+      font-weight: 800;
+      border: 0
+  }
+
+  a.activityTitle {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 10px 15px;
+      font-size: 18px !important;
+      line-height: 22px !important;
+      font-weight: 700 !important;
+      color: #082833 !important;
+      text-decoration: none !important
+  }
+
+  a.activityTitle:hover {
+      text-decoration: none !important
+  }
+
+  div.catalogActivityDescription+div+div, .cellTabTop+div {
+      background-color: #fff !important
+  }
+
+  img[src="/maelisportail/custom/img/shared/_pictoPuce.gif"] {
+      float: right;
+      margin-top: 9px;
+      margin-left: 8px;
+      content:
+          url("/maelisportail/custom-data/cms/media/btn-consulter.png")
+  }
+
+  img[src="/maelisportail/custom/img/module/reservation/_picto_tree.gif"]
+      {
+      display: none
+  }
+
+  img[src="/maelisportail/custom/img/module/activity/_img_activity_trame.jpg"]
+      {
+      display: none
+  }
+
+  div.detail {
+      background-color: #fff
+  }
+
+  .unitTitle, .activityPeriod {
+      font-size: 16px !important;
+      font-weight: 700 !important;
+      color: #0e3e7c !important
+  }
+
+  div[id^=divDetailActivity] {
+      background-color: #fff
+  }
+
+  div[id^=divDetailActivity] div {
+      background-color: #fff
+  }
+
+  div[id^=divDetailActivity] .unitTitle, div[id^=divDetailActivity] .activityPeriod
+      {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0e3e7c
+  }
+
+  div[id^=divDetailActivity] .activityPeriod {
+      font-weight: 400
+  }
+
+  div[id^=divDetailActivity] div.detail span:nth-child(1)::before {
+      content: none;
+      position: relative;
+      top: 4px;
+      left: -16px;
+      float: left;
+      display: block;
+      font-family: "bootstrap-icons" !important;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1;
+      color: #000 !important;
+      -webkit-font-smoothing: antialiased
+  }
+
+  div[id^=divDetailActivity] div.detail span:nth-child(2) {
+      color: #082833
+  }
+
+  div[id^=divDetailActivity] div.detail span:nth-child(2) a {
+      color: #0059cb !important;
+      text-decoration: none !important
+  }
+
+  div[id^=divDetailActivity] div.detail span:nth-child(2) a:hover {
+      text-decoration: none !important
+  }
+
+  /* 2023-05-31 - Les styles relatifs au table contenu dans le form maelis_login_form ont été supprimés car la page de login a été rendue responsive */
+
+  .responsive {
+    width: 100%;
+    height: auto;
+  }
+
+  /* [DEBUT] - Adaptations complémentaires RGAA */
+  .spec-menu li.active > a {
+      background-color: #6376a0 !important;
+  }
+  a.messageMenu {
+      color: #fff !important;
+  }
+  button[name="BTN_SAVE"].activity-schedule-button {
+      color: #fff !important;
+  }
+/* Aligne à gauche les textes présents au sein de certaines étapes de différentes démarches */
+  .left-column { text-align: left; }
+
+  .messageTools {
+      background-color: #6376a0;
+  }
+  #helpDiv .alert-warning {
+      color: #0069c8;
+  }
+  .linkButtonPrevious:link {
+      color: #fff !important;
+      background-color: #6E767E;
+  }
+  a.linkButtonPrevious:link, a.linkButtonPrevious:visited {
+    background-color: #868e96 !important;
+    color: #fff !important;
+  }
+  td.cellTitle, th.cellTitle, td.cellTitle a, th.cellTitle a, caption {
+      background-color: #fcc900;
+      color: #fff !important;
+          border-right: 1px solid white;
+          border-bottom: 1px solid black;
+          padding: 10px;
+  }
+  table td {
+        text-align:center;
+  }
+  tr.highlight {
+      background-color: #B4C1E1;
+  }
+  .dialog-histo-evenements th {
+      background-color: #0B71B2 !important;
+  }
+  .ui-widget-header {
+      background: #fcc900!important;
+      background-image: none !important;
+  }
+  .mae-theme .ui-state-error,
+  .mae-theme .ui-widget-content .ui-state-error,
+  .mae-theme .ui-widget-header .ui-state-error {
+      color: #da3a0e;
+  }
+  .mae-theme .ui-widget-header {
+      color: #FFF;
+  }
+  .close {
+      opacity: 1;
+      filter: alpha(opacity=100);
+  }
+  .modal-dialog button.close span {
+    font-size: 25px !important;
+  }
+
+  .person-schedule div.activity-schedule-message-container {
+    color: #b95d0e;
+    text-align:center;
+max-width: 100%;
+  }
+  .label-default {
+    background-color: #767676;
+  }
+  li.error {
+    color: #E00;
+  }
+  /* [FIN] - Adaptations complémentaires RGAA */
+
+  /* [DEB] - Ajouts qui ne seront plus nécessaires dans les versions ultérieures (4.7.4+) */
+  .displayed-schedule-month-label { padding: .5em 0; font-size: 1.4em; font-weight: bold; }
+  .formHeaderXs {
+      display:none
+  }
+  @media screen and (max-width: 970px) {
+    .formHeaderXs {
+      display:block;
+      clear:both;
+    }
+    .person-schedule div.activity-schedule-act-unit-label { max-width:25em; }
+    .person-schedule div.activity-schedule-act-label 	 { max-width:25em }
+  }
+  @media screen and (max-width: 480px) {
+      .person-schedule div.activity-schedule-act-unit-label {
+          max-width: 15em;
+      }
+  }
+  .person-schedule .activity-schedule-person-info {
+    margin-right: 0 !important;
+    padding: .2em;
+    white-space: normal;
+    word-break: break-word;
+  }
+  .person-schedule .activity-schedule-act-unit-label { line-height: 2em; }
+
+  button.activity-schedule-button {
+      cursor: pointer;
+      border-width:0px;
+      line-height: 3em;
+  }
+
+  button.activity-schedule-button:disabled {
+      cursor: not-allowed;
+  }
+
+  button.activity-schedule-button:disabled.linkButtonSave {
+      color: #DDD;
+  }
+
+  button.activity-schedule-button:hover:not(:disabled) { color: #FFAE53; }
+
+  .person-schedule [type="checkbox"].user-decision-required + label:before {
+      font-size: 1em;
+  }
+
+  /* Style des textes d'aides de chaque rubrique (ex : Informations pratiques sur les crèches */
+
+.faq-answer {
+     color: rgb(50,50,50);
+}
+
+.faq-section {
+     margin-left: 30px;
+}
+
+.faq-section-title {
+     font-weight: bold;
+     margin-top: 20px;
+}
+
+.faq-more-title {
+     background-color: rgb(44,116,250);
+     color: white;
+     font-size: 1.5em;
+     padding: 1em;
+     display: inline-block
+}
+
+.faq-download {
+     padding-top: 1em;
+}
+
+.faq-download-link {
+     font-size: 1.1em;
+}
+
+/* ne pas afficher l'image dans la rubrique Plan du site */
+.container-fluid > table:nth-child(2) > tbody:nth-child(1) > tr:nth-child(1) > td:nth-child(2) > img:nth-child(1) {
+display: none;
+}
+
+/* laisser afficher le message d'aide dans la modification de planning périscolaire */
+.activity-schedule-message-container {
+     display: block!important;
+}
+/* couleur de texte "bienvenue famille" */
+.spec-logon-message {
+
+  margin-right: 5px;
+}
+ /**Style spécifique pour moteur de recherche des ACM**/
+  /* @font-face {
+    font-family: Orkney;
+    src: url(/Fonts/Orkney-Regular.otf);
+  } */
+
+   /* titre et texte introductif */
+    .title1{
+      font-family: Orkney;
+      font-weight: bold;
+      max-width: 680px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .introduction{
+      font-family: Orkney;
+      max-width: 680px;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: justify;
+    }
+
+    .warning{
+      font-family: Orkney;
+      color: rgb(0, 0, 0);
+      font-weight: bold;
+      max-width: 680px;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: justify;
+    }
+
+  /* Accordeon des filtres de recherche */
+
+    .accordionPosition{
+      max-width: 680px;
+      margin-left: auto;
+      margin-right: auto;
+   }
+
+    .accordion-header{
+      --bs-accordion-btn-bg: #0e3e7c;
+      --bs-accordion-btn-color: #FFFFFF;
+      --bs-accordion-active-bg: #f1ece8;
+      --bs-accordion-active-color: #000000;
+      --bs-accordion-btn-focus-box-shadow: none;
+      --bs-accordion-btn-focus-border-color: unset;
+      --bs-accordion-icon-color:                    $accordion-color;
+      --bs-accordion-icon-active-color:             $accordion-button-active-color;
+    --bs-accordion-btn-icon:  url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23fff'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+    }
+
+
+    .filterHeader {
+      font-family: Orkney;
+    }
+
+    .filterHeader:hover{
+      background-color: #f1ece8;
+      color: black;
+    }
+
+  /* Paramétrage chips filtre "Codes Postaux" */
+
+  input[name="cp"] {
+      display: none;
+  }
+
+  input[name="cp"] + label.textFilter{
+      -webkit-transition: all 500ms ease;
+      transition: all 500ms ease;
+      cursor: pointer;
+      border-radius: 10px;
+      border:solid 1px #7d7d7d;
+      padding: 0.5rem ;
+      display: inline-block;
+      -moz-user-select: -moz-none;
+      -webkit-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+  }
+
+  input[name="cp"]:checked + label {
+      -webkit-transition: all 500ms ease;
+      transition: all 500ms ease;
+      background-color: #2c74fa; color: white;
+  }
+
+    /* grille d'affichage des CP */
+
+    .CP-item{
+      display: grid;
+      grid-template-columns: repeat(4, auto); /* Crée 4 colonnes égales */
+      grid-gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .CP-item > div > label {
+      width: 80%;
+    }
+
+    .CP-item-days {
+      display: grid;
+      grid-template-columns: repeat(4, auto); /* Crée 4 colonnes égales */
+      grid-gap: 10px;
+      margin-bottom: 15px;
+    }
+
+
+    /* Input de défilement de l'âge */
+
+    .champInput{
+      border: none;
+      font-size: 15px;
+      border-radius: 6px;
+      padding: 10px;
+      border: 1px solid#CACACA;
+    }
+
+    .cake{
+      margin-right: 7px;
+    }
+
+  /* Paramétrage chips filtre "PERIODES" */
+
+  input[name="periode"] {
+      display: none;
+  }
+
+  input[name="periode"] + label.textFilter{
+      -webkit-transition: all 500ms ease;
+      transition: all 500ms ease;
+
+      cursor: pointer;
+      border-radius: 10px;
+      border:solid 1px #7d7d7d;
+      padding: 0.5rem;
+      display: inline-block;
+      -moz-user-select: -moz-none;
+      -webkit-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+  }
+
+  input[name="periode"]:checked + label {
+      -webkit-transition: all 500ms ease;
+      transition: all 500ms ease;
+      background-color: #2c74fa; color: white;
+  }
+
+  /* bouton d'affichage des résultats */
+
+  .buttonResult{
+      background-color:#0e3e7c;
+      margin: auto;
+      border: none;
+      padding: 10px 20px;
+      font-size: 18px;
+      font-weight: bold;
+      color: white;
+      display: block;
+      }
+
+    /*Affichage des résultats des ACM sous forme de cartes */
+
+    .affichageAcm {
+      display: flex;
+      flex-wrap: wrap;/* Pour permettre aux cards de se déplacer à la ligne suivante si elles dépassent la largeur du conteneur */
+      justify-content: center;
+      gap: 40px;
+      padding: 20px;
+  }
+
+    .acm-card {
+      width: 22rem;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      border-radius: 8px;
+    }
+
+    /* Différents élements à l'intérieur de la carte : Le HEADER contenant le nom de l'ACM et le picto */
+
+    .AcmHeader {
+      background-color: #2c74fa;
+      color: white;
+      font-family: Orkney;
+      font-size: 20px;
+      font-weight: bolder;
+      padding: 12px;
+    }
+
+    .pictoHeader{
+      margin-left: 10px;
+      margin-right: 10px;
+    }
+
+    .positionPictoHeader{
+      display: flex;
+      align-items:center;
+    }
+
+    /* Différents élements à l'intérieur de la carte : Les infos de période et d'âge + infos diverses */
+
+    .PeriodContainer{
+      padding: 10px;
+      /* display: flex; */
+      flex-direction: column;
+      height: 55%;
+    }
+
+    .Introperiod{
+      font-family: Orkney;
+      font-size: 15px;
+      font-weight: bolder;
+      margin-left: 5px;
+  }
+
+    .AcmPeriod{
+      font-family: Orkney;
+      font-size: 15px;
+    }
+
+   .AcmInfoComp{
+      font-family: Orkney;
+      font-size: 15px;
+      color: rgb(246, 13, 13);
+      font-weight: bolder;
+      margin-left: 5px;
+
+    }
+
+    .AcmInfoComp2{
+      font-family: Orkney;
+      font-size: 15px;
+      font-weight: bolder;
+      margin-left: 5px;
+      margin-bottom: 10px;
+      margin-top: 10px;
+    }
+
+    .infoCompSvg{
+   vertical-align:text-bottom;
+    }
+
+
+    /* .buttonSavoirPlus{
+      border-radius: 40px;
+      font-size: 12px;
+      color: #737679;
+      width: 120px;
+      padding-bottom: 3%;
+      justify-content: center;
+      transition: background-color 0.3s, color 0.3s;
+      cursor: pointer;
+      background-color: white;
+      border-color: #737679;
+    } */
+
+    /* .buttonSavoirPlus:hover{
+      background-color: #737679;
+      color: white;
+    } */
+
+    /* Différents élements à l'intérieur de la carte : Accordéon avec les contacts de l'Acm */
+
+    .contactContainer{
+      padding: 10px;
+      background-color: #f1ece8;
+      min-height: 25px;
+      height: auto;
+      overflow: hidden;
+    height: 55%;
+    }
+
+    .localisationAcm{
+      font-weight: bolder;
+  }
+
+    .localisationAcmSvg{
+      vertical-align:text-bottom;
+      margin-right: 10px;
+  }
+  /* Liens qui renvoient sur le tel, mail et adresse web */
+
+    .link{
+      text-decoration: none;
+      color: #2c74fa;
+    }
+
+    .link:hover{
+      text-decoration: underline;
+    }
+
+    .inscription{
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+  /* Impression des résultats */
+
+    .print{
+      float: right;
+      padding: 10px;
+    }
+    .hide-print{
+      display: none;
+      padding: 7px;
+    }
+
+    .print:hover + .hide-print{
+      display: block;
+      font-family: Orkney;
+      font-size: 15px;
+      color: white;
+      background-color: #737679;
+      float: right;
+    }
+
+  /* Aucun résultat de recherche */
+
+    .noResults{
+      font-family: Orkney;
+        font-size: 30px;
+        position: absolute;
+        padding-left: 1%;
+        padding-bottom: 3%;
+      }
+
+      /* plus glyph for showing collapsible panels */
+
+.panel-heading .accordion-plus-toggle:before {
+   font-family: FontAwesome;
+   content: "\25B3";
+   float: right;
+   color: silver;
+}
+
+.panel-heading .accordion-plus-toggle.collapsed:before {
+   content: "\25BD";
+   color: silver;
+}
+
+/* arrow glyph for showing collapsible panels */
+/* .panel-heading .accordion-arrow-toggle:before {
+   font-family: FontAwesome;
+   content: "?";
+   float: right;
+   color: silver;
+}
+
+.panel-heading .accordion-arrow-toggle.collapsed:before {
+   content: "?";
+   color: silver;
+} */
+
+/* sets the link to the width of the entire panel title */
+.panel-title > a {
+  background-color:#0e3e7c;
+  margin: auto;
+  border: none;
+  padding: 10px 20px;
+  font-size: 18px;
+  font-weight: bold;
+  color: white;
+  display: block;
+  margin-bottom: 10px;
+  text-align: left;
+}
+
+.panel-title > a:link {
+     text-decoration: none;
+}
+
+#no-result > p {
+  text-align: center;
+  font-size: 1.5em;
+}
+
+#info-inscription-acm{
+  color: black!important;
+  font-weight: bold;
+  max-width: 680px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: justify;
+}
+
+@media print {
+  .AcmHeader > div {
+      text-decoration-line: underline;
+  }
+}
+/*FIN ACM*/
+
+
+
+
+
+/* Calendrier des présences
+.ui-widget-header {
+    background: #ffe063 !important;
+    background-image: none !important;
+}
+
+input.maelis-check[type="checkbox"]:checked+label:before {
+    color: #050e1e;
+}*/
+/*Correction actualités - grid system */
+.actus_content-item {
+  background-color: #fff;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .col-custom {
+    flex: 0 0 50%;
+    max-width: 100%;
+  }
+}
+/*changment police taille dans mon compte */
+div.cellTitle {
+    font-size: 15px;
+}
+
+.col-lg-12:first-child {
+  height: 80px;
+}
+.row{
+    padding-top: 0px !important;
+      padding-bottom: 0px !important;
+}
+
+
+@media only screen and (max-width: 600px) {
+a.ui-link {
+ margin:10px
+}
+}
+.ui-datepicker-month {
+  color: black !important;
+}
+.ui-datepicker-year {
+  color: black !important;
+}
+
+.mae-theme .ui-state-default, .mae-theme .ui-widget-content .ui-state-default {
+  color: black !important;
+}
+
+.school-year-registration-status {
+      margin-bottom: 15px !important;
+
+}
+.school2 .child-school-info .school-year-registration {
+  background-color: #e9e3e391;
+      padding: 15px;
+    margin: 5px;
+}
+
+.unit-label {
+  display: inline !important;
+}
+
+.ui-datepicker-header{
+  background:#1a4798 !important;
+}
+
+/*Menu cantine*/
+.menu-select{
+  margin-bottom:30px;
+  background-color: #0e3e7c;
+  color: white;
+  border-radius: 0;
+  border-color: transparent;
+  /*font-size: 20px;
+  font-weight: bold;*/
+  padding-top: 6px;
+  padding-right: 12px;
+  padding-bottom: 6px;
+  padding-left: 12px;
+}
+
+.menu-select:focus {
+  border-color: transparent;
+}
+
+.menu-select-option-title {
+
+}
+
+table.paleBlueRows {
+  font-family: Arial, Helvetica, sans-serif;
+  border: 1px solid #FFFFFF;
+  width: 100%;
+  height: 200px;
+  text-align: left;
+  border-collapse: collapse;
+}
+table.paleBlueRows td, table.paleBlueRows th {
+  border: 1px solid #FFFFFF;
+  padding: 3px 2px;
+}
+table.paleBlueRows tbody td {
+  font-size: 13px;
+}
+table.paleBlueRows tr:nth-child(even) {
+  background: #D0E4F5;
+}
+table.paleBlueRows thead {
+  background: #0B6FA4;
+  border-bottom: 5px solid #FFFFFF;
+}
+table.paleBlueRows thead th {
+  font-size: 17px;
+  font-weight: bold;
+  color: #FFFFFF;
+  text-align: center;
+  border-left: 2px solid #FFFFFF;
+}
+table.paleBlueRows thead th:first-child {
+  border-left: none;
+}
+
+table.paleBlueRows tfoot td {
+  font-size: 14px;
+}
+
+#select-school-by-name {
+  cursor: default;
+  font-size: 1em;
+}
+
+.dropdown-menu {
+  min-width: 100%;
+  padding: 0px;
+  border-radius: 0px;
+  background-color: #0e3e7c;
+  position: absolute;
+  display: none;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  z-index: 10;
+  border-radius: 0.25rem;
+  border-width: 0px;
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-large);
+  transition: all 0.3s ease-in-out;
+}
+
+.dropdown-menu-item {
+  padding: 2px 4px 2px 4px!important;
+}
+
+.dropdown-menu-item:hover {
+  background-color: #52525e;
+  cursor: default;
+}
+.dropdown-menu-search {
+  border-radius: 0px!important;
+}
+
+.btn-search {
+  min-width: 100%;
+  margin-bottom: 10px;
+  border-radius: 0px;
+  font-weight: bold;
+}
+
+.dropdown-menu-inner {
+  max-height: 150px;
+  overflow-y: scroll;
+  overflow-x: hidden;
+
+  &::-webkit-scrollbar {
+     width: 5px;
+     height: auto;
+  }
+
+  &::-webkit-scrollbar-thumb {
+     border-radius: 0.25rem;
+     background-color: var(--color-greys);
+     box-shadow: var(--shadow-small);
+  }
+}
+
+#map {
+  scroll-margin: 280px;
+}
+
+
+  /* [FIN] - Ajouts qui ne seront plus nécessaires dans les versions ultérieures (4.7.4+) */
+    	</style>
+    
+	<style>
+		iframe.autoHeight { width: 1px; min-width: 100%; }
+	</style>
+	<script type="text/javascript" src="/familles/script/shared/iframe-resizer-4.3.2/iframeResizer.min.js"></script></head><body class="template-body spec-page-132 ">
+	
+	<script type="text/javascript">
+		       	        	
+		$(document).on("click", ".ui-panel:has(.ui-panel-titlebar-icon) .ui-panel-titlebar", function (e) {
+			   
+		    if (e.target.className === "ui-panel-titlebar ui-widget-header ui-helper-clearfix ui-corner-all"
+		            || e.target.className === "ui-panel-title"){
+		        $(this).find("a.ui-panel-titlebar-icon").click();
+		    }
+		});	
+		
+		
+		if (PrimeFaces.widget.AccordionPanel) {
+		    PrimeFaces.widget.AccordionPanel.prototype.selectAll = function() {
+		        var $this = this;
+		        this.panels.each(function(index) {
+		            $this.select(index);
+		            if (!$this.cfg.multiple) {
+		                return false; // breaks
+		            }
+		        });
+		    };
+
+		    PrimeFaces.widget.AccordionPanel.prototype.unselectAll = function() {
+		        var $this = this;
+		        this.panels.each(function(index) {
+		            $this.unselect(index);
+		        });
+		    };
+		}
+		
+	</script><div id="exceptionBar" class="ui-notificationbar ui-widget ui-widget-content top spec-exceptionBar">
+		<div class="spec-exceptionBar-title">
+			<span class="glyphicon glyphicon-info-sign" aria-hidden="true"></span>
+			Attention :
+		</div>
+		
+		Une erreur est survenue suite à votre opération.<br /><span id="exceptionHandlerMessagePanelGroup"> <a id="j_idt64" href="#" class="ui-commandlink ui-widget btn btn-warning" onclick="PrimeFaces.ab({s:&quot;j_idt64&quot;,u:&quot;exceptionHandlerMessagePanelGroup&quot;,pa:[{name:&quot;exceptionMessage&quot;,value:&quot;&quot;}]});return false;">
+				<span class="glyphicon glyphicon-envelope" aria-hidden="true"></span>
+				Envoyer
+			</a></span> <a id="j_idt74" href="#" class="ui-commandlink ui-widget btn btn-default" onclick="PF('exceptionBar').hide();PrimeFaces.ab({s:&quot;j_idt74&quot;,u:&quot;exceptionBar&quot;});return false;">
+	    	<span class="glyphicon glyphicon-remove" aria-hidden="true"></span>
+	    	Fermer
+		</a></div><script id="exceptionBar_s" type="text/javascript">$(function(){PrimeFaces.cw("NotificationBar","exceptionBar",{id:"exceptionBar",position:"top",effect:"slide",effectSpeed:"normal"});});</script><div id="template-header" class="ui-panel ui-widget ui-widget-content ui-corner-all template-header " data-widget="widget_template_header"><div id="template-header_content" class="ui-panel-content ui-widget-content">
+		
+			<div class="container">
+
+	<div class="row">
+		<div class="col-lg-12 col-md-12 col-sm-9 col-xs-9">
+				<div id="permalinkHeader"><div class="row">
+<div class="col-md-5 " id="spec-title-header"><a href="/familles/"><img alt="" class="img-responsive" id="logo-header" src="/familles/custom-data/cms/media/design/thumb-logo-superminot-horizontal.png" style="max-width: 160px;" /></a></div>
+</div>
+				</div>
+					<div id="permalinkHeaderAuthentication" class="text-right">
+<form id="j_idt86" name="j_idt86" method="post" action="/familles/view/front/cms/index.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" enctype="application/x-www-form-urlencoded">
+<input type="hidden" name="j_idt86" value="j_idt86" />
+<a href="/familles/view/front/cms/maelisportail/logon.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="ui-link ui-widget spec-btn-logon">
+								<span class="glyphicon glyphicon-lock" aria-hidden="true"></span>
+								Connexion
+							</a><input type="hidden" name="javax.faces.ViewState" id="j_id1:javax.faces.ViewState:0" value="7314640679626837781:7323101320965204736" autocomplete="off" />
+</form>
+					</div>
+	
+		</div>
+		<div class="col-sm-3 col-xs-3 hidden-lg hidden-md spec-cms-front-menu">
+			
+			<div class="visible-xs visible-sm"><div id="spec-cms-front-menu-nav-mobile" class="ui-panel ui-widget ui-widget-content ui-corner-all" data-widget="widget_spec_cms_front_menu_nav_mobile"><div id="spec-cms-front-menu-nav-mobile_content" class="ui-panel-content ui-widget-content">
+					<a href="#" onclick="$('#spec-cms-front-menu-nav-mobile-item').toggle(); return false;" class="spec-menu-hamburger" title="Afficher le menu">
+						<span class="spec-menu-text">MENU</span>
+						<span class="glyphicon glyphicon-menu-hamburger" aria-hidden="true"></span>
+					</a></div></div><script id="spec-cms-front-menu-nav-mobile_s" type="text/javascript">PrimeFaces.cw("Panel","widget_spec_cms_front_menu_nav_mobile",{id:"spec-cms-front-menu-nav-mobile"});</script>
+				<div class="voffset-3"></div>
+			</div>
+		</div>
+	</div>
+	
+	<div class="row">
+		<div class="col-sm-12 col-xs-12"><div id="spec-cms-front-menu-nav-mobile-item" class="ui-panel ui-widget ui-widget-content ui-corner-all" style="display: none;" data-widget="widget_spec_cms_front_menu_nav_mobile_item"><div id="spec-cms-front-menu-nav-mobile-item_content" class="ui-panel-content ui-widget-content">
+
+	<div class="template-vertical-menu"><div id="j_idt101:j_idt102:0:j_idt104" class="ui-outputpanel ui-widget row">
+							<div class="col-sm-10 col-xs-10"><a href="https://superminot.marseille.fr/familles/fr/p/48/inscription-creche-ville-de-marseille.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="ui-link ui-widget ">Actualités</a>
+				        	</div>
+							<div class="col-sm-2 col-xs-2">
+									<div id="spec-cms-front-menu-nav-mobile-item-submenu-glyphicon-48" class="spec-cms-front-menu-nav-mobile-item-submenu">
+										<a href="#" onclick="$('#spec-cms-front-menu-nav-mobile-item-submenu-48').toggle(); toggleMenuNavSubMenuIcon($('.glyphicon', this)); return false;"><span class="glyphicon glyphicon-menu-right"></span>
+										</a>
+									</div>
+							</div>
+							
+							<div class="col-sm-12 col-xs-12" id="spec-cms-front-menu-nav-mobile-item-submenu-48" style="display: none;">
+					        </div></div><div id="j_idt101:j_idt102:1:j_idt104" class="ui-outputpanel ui-widget row">
+							<div class="col-sm-10 col-xs-10"><a href="/familles/fr/p/129/informations-pratiques-sur-les-creches.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" target="_blank" class="">La crèche</a>
+				        	</div>
+							<div class="col-sm-2 col-xs-2">
+									<div id="spec-cms-front-menu-nav-mobile-item-submenu-glyphicon-2" class="spec-cms-front-menu-nav-mobile-item-submenu">
+										<a href="#" onclick="$('#spec-cms-front-menu-nav-mobile-item-submenu-2').toggle(); toggleMenuNavSubMenuIcon($('.glyphicon', this)); return false;"><span class="glyphicon glyphicon-menu-right"></span>
+										</a>
+									</div>
+							</div>
+							
+							<div class="col-sm-12 col-xs-12" id="spec-cms-front-menu-nav-mobile-item-submenu-2" style="display: none;"><div id="j_idt101:j_idt102:1:j_idt125:0:j_idt127" class="ui-outputpanel ui-widget" style="padding-left: 20px;"><a href="https://superminot.marseille.fr/familles/fr/p/129/informations-pratiques-sur-les-creches.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="ui-link ui-widget ">Informations pratiques sur les crèches</a></div><div id="j_idt101:j_idt102:1:j_idt125:3:j_idt127" class="ui-outputpanel ui-widget" style="padding-left: 20px;"><a href="https://superminot.marseille.fr/familles/fr/p/10/demander-une-place-en-creche.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="ui-link ui-widget ">Demander une place en crèche</a></div>
+					        </div></div><div id="j_idt101:j_idt102:2:j_idt104" class="ui-outputpanel ui-widget row">
+							<div class="col-sm-10 col-xs-10"><a href="/familles/fr/p/130/informations-pratiques-sur-les-ecoles.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" target="_blank" class="">L'école</a>
+				        	</div>
+							<div class="col-sm-2 col-xs-2">
+									<div id="spec-cms-front-menu-nav-mobile-item-submenu-glyphicon-16" class="spec-cms-front-menu-nav-mobile-item-submenu">
+										<a href="#" onclick="$('#spec-cms-front-menu-nav-mobile-item-submenu-16').toggle(); toggleMenuNavSubMenuIcon($('.glyphicon', this)); return false;"><span class="glyphicon glyphicon-menu-right"></span>
+										</a>
+									</div>
+							</div>
+							
+							<div class="col-sm-12 col-xs-12" id="spec-cms-front-menu-nav-mobile-item-submenu-16" style="display: none;"><div id="j_idt101:j_idt102:2:j_idt125:1:j_idt127" class="ui-outputpanel ui-widget" style="padding-left: 20px;"><a href="https://superminot.marseille.fr/familles/fr/p/130/informations-pratiques-sur-les-ecoles.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="ui-link ui-widget ">Informations pratiques sur les écoles</a></div><div id="j_idt101:j_idt102:2:j_idt125:2:j_idt127" class="ui-outputpanel ui-widget" style="padding-left: 20px;"><a href="https://superminot.marseille.fr/familles/fr/p/17/inscription-et-derogation-scolaire.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="ui-link ui-widget ">Inscription et dérogation scolaire</a></div><div id="j_idt101:j_idt102:2:j_idt125:3:j_idt127" class="ui-outputpanel ui-widget" style="padding-left: 20px;"><a href="https://superminot.marseille.fr/familles/fr/p/173/rechercher-ou-contacter-une-ecole.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="ui-link ui-widget ">Rechercher ou contacter une école</a></div>
+					        </div></div><div id="j_idt101:j_idt102:3:j_idt104" class="ui-outputpanel ui-widget row">
+							<div class="col-sm-10 col-xs-10"><a href="/familles/fr/p/131/informations-pratiques-sur-les-cantines.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" target="_blank" class="">La cantine</a>
+				        	</div>
+							<div class="col-sm-2 col-xs-2">
+									<div id="spec-cms-front-menu-nav-mobile-item-submenu-glyphicon-80" class="spec-cms-front-menu-nav-mobile-item-submenu">
+										<a href="#" onclick="$('#spec-cms-front-menu-nav-mobile-item-submenu-80').toggle(); toggleMenuNavSubMenuIcon($('.glyphicon', this)); return false;"><span class="glyphicon glyphicon-menu-right"></span>
+										</a>
+									</div>
+							</div>
+							
+							<div class="col-sm-12 col-xs-12" id="spec-cms-front-menu-nav-mobile-item-submenu-80" style="display: none;"><div id="j_idt101:j_idt102:3:j_idt125:1:j_idt127" class="ui-outputpanel ui-widget" style="padding-left: 20px;"><a href="https://superminot.marseille.fr/familles/fr/p/131/informations-pratiques-sur-les-cantines.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="ui-link ui-widget ">Informations pratiques sur les cantines</a></div><div id="j_idt101:j_idt102:3:j_idt125:2:j_idt127" class="ui-outputpanel ui-widget" style="padding-left: 20px;"><a href="https://superminot.marseille.fr/familles/fr/p/107/s-inscrire-a-la-cantine.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="ui-link ui-widget ">S'inscrire à la cantine</a></div><div id="j_idt101:j_idt102:3:j_idt125:3:j_idt127" class="ui-outputpanel ui-widget" style="padding-left: 20px;"><a href="https://superminot.marseille.fr/familles/fr/p/155/consulter-les-menus-des-cantines.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="ui-link ui-widget ">Consulter les menus des cantines</a></div><div id="j_idt101:j_idt102:3:j_idt125:6:j_idt127" class="ui-outputpanel ui-widget" style="padding-left: 20px;"><a href="https://superminot.marseille.fr/familles/fr/p/156/modifier-les-jours-de-presence-a-la-cantine.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="ui-link ui-widget ">Modifier les jours de présence à la cantine</a></div>
+					        </div></div><div id="j_idt101:j_idt102:4:j_idt104" class="ui-outputpanel ui-widget row">
+							<div class="col-sm-10 col-xs-10"><a href="/familles/fr/p/132/informations-pratiques-sur-le-periscolaire.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" target="_blank" class="">Le périscolaire</a>
+				        	</div>
+							<div class="col-sm-2 col-xs-2">
+									<div id="spec-cms-front-menu-nav-mobile-item-submenu-glyphicon-97" class="spec-cms-front-menu-nav-mobile-item-submenu">
+										<a href="#" onclick="$('#spec-cms-front-menu-nav-mobile-item-submenu-97').toggle(); toggleMenuNavSubMenuIcon($('.glyphicon', this)); return false;"><span class="glyphicon glyphicon-menu-right"></span>
+										</a>
+									</div>
+							</div>
+							
+							<div class="col-sm-12 col-xs-12" id="spec-cms-front-menu-nav-mobile-item-submenu-97" style="display: none;"><div id="j_idt101:j_idt102:4:j_idt125:0:j_idt127" class="ui-outputpanel ui-widget" style="padding-left: 20px;"><a href="https://superminot.marseille.fr/familles/fr/p/132/informations-pratiques-sur-le-periscolaire.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="ui-link ui-widget active"><span class="glyphicon glyphicon-chevron-right"></span>Informations pratiques sur le périscolaire</a></div><div id="j_idt101:j_idt102:4:j_idt125:1:j_idt127" class="ui-outputpanel ui-widget" style="padding-left: 20px;"><a href="https://superminot.marseille.fr/familles/fr/p/117/s-inscrire-aux-activites-periscolaires.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="ui-link ui-widget ">S'inscrire aux activités périscolaires</a></div><div id="j_idt101:j_idt102:4:j_idt125:2:j_idt127" class="ui-outputpanel ui-widget" style="padding-left: 20px;"><a href="https://superminot.marseille.fr/familles/fr/p/128/modifier-les-jours-de-presence-au-periscolaire.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="ui-link ui-widget ">Modifier les jours de présence au périscolaire</a></div>
+					        </div>
+						        <script type="text/javascript">
+						        	$( document ).ready(function() {
+						        		$('#spec-cms-front-menu-nav-mobile-item-submenu-97').toggle();
+						        		toggleMenuNavSubMenuIcon($('#spec-cms-front-menu-nav-mobile-item-submenu-glyphicon-97 a .glyphicon'));
+						        	});
+						        </script></div><div id="j_idt101:j_idt102:5:j_idt104" class="ui-outputpanel ui-widget row">
+							<div class="col-sm-10 col-xs-10"><a href="/familles/fr/p/154/rechercher-un-centre-aere-pres-de-chez-vous.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" target="_blank" class="">Le centre aéré</a>
+				        	</div>
+							<div class="col-sm-2 col-xs-2">
+									<div id="spec-cms-front-menu-nav-mobile-item-submenu-glyphicon-153" class="spec-cms-front-menu-nav-mobile-item-submenu">
+										<a href="#" onclick="$('#spec-cms-front-menu-nav-mobile-item-submenu-153').toggle(); toggleMenuNavSubMenuIcon($('.glyphicon', this)); return false;"><span class="glyphicon glyphicon-menu-right"></span>
+										</a>
+									</div>
+							</div>
+							
+							<div class="col-sm-12 col-xs-12" id="spec-cms-front-menu-nav-mobile-item-submenu-153" style="display: none;"><div id="j_idt101:j_idt102:5:j_idt125:0:j_idt127" class="ui-outputpanel ui-widget" style="padding-left: 20px;"><a href="https://superminot.marseille.fr/familles/fr/p/154/rechercher-un-centre-aere.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="ui-link ui-widget ">Rechercher un centre aéré</a></div>
+					        </div></div><div id="j_idt101:j_idt102:6:j_idt104" class="ui-outputpanel ui-widget row">
+							<div class="col-sm-10 col-xs-10"><a href="/familles/fr/p/134/payer-mes-factures.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" target="_blank" class="">Mes factures et attestations</a>
+				        	</div>
+							<div class="col-sm-2 col-xs-2">
+									<div id="spec-cms-front-menu-nav-mobile-item-submenu-glyphicon-135" class="spec-cms-front-menu-nav-mobile-item-submenu">
+										<a href="#" onclick="$('#spec-cms-front-menu-nav-mobile-item-submenu-135').toggle(); toggleMenuNavSubMenuIcon($('.glyphicon', this)); return false;"><span class="glyphicon glyphicon-menu-right"></span>
+										</a>
+									</div>
+							</div>
+							
+							<div class="col-sm-12 col-xs-12" id="spec-cms-front-menu-nav-mobile-item-submenu-135" style="display: none;"><div id="j_idt101:j_idt102:6:j_idt125:1:j_idt127" class="ui-outputpanel ui-widget" style="padding-left: 20px;"><a href="https://superminot.marseille.fr/familles/fr/p/134/payer-mes-factures.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="ui-link ui-widget ">Consulter et payer mes factures</a></div><div id="j_idt101:j_idt102:6:j_idt125:2:j_idt127" class="ui-outputpanel ui-widget" style="padding-left: 20px;"><a href="https://superminot.marseille.fr/familles/fr/p/158/autorisation-de-prelevement-bancaire-cantine-et-periscolaire.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="ui-link ui-widget ">Autorisation de prélèvement bancaire (cantine et périscolaire)</a></div><div id="j_idt101:j_idt102:6:j_idt125:3:j_idt127" class="ui-outputpanel ui-widget" style="padding-left: 20px;"><a href="https://superminot.marseille.fr/familles/fr/p/108/obtenir-une-attestation-fiscale-pour-la-creche.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="ui-link ui-widget ">Obtenir une attestation fiscale pour la crèche</a></div><div id="j_idt101:j_idt102:6:j_idt125:4:j_idt127" class="ui-outputpanel ui-widget" style="padding-left: 20px;"><a href="https://superminot.marseille.fr/familles/fr/p/111/obtenir-une-attestation-fiscale-pour-le-periscolaire-du-1er-janvier-au-10-juillet-2025.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="ui-link ui-widget ">Obtenir une attestation fiscale pour le périscolaire du 1er janvier au 10 juillet 2025</a></div><div id="j_idt101:j_idt102:6:j_idt125:5:j_idt127" class="ui-outputpanel ui-widget" style="padding-left: 20px;"><a href="https://superminot.marseille.fr/familles/fr/p/169/obtenir-une-attestation-fiscale-pour-le-periscolaire-du-1er-septembre-au-31-decembre-2025.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="ui-link ui-widget ">Obtenir une attestation fiscale pour le périscolaire du 1er septembre au 31 décembre 2025</a></div>
+					        </div></div><div id="j_idt101:j_idt102:9:j_idt104" class="ui-outputpanel ui-widget row">
+							<div class="col-sm-10 col-xs-10"><a href="https://superminot.marseille.fr/familles/fr/p/11/mon-compte.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="ui-link ui-widget ">Mon compte</a>
+				        	</div>
+							<div class="col-sm-2 col-xs-2">
+									<div id="spec-cms-front-menu-nav-mobile-item-submenu-glyphicon-11" class="spec-cms-front-menu-nav-mobile-item-submenu">
+										<a href="#" onclick="$('#spec-cms-front-menu-nav-mobile-item-submenu-11').toggle(); toggleMenuNavSubMenuIcon($('.glyphicon', this)); return false;"><span class="glyphicon glyphicon-menu-right"></span>
+										</a>
+									</div>
+							</div>
+							
+							<div class="col-sm-12 col-xs-12" id="spec-cms-front-menu-nav-mobile-item-submenu-11" style="display: none;"><div id="j_idt101:j_idt102:9:j_idt125:2:j_idt127" class="ui-outputpanel ui-widget" style="padding-left: 20px;"><a href="https://superminot.marseille.fr/familles/fr/p/25/modifier-ma-fiche.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="ui-link ui-widget ">Modifier ma fiche</a></div><div id="j_idt101:j_idt102:9:j_idt125:3:j_idt127" class="ui-outputpanel ui-widget" style="padding-left: 20px;"><a href="https://superminot.marseille.fr/familles/fr/p/26/ajouter-ou-modifier-la-fiche-d-un-enfant.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="ui-link ui-widget ">Ajouter ou modifier la fiche d'un enfant</a></div><div id="j_idt101:j_idt102:9:j_idt125:5:j_idt127" class="ui-outputpanel ui-widget" style="padding-left: 20px;"><a href="https://superminot.marseille.fr/familles/fr/p/28/effectuer-un-changement-d-adresse.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="ui-link ui-widget ">Effectuer un changement d'adresse</a></div>
+					        </div></div><div id="j_idt101:j_idt102:10:j_idt104" class="ui-outputpanel ui-widget row">
+							<div class="col-sm-10 col-xs-10"><a href="https://superminot.marseille.fr/familles/fr/p/46/aide-formulaires.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="ui-link ui-widget ">Aide & formulaires</a>
+				        	</div>
+							<div class="col-sm-2 col-xs-2">
+							</div>
+							
+							<div class="col-sm-12 col-xs-12" id="spec-cms-front-menu-nav-mobile-item-submenu-46" style="display: none;">
+					        </div></div>
+	</div></div></div><script id="spec-cms-front-menu-nav-mobile-item_s" type="text/javascript">PrimeFaces.cw("Panel","widget_spec_cms_front_menu_nav_mobile_item",{id:"spec-cms-front-menu-nav-mobile-item"});</script>
+		</div>
+	</div>
+	
+	<script type="text/javascript">
+		// Manage empty submenu
+		$( document ).ready(function() {
+			$('.spec-cms-front-menu-nav-mobile-item-submenu').each(function() {
+				var idDivSubMenu = $(this).attr('id').replace('glyphicon-', '') ;
+				// console.log(idDivSubMenu);
+				// console.log('***' + $('#' + idDivSubMenu).html().trim() + '***') ;
+				if (!$('#' + idDivSubMenu).html().trim()) {
+					$('a', this).hide();
+				}
+			});
+		});
+		
+		function toggleMenuNavSubMenuIcon(varGlyphicon) {
+			
+			if (varGlyphicon.hasClass('glyphicon-menu-right')) {
+				varGlyphicon.removeClass('glyphicon-menu-right');
+				varGlyphicon.addClass('glyphicon-menu-down');
+			}
+			else {
+				varGlyphicon.removeClass('glyphicon-menu-down');
+				varGlyphicon.addClass('glyphicon-menu-right');
+			}
+			
+			return ;
+		}
+	</script>
+			</div>
+	
+	<nav id="spec-cms-front-menu-nav-horizontal">
+		<div class="container">
+			<ul class="template-horizontal-menu">
+						<li class="level1 menu-item-48 "><a href="https://superminot.marseille.fr/familles/fr/p/48/inscription-creche-ville-de-marseille.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="ui-link ui-widget ">Actualités</a>
+							<ul class="level2">
+					        </ul>
+	
+						</li>
+						<li class="level1 menu-item-2 "><a href="/familles/fr/p/129/informations-pratiques-sur-les-creches.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="">La crèche</a>
+							<ul class="level2">
+									<li class="level2 menu-item-129"><a href="https://superminot.marseille.fr/familles/fr/p/129/informations-pratiques-sur-les-creches.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="ui-link ui-widget ">Informations pratiques sur les crèches</a>
+					        		</li>
+									<li class="level2 menu-item-10"><a href="https://superminot.marseille.fr/familles/fr/p/10/demander-une-place-en-creche.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="ui-link ui-widget ">Demander une place en crèche</a>
+					        		</li>
+					        </ul>
+	
+						</li>
+						<li class="level1 menu-item-16 "><a href="/familles/fr/p/130/informations-pratiques-sur-les-ecoles.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="">L'école</a>
+							<ul class="level2">
+									<li class="level2 menu-item-130"><a href="https://superminot.marseille.fr/familles/fr/p/130/informations-pratiques-sur-les-ecoles.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="ui-link ui-widget ">Informations pratiques sur les écoles</a>
+					        		</li>
+									<li class="level2 menu-item-17"><a href="https://superminot.marseille.fr/familles/fr/p/17/inscription-et-derogation-scolaire.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="ui-link ui-widget ">Inscription et dérogation scolaire</a>
+					        		</li>
+									<li class="level2 menu-item-173"><a href="https://superminot.marseille.fr/familles/fr/p/173/rechercher-ou-contacter-une-ecole.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="ui-link ui-widget ">Rechercher ou contacter une école</a>
+					        		</li>
+					        </ul>
+	
+						</li>
+						<li class="level1 menu-item-80 "><a href="/familles/fr/p/131/informations-pratiques-sur-les-cantines.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="">La cantine</a>
+							<ul class="level2">
+									<li class="level2 menu-item-131"><a href="https://superminot.marseille.fr/familles/fr/p/131/informations-pratiques-sur-les-cantines.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="ui-link ui-widget ">Informations pratiques sur les cantines</a>
+					        		</li>
+									<li class="level2 menu-item-107"><a href="https://superminot.marseille.fr/familles/fr/p/107/s-inscrire-a-la-cantine.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="ui-link ui-widget ">S'inscrire à la cantine</a>
+					        		</li>
+									<li class="level2 menu-item-155"><a href="https://superminot.marseille.fr/familles/fr/p/155/consulter-les-menus-des-cantines.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="ui-link ui-widget ">Consulter les menus des cantines</a>
+					        		</li>
+									<li class="level2 menu-item-156"><a href="https://superminot.marseille.fr/familles/fr/p/156/modifier-les-jours-de-presence-a-la-cantine.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="ui-link ui-widget ">Modifier les jours de présence à la cantine</a>
+					        		</li>
+					        </ul>
+	
+						</li>
+						<li class="level1 menu-item-97 active"><a href="/familles/fr/p/132/informations-pratiques-sur-le-periscolaire.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="">Le périscolaire</a>
+							<ul class="level2">
+									<li class="level2 menu-item-132"><a href="https://superminot.marseille.fr/familles/fr/p/132/informations-pratiques-sur-le-periscolaire.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="ui-link ui-widget active"><span class="glyphicon glyphicon-chevron-right"></span>Informations pratiques sur le périscolaire</a>
+					        		</li>
+									<li class="level2 menu-item-117"><a href="https://superminot.marseille.fr/familles/fr/p/117/s-inscrire-aux-activites-periscolaires.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="ui-link ui-widget ">S'inscrire aux activités périscolaires</a>
+					        		</li>
+									<li class="level2 menu-item-128"><a href="https://superminot.marseille.fr/familles/fr/p/128/modifier-les-jours-de-presence-au-periscolaire.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="ui-link ui-widget ">Modifier les jours de présence au périscolaire</a>
+					        		</li>
+					        </ul>
+	
+						</li>
+						<li class="level1 menu-item-153 "><a href="/familles/fr/p/154/rechercher-un-centre-aere-pres-de-chez-vous.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="">Le centre aéré</a>
+							<ul class="level2">
+									<li class="level2 menu-item-154"><a href="https://superminot.marseille.fr/familles/fr/p/154/rechercher-un-centre-aere.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="ui-link ui-widget ">Rechercher un centre aéré</a>
+					        		</li>
+					        </ul>
+	
+						</li>
+						<li class="level1 menu-item-135 "><a href="/familles/fr/p/134/payer-mes-factures.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="">Mes factures et attestations</a>
+							<ul class="level2">
+									<li class="level2 menu-item-134"><a href="https://superminot.marseille.fr/familles/fr/p/134/payer-mes-factures.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="ui-link ui-widget ">Consulter et payer mes factures</a>
+					        		</li>
+									<li class="level2 menu-item-158"><a href="https://superminot.marseille.fr/familles/fr/p/158/autorisation-de-prelevement-bancaire-cantine-et-periscolaire.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="ui-link ui-widget ">Autorisation de prélèvement bancaire (cantine et périscolaire)</a>
+					        		</li>
+									<li class="level2 menu-item-108"><a href="https://superminot.marseille.fr/familles/fr/p/108/obtenir-une-attestation-fiscale-pour-la-creche.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="ui-link ui-widget ">Obtenir une attestation fiscale pour la crèche</a>
+					        		</li>
+									<li class="level2 menu-item-111"><a href="https://superminot.marseille.fr/familles/fr/p/111/obtenir-une-attestation-fiscale-pour-le-periscolaire-du-1er-janvier-au-10-juillet-2025.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="ui-link ui-widget ">Obtenir une attestation fiscale pour le périscolaire du 1er janvier au 10 juillet 2025</a>
+					        		</li>
+									<li class="level2 menu-item-169"><a href="https://superminot.marseille.fr/familles/fr/p/169/obtenir-une-attestation-fiscale-pour-le-periscolaire-du-1er-septembre-au-31-decembre-2025.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="ui-link ui-widget ">Obtenir une attestation fiscale pour le périscolaire du 1er septembre au 31 décembre 2025</a>
+					        		</li>
+					        </ul>
+	
+						</li>
+						<li class="level1 menu-item-11 "><a href="https://superminot.marseille.fr/familles/fr/p/11/mon-compte.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="ui-link ui-widget ">Mon compte</a>
+							<ul class="level2">
+									<li class="level2 menu-item-25"><a href="https://superminot.marseille.fr/familles/fr/p/25/modifier-ma-fiche.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="ui-link ui-widget ">Modifier ma fiche</a>
+					        		</li>
+									<li class="level2 menu-item-26"><a href="https://superminot.marseille.fr/familles/fr/p/26/ajouter-ou-modifier-la-fiche-d-un-enfant.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="ui-link ui-widget ">Ajouter ou modifier la fiche d'un enfant</a>
+					        		</li>
+									<li class="level2 menu-item-28"><a href="https://superminot.marseille.fr/familles/fr/p/28/effectuer-un-changement-d-adresse.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="ui-link ui-widget ">Effectuer un changement d'adresse</a>
+					        		</li>
+					        </ul>
+	
+						</li>
+						<li class="level1 menu-item-46 "><a href="https://superminot.marseille.fr/familles/fr/p/46/aide-formulaires.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="ui-link ui-widget ">Aide & formulaires</a>
+	
+						</li>
+			</ul>
+		</div>
+	</nav></div></div><script id="template-header_s" type="text/javascript">PrimeFaces.cw("Panel","widget_template_header",{id:"template-header"});</script><div id="j_idt169"></div><script id="j_idt169_s" type="text/javascript">$(function(){PrimeFaces.cw("Sticky","widget_j_idt169",{id:"j_idt169",target:"template-header"});});</script>
+		
+		
+		<div class="template-content-header">
+		</div><div id="template-banner" class="ui-outputpanel ui-widget hidden-xs"><img src="/familles/custom/img/module/home/frame/_img_header_cadre2;jsessionid=29EA76C7809276693F0D740C04360EA9" style="margin: auto;" class="img-responsive" /></div>
+	
+    
+	<div class="container">
+		<div class="row">
+			<div class="col-sm-12"><span id="defaultActionGrowl"></span><script id="defaultActionGrowl_s" type="text/javascript">$(function(){PrimeFaces.cw('Growl','widget_defaultActionGrowl',{id:'defaultActionGrowl',sticky:false,life:6000,escape:true,msgs:[]});});</script><div id="defaultActionMessages" class="ui-messages ui-widget" aria-live="polite"></div>
+							
+				
+				<div class="template-content">
+				
+					
+					<div class="row">
+						<div class="col-md-3">
+	
+	<nav id="spec-cms-front-menu-nav"><div id="j_idt177" class="ui-panel ui-widget ui-widget-content ui-corner-all" data-widget="widget_j_idt177"><div id="j_idt177_content" class="ui-panel-content ui-widget-content">
+
+	<div class="template-vertical-menu"><div id="j_idt178:j_idt179:0:j_idt180" class="ui-outputpanel ui-widget level1 menu-item-48 "><a href="https://superminot.marseille.fr/familles/fr/p/48/inscription-creche-ville-de-marseille.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="ui-link ui-widget ">Actualités</a></div><div id="j_idt178:j_idt179:1:j_idt180" class="ui-outputpanel ui-widget level1 menu-item-2 "><a href="/familles/fr/p/129/informations-pratiques-sur-les-creches.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="">La crèche</a></div><div id="j_idt178:j_idt179:2:j_idt180" class="ui-outputpanel ui-widget level1 menu-item-16 "><a href="/familles/fr/p/130/informations-pratiques-sur-les-ecoles.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="">L'école</a></div><div id="j_idt178:j_idt179:3:j_idt180" class="ui-outputpanel ui-widget level1 menu-item-80 "><a href="/familles/fr/p/131/informations-pratiques-sur-les-cantines.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="">La cantine</a></div><div id="j_idt178:j_idt179:4:j_idt180" class="ui-outputpanel ui-widget level1 menu-item-97 parentActive"><a href="/familles/fr/p/132/informations-pratiques-sur-le-periscolaire.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="">Le périscolaire</a><div id="j_idt178:j_idt179:4:j_idt189:0:j_idt190" class="ui-outputpanel ui-widget level2 menu-item-132" style="padding-left: 20px;"><a href="https://superminot.marseille.fr/familles/fr/p/132/informations-pratiques-sur-le-periscolaire.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="ui-link ui-widget active"><span class="glyphicon glyphicon-chevron-right"></span>Informations pratiques sur le périscolaire</a></div><div id="j_idt178:j_idt179:4:j_idt189:1:j_idt190" class="ui-outputpanel ui-widget level2 menu-item-117" style="padding-left: 20px;"><a href="https://superminot.marseille.fr/familles/fr/p/117/s-inscrire-aux-activites-periscolaires.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="ui-link ui-widget ">S'inscrire aux activités périscolaires</a></div><div id="j_idt178:j_idt179:4:j_idt189:2:j_idt190" class="ui-outputpanel ui-widget level2 menu-item-128" style="padding-left: 20px;"><a href="https://superminot.marseille.fr/familles/fr/p/128/modifier-les-jours-de-presence-au-periscolaire.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="ui-link ui-widget ">Modifier les jours de présence au périscolaire</a></div></div><div id="j_idt178:j_idt179:5:j_idt180" class="ui-outputpanel ui-widget level1 menu-item-153 "><a href="/familles/fr/p/154/rechercher-un-centre-aere-pres-de-chez-vous.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="">Le centre aéré</a></div><div id="j_idt178:j_idt179:6:j_idt180" class="ui-outputpanel ui-widget level1 menu-item-135 "><a href="/familles/fr/p/134/payer-mes-factures.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="">Mes factures et attestations</a></div><div id="j_idt178:j_idt179:9:j_idt180" class="ui-outputpanel ui-widget level1 menu-item-11 "><a href="https://superminot.marseille.fr/familles/fr/p/11/mon-compte.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="ui-link ui-widget ">Mon compte</a></div><div id="j_idt178:j_idt179:10:j_idt180" class="ui-outputpanel ui-widget level1 menu-item-46 "><a href="https://superminot.marseille.fr/familles/fr/p/46/aide-formulaires.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" class="ui-link ui-widget ">Aide & formulaires</a></div>
+	</div></div></div><script id="j_idt177_s" type="text/javascript">PrimeFaces.cw("Panel","widget_j_idt177",{id:"j_idt177"});</script>
+	
+	</nav>
+						</div>
+						<div class="col-md-9"><div id="j_idt203" class="ui-panel ui-widget ui-widget-content ui-corner-all" data-widget="widget_j_idt203"><div id="j_idt203_content" class="ui-panel-content ui-widget-content"><div id="j_idt204" class="ui-outputpanel ui-widget">
+			<h1 class="title-header-label">Informations pratiques sur le périscolaire</h1><p>&nbsp;</p>
+
+<p><img alt="" src="https://superminot.marseille.fr/familles/custom-data/cms/media/photos/peinture2-pano.png" width="100%" /></p>
+
+<p>&nbsp;</p>
+
+<div class="faq-answer">
+<p>Le matin avant la classe, et le soir apr&egrave;s la fin des cours, les enfants peuvent &ecirc;tre accueillis &agrave; l&rsquo;&eacute;cole. Plusieurs activit&eacute;s p&eacute;riscolaires sont propos&eacute;es pour les accompagner dans leurs apprentissages et leur &eacute;panouissement.</p>
+</div>
+
+<p>&nbsp;</p>
+
+<h2>Quelles sont les diff&eacute;rentes activit&eacute;s p&eacute;riscolaires qui sont propos&eacute;es ?</h2>
+
+<div class="faq-answer">
+<div class="faq-section">
+<p class="faq-section-title">Les accueils du matin</p>
+
+<p>Il s&rsquo;agit d&rsquo;activit&eacute;s calmes pour commencer la journ&eacute;e paisiblement. Les enfants peuvent &ecirc;tre d&eacute;pos&eacute;s entre <u>7h30 et 8h10</u>.</p>
+
+<p>Ces accueils sont payants. Ils sont ouverts dans toutes les &eacute;coles o&ugrave; il y a au moins 5 enfants inscrits.</p>
+</div>
+
+<div class="faq-section">
+<p class="faq-section-title">Les animations du soir</p>
+
+<p>De <u>16h30 &agrave; 18h00</u>, les enfants peuvent participer &agrave; des animations &eacute;ducatives en lien avec le projet p&eacute;dagogique de l&rsquo;&eacute;cole. Les activit&eacute;s sont vari&eacute;es et adapt&eacute;es selon les &acirc;ges.</p>
+
+<p>Certaines &eacute;coles b&eacute;n&eacute;ficient d&#39;une exp&eacute;rimentation o&ugrave; les accueils ont lieu jusqu&#39;&agrave; 18h30 (la liste des &eacute;coles concern&eacute;es est disponible <a href="https://superminot.marseille.fr/familles/module/form/consult.dhtml?method=download&amp;id=56">en cliquant ici</a>).</p>
+
+<p>Ces accueils sont payants. Ils sont ouverts dans toutes les &eacute;coles o&ugrave; il y a au moins 5 enfants inscrits.</p>
+
+<p>Les enfants peuvent &ecirc;tre r&eacute;cup&eacute;r&eacute;s &agrave; partir de 17h30. Exceptionnellement, et pour une raison imp&eacute;rieuse et justifi&eacute;e (par exemple : rendez-vous m&eacute;dical), un enfant peut &ecirc;tre r&eacute;cup&eacute;r&eacute; avant 17h30.</p>
+</div>
+
+<div class="faq-section">
+<p class="faq-section-title">Les &eacute;tudes surveill&eacute;es</p>
+
+<p>Les enfants peuvent participer aux &eacute;tudes surveill&eacute;es de <u>16h30 &agrave; 17h30</u>&nbsp;(jusqu'à 18h ou 18h30 dans certaines &eacute;coles). Il s&#39;agit d&#39;un temps durant lequel l&#39;&eacute;l&egrave;ve peut effectuer un travail personnel.</p>
+
+<p>La pr&eacute;inscription se fait sur le site Superminot. Pour confirmer une demande d&#39;inscription vous devez vous rapprocher de la Direction de l&#39;&eacute;cole.</p>
+
+<p>L&rsquo;inscription est gratuite pour les familles (la Ville de Marseille prend en charge le co&ucirc;t de ces &eacute;tudes). Les &eacute;tudes sont ouvertes dans les &eacute;coles o&ugrave; il y a des enseignants volontaires pour surveiller les enfants.</p>
+Un enfant peut &ecirc;tre inscrit aux &eacute;tudes surveill&eacute;es certains soirs et fr&eacute;quenter les animations p&eacute;riscolaires les autres soirs.
+
+<p>&nbsp;</p>
+</div>
+</div>
+
+<h2>O&ugrave; se d&eacute;roulent les activit&eacute;s p&eacute;riscolaires ?</h2>
+
+<div class="faq-answer">
+<p>Toutes les activit&eacute;s ont lieu &agrave; l&rsquo;int&eacute;rieur de l&#39;&eacute;cole.</p>
+</div>
+
+<p>&nbsp;</p>
+
+<h2>Qui encadre les temps p&eacute;riscolaires ?</h2>
+
+<div class="faq-answer">
+<p>Lors des accueils du matin et des animations du soir, les animatrices et animateurs qui sont avec les enfants font partie d&rsquo;associations.</p>
+
+<p>Dans environ 80 &eacute;coles, l&rsquo;accueil du matin est assur&eacute; par le personnel municipal (ATSEM).</p>
+
+<p>Pour les &eacute;tudes surveill&eacute;es, ce sont des enseignants qui sont avec les enfants.</p>
+</div>
+
+<h2>&nbsp;</h2>
+
+<h2>Que faire si un enfant est porteur de handicap et a besoin d&#39;un am&eacute;nagement&nbsp;ou d&rsquo;un accompagnement sp&eacute;cifique ?</h2>
+
+<div class="faq-answer">
+<p>Afin d&#39;&eacute;tudier l&rsquo;achat de mat&eacute;riel, l&#39;am&eacute;nagement ou un accompagnement d&eacute;di&eacute; durant le temps d&#39;accueil p&eacute;riscolaire, vous devez contacter le service handicap par mail &agrave; <a href="mailto:inclusion@marseille.fr">inclusion@marseille.fr</a> :</p>
+
+<ul>
+	<li>en joingant la notification MDPH de l&#39;enfant (si vous en avez une) ;</li>
+	<li>en joingnant le carnet de suivi <a href="https://superminot.marseille.fr/familles/module/form/consult.dhtml?method=download&amp;id=57">t&eacute;l&eacute;chargeable en cliquant ici</a> ;</li>
+	<li>en indiquant le nom de l&#39;&eacute;cole de l&#39;enfant et les jours d&#39;accueil p&eacute;riscolaires souhait&eacute;s.</li>
+</ul>
+</div>
+
+<p>&nbsp;</p>
+
+<h2>Comment inscrire un enfant ?</h2>
+
+<div class="faq-answer">
+<p>Pour les accueils du matin et les animations du soir :</p>
+
+<ul>
+	<li>sur le site Superminot dans la rubrique <a href="https://superminot.marseille.fr/familles/fr/p/117/inscription-aux-activites-periscolaires.xhtml">Le p&eacute;riscolaire &gt; Inscription aux activit&eacute;s p&eacute;riscolaires</a> ;</li>
+	<li>&agrave; l&rsquo;Accueil Superminot, au 40 rue Fauchier 13002 Marseille, du lundi au vendredi de <u>8h &agrave; 12h</u> et de <u>13h &agrave; 16h</u> ;</li>
+	<li>dans un Bureau Municipal de Proximit&eacute; de <u>8h &agrave; 17h</u> en journ&eacute;e continue (<a href="https://www.marseille.fr/bmdp" target="_blank">liste disponible en cliquant ici</a>).</li>
+</ul>
+
+<p>Lors de l&rsquo;inscription, vous devez indiquer lors de quels jours de la semaine seront pr&eacute;sent les enfants (par exemple : tous les lundis et tous les jeudi).</p>
+
+<p>Une fois votre inscription r&eacute;alis&eacute;e, vous pourrez vous rendre sur le site Superminot pour modifier les jours de pr&eacute;sence de vos enfants (rubrique <a href="https://superminot.marseille.fr/familles/fr/p/128/modifier-les-jours-de-presence-au-periscolaire.xhtml">Le p&eacute;riscolaire &gt; Modifier les jours de pr&eacute;sence au p&eacute;riscolaire</a>).</p>
+
+<p>Pour les &eacute;tudes surveill&eacute;es, il est conseill&eacute; de vous rapprocher de la directrice ou du directeur de l&rsquo;&eacute;cole.</p>
+</div>
+
+<p>&nbsp;</p>
+
+<h2>Quel sont les tarifs des activit&eacute;s p&eacute;riscolaires ?</h2>
+
+<div class="faq-answer">
+<p>Pour les accueils du matin et les animations du soir, le prix est calcul&eacute; en fonction du Quotient familial CAF des responsables l&eacute;gaux.</p>
+
+<p>Si la famille n&rsquo;a pas de compte CAF, il pourra &ecirc;tre demand&eacute; le dernier avis d&rsquo;imposition ou tout type de documents permettant de calculer un tarif (par exemple : attestation de l&rsquo;administration fiscale, derniers bulletins de salaire, etc.).</p>
+
+<p>La grille tarifaire est <a href="https://superminot.marseille.fr/familles/module/form/consult.dhtml?method=download&amp;id=12" target="_blank">disponible en cliquant ici</a>.</p>
+
+<p>Pour les &eacute;tudes surveill&eacute;es, l&rsquo;inscription est gratuite.</p>
+</div>
+
+<p>&nbsp;</p>
+
+<h2>Comment d&eacute;sinscrire un enfant ?</h2>
+
+<div class="faq-answer">
+<p>Pour d&eacute;sinscrire un enfant, vous pouvez remplir le formulaire <a href="https://superminot.marseille.fr/familles/module/form/consult.dhtml?method=download&amp;id=63" target="_blank">disponible en cliquant ici</a>, et l&rsquo;envoyer &agrave; <a href="mailto:garderie.webmestre@marseille.fr">periscolaire@marseille.fr</a></p>
+
+<p>Vous pouvez aussi faire la d&eacute;sinscription :</p>
+
+<ul>
+	<li>&agrave; l&rsquo;Accueil Superminot, au 40 rue Fauchier 13002 Marseille, du lundi au vendredi de <u>8h &agrave; 12h</u> et de <u>13h &agrave; 16h</u> ;</li>
+	<li>dans un Bureau Municipal de Proximit&eacute; de <u>8h &agrave; 17h</u> (<a href="https://www.marseille.fr/bmdp" target="_blank">liste disponible en cliquant ici</a>).</li>
+</ul>
+</div>
+
+<p>&nbsp;</p>
+
+<h2>Comment payer mes factures ?</h2>
+
+<div class="faq-answer">
+<p>Depuis septembre 2025, les factures p&eacute;riscolaires et cantines sont fusionn&eacute;es.</p>
+
+<p>Chaque mois, vous recevez la facture du mois pr&eacute;c&eacute;dent. Par exemple, <span data-mce-style="font-weight: bold !important;" style="font-weight: bold !important;">la facture pour les repas du mois de septembre est disponible &agrave; partir de mi-octobre</span>.</p>
+
+<div class="faq-answer">
+<p>Vous pouvez payer vos factures :</p>
+
+<ul>
+	<li>par <span data-mce-style="font-weight: bold !important;" style="font-weight: bold !important;">carte bancaire</span> sur le site Superminot, dans la rubrique <a data-mce-href="https://superminot.marseille.fr/familles/fr/p/134/payer-mes-factures.xhtml" href="https://superminot.marseille.fr/familles/fr/p/134/payer-mes-factures.xhtml" target="_blank">Mes factures et attestations &gt; Payer mes factures</a> ;</li>
+	<li>par <span data-mce-style="font-weight: bold !important;" style="font-weight: bold !important;">pr&eacute;l&egrave;vement bancaire automatique </span> <a data-mce-href="https://superminot.marseille.fr/familles/fr/p/158/autorisation-de-prelevement-bancaire-cantine-et-periscolaire.xhtml" href="https://superminot.marseille.fr/familles/fr/p/158/autorisation-de-prelevement-bancaire-cantine-et-periscolaire.xhtml" target="_blank">(cliquez ici pour mettre en place ce moyen de paiement)</a>.</li>
+</ul>
+
+<p>Si vous rencontrez des difficult&eacute;s avec ces moyens de paiement, vous pouvez r&eacute;gler vos factures en guichet :</p>
+
+<ul>
+	<li>par <span data-mce-style="font-weight: bold !important;" style="font-weight: bold !important;">carte bancaire</span> dans un des 20 Bureaux Municipaux de Proximit&eacute; <a data-mce-href="https://www.marseille.fr/bmdp" href="https://www.marseille.fr/bmdp" target="_blank">(liste disponible en cliquant ici)</a> ou &agrave; l&#39;Accueil Superminot (<a data-mce-href="https://www.google.com/maps/place/40+Rue+Fauchier,+13002+Marseille/@43.3038368,5.3664922,17z/data=!3m1!4b1!4m6!3m5!1s0x12c9c0eb9413fd29:0xfc7f4cf9abacbfdb!8m2!3d43.3038368!4d5.3690671!16s%2Fg%2F11c24mgc9_?entry=ttu&amp;g_ep=EgoyMDI1MTAwMS4wIKXMDSoASAFQAw%3D%3D" href="https://www.google.com/maps/place/40+Rue+Fauchier,+13002+Marseille/@43.3038368,5.3664922,17z/data=!3m1!4b1!4m6!3m5!1s0x12c9c0eb9413fd29:0xfc7f4cf9abacbfdb!8m2!3d43.3038368!4d5.3690671!16s%2Fg%2F11c24mgc9_?entry=ttu&amp;g_ep=EgoyMDI1MTAwMS4wIKXMDSoASAFQAw%3D%3D" target="_blank">40 rue Fauchier 13002 Marseille</a>, du lundi au vendredi de <span data-mce-style="text-decoration: underline !important;" style="text-decoration: underline !important;">8h &agrave; 12h</span> et de <span data-mce-style="text-decoration: underline !important;" style="text-decoration: underline !important;">13h &agrave; 16h</span>) ;</li>
+	<li>par <span data-mce-style="font-weight: bold !important;" style="font-weight: bold !important;">ch&egrave;que ou esp&egrave;ce</span> &agrave; l&#39;Accueil Superminot (<a data-mce-href="https://www.google.com/maps/place/40+Rue+Fauchier,+13002+Marseille/@43.3038368,5.3664922,17z/data=!3m1!4b1!4m6!3m5!1s0x12c9c0eb9413fd29:0xfc7f4cf9abacbfdb!8m2!3d43.3038368!4d5.3690671!16s%2Fg%2F11c24mgc9_?entry=ttu&amp;g_ep=EgoyMDI1MTAwMS4wIKXMDSoASAFQAw%3D%3D" href="https://www.google.com/maps/place/40+Rue+Fauchier,+13002+Marseille/@43.3038368,5.3664922,17z/data=!3m1!4b1!4m6!3m5!1s0x12c9c0eb9413fd29:0xfc7f4cf9abacbfdb!8m2!3d43.3038368!4d5.3690671!16s%2Fg%2F11c24mgc9_?entry=ttu&amp;g_ep=EgoyMDI1MTAwMS4wIKXMDSoASAFQAw%3D%3D" target="_blank">40 rue Fauchier 13002 Marseille</a>, du lundi au vendredi de <span data-mce-style="text-decoration: underline !important;" style="text-decoration: underline !important;">8h &agrave; 12h</span> et de <span data-mce-style="text-decoration: underline !important;" style="text-decoration: underline !important;">13h &agrave; 16h</span>) ;</li>
+	<li><span data-mce-style="font-weight: bold !important;" style="font-weight: bold !important;">par courrier, en envoyant un ch&egrave;que</span>, &agrave; l&rsquo;ordre de &laquo; R&eacute;gie Superminot &raquo;, et &agrave; envoyer &agrave; &laquo; R&eacute;gie Superminot, 40 rue Fauchier, 13233 Marseille CEDEX 20 &raquo; (en indiquant la r&eacute;f&eacute;rence de votre facture).</li>
+</ul>
+
+<p>Toutes les informations concernant les factures p&eacute;riscolaires et cantines <a data-mce-href="https://superminot.marseille.fr/familles/fr/p/167/les-factures-cantines-et-periscolaires.xhtml" href="https://superminot.marseille.fr/familles/fr/p/167/les-factures-cantines-et-periscolaires.xhtml" target="_blank">sont disponibles en cliquant ici</a>.</p>
+</div>
+</div>
+
+<p>&nbsp;</p>
+
+<h2>Qui contacter si j&#39;ai d&#39;autres questions sur les &eacute;coles ?</h2>
+
+<div class="faq-answer">
+<p>Pour un contact direct avec les responsables de l&rsquo;association en charge des accueils p&eacute;riscolaires sur l&rsquo;&eacute;cole, <a href="https://superminot.marseille.fr/familles/fr/p/173/rechercher-ou-contacter-une-ecole.xhtml" target="_blank"> cliquez ici pour trouver leur num&eacute;ro de t&eacute;l&eacute;phone et leur mail</a>.</p>
+
+<p>Vous pouvez adresser vos questions et remarques li&eacute;es aux inscriptions, facturations, etc. :</p>
+
+<ul>
+	<li>par mail &agrave; <a href="mailto:periscolaire@marseille.fr">periscolaire@marseille.fr</a> ;</li>
+	<li>par t&eacute;l&eacute;phone &agrave; All&ocirc; Mairie au <a href="tel:3013">3013</a> (appel gratuit) ;</li>
+	<li>&agrave; l&rsquo;Accueil Superminot, au 40 rue Fauchier 13002 Marseille, du lundi au vendredi de <u>8h &agrave; 12h</u> et de <u>13h &agrave; 16h</u> ;</li>
+	<li>dans un Bureau Municipal de Proximit&eacute; de <u>8h &agrave; 17h</u> (<a href="http://www.marseille.fr/bmdp" target="_blank">liste disponible en cliquant ici</a>).</li>
+	<li>par courrier à « Superminot - 40 rue Fauchier, 13233 Marseille Cedex 20 »</li>
+</ul>
+</div>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<div><span class="faq-more-title">Documents &agrave; t&eacute;l&eacute;charger</span>
+
+<div class="faq-download">
+<div><a class="faq-download-link" href="https://superminot.marseille.fr/familles/module/form/consult.dhtml?method=download&amp;id=51"><svg fill="none" height="30px" stroke="#1a4798" viewbox="0 0 24.00 20.00" width="30px" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M12 16L12 8" stroke="#1a4798" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.704"></path> <path d="M9 13L11.913 15.913V15.913C11.961 15.961 12.039 15.961 12.087 15.913V15.913L15 13" stroke="#1a4798" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.704"></path> <path d="M3 15L3 16L3 19C3 20.1046 3.89543 21 5 21L19 21C20.1046 21 21 20.1046 21 19L21 16L21 15" stroke="#1a4798" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.704"></path> </g></svg>R&egrave;glement des accueils p&eacute;riscolaires</a></div>
+</div>
+
+<div class="faq-download">
+<div><a class="faq-download-link" href="https://superminot.marseille.fr/familles/module/form/consult.dhtml?method=download&amp;id=50"><svg fill="none" height="30px" stroke="#1a4798" viewbox="0 0 24.00 20.00" width="30px" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M12 16L12 8" stroke="#1a4798" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.704"></path> <path d="M9 13L11.913 15.913V15.913C11.961 15.961 12.039 15.961 12.087 15.913V15.913L15 13" stroke="#1a4798" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.704"></path> <path d="M3 15L3 16L3 19C3 20.1046 3.89543 21 5 21L19 21C20.1046 21 21 20.1046 21 19L21 16L21 15" stroke="#1a4798" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.704"></path> </g></svg>R&egrave;glement des &eacute;tudes surveill&eacute;es</a></div>
+</div>
+
+<div class="faq-download">
+<div><a class="faq-download-link" href="https://superminot.marseille.fr/familles/module/form/consult.dhtml?method=download&amp;id=20"><svg fill="none" height="30px" stroke="#1a4798" viewbox="0 0 24.00 20.00" width="30px" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M12 16L12 8" stroke="#1a4798" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.704"></path> <path d="M9 13L11.913 15.913V15.913C11.961 15.961 12.039 15.961 12.087 15.913V15.913L15 13" stroke="#1a4798" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.704"></path> <path d="M3 15L3 16L3 19C3 20.1046 3.89543 21 5 21L19 21C20.1046 21 21 20.1046 21 19L21 16L21 15" stroke="#1a4798" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.704"></path> </g></svg>Coordonn&eacute;es des associations en charge des activit&eacute;s</a></div>
+</div>
+
+<div class="faq-download">
+<div><a class="faq-download-link" href="https://superminot.marseille.fr/familles/module/admin/form.dhtml?method=download&amp;id=62"><svg fill="none" height="30px" stroke="#1a4798" viewbox="0 0 24.00 20.00" width="30px" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M12 16L12 8" stroke="#1a4798" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.704"></path> <path d="M9 13L11.913 15.913V15.913C11.961 15.961 12.039 15.961 12.087 15.913V15.913L15 13" stroke="#1a4798" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.704"></path> <path d="M3 15L3 16L3 19C3 20.1046 3.89543 21 5 21L19 21C20.1046 21 21 20.1046 21 19L21 16L21 15" stroke="#1a4798" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.704"></path> </g></svg>Demande de pr&eacute;l&egrave;vement automatique</a></div>
+</div>
+
+<div class="faq-download">
+<div><a class="faq-download-link" href="https://superminot.marseille.fr/familles/module/form/consult.dhtml?method=download&amp;id=63"><svg fill="none" height="30px" stroke="#1a4798" viewbox="0 0 24.00 20.00" width="30px" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M12 16L12 8" stroke="#1a4798" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.704"></path> <path d="M9 13L11.913 15.913V15.913C11.961 15.961 12.039 15.961 12.087 15.913V15.913L15 13" stroke="#1a4798" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.704"></path> <path d="M3 15L3 16L3 19C3 20.1046 3.89543 21 5 21L19 21C20.1046 21 21 20.1046 21 19L21 16L21 15" stroke="#1a4798" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.704"></path> </g></svg>Demande de d&eacute;sinscription aux activit&eacute;s p&eacute;riscolaires</a></div>
+</div>
+
+<div class="faq-download">
+<div><a class="faq-download-link" href="https://superminot.marseille.fr/familles/module/form/consult.dhtml?method=download&amp;id=8"><svg fill="none" height="30px" stroke="#1a4798" viewbox="0 0 24.00 20.00" width="30px" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M12 16L12 8" stroke="#1a4798" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.704"></path> <path d="M9 13L11.913 15.913V15.913C11.961 15.961 12.039 15.961 12.087 15.913V15.913L15 13" stroke="#1a4798" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.704"></path> <path d="M3 15L3 16L3 19C3 20.1046 3.89543 21 5 21L19 21C20.1046 21 21 20.1046 21 19L21 16L21 15" stroke="#1a4798" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.704"></path> </g></svg>Fiche d&#39;urgence/sanitaire</a></div>
+</div>
+
+<div class="faq-download">
+<div><a class="faq-download-link" href="https://superminot.marseille.fr/familles/module/form/consult.dhtml?method=download&amp;id=58"><svg fill="none" height="30px" stroke="#1a4798" viewbox="0 0 24.00 20.00" width="30px" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M12 16L12 8" stroke="#1a4798" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.704"></path> <path d="M9 13L11.913 15.913V15.913C11.961 15.961 12.039 15.961 12.087 15.913V15.913L15 13" stroke="#1a4798" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.704"></path> <path d="M3 15L3 16L3 19C3 20.1046 3.89543 21 5 21L19 21C20.1046 21 21 20.1046 21 19L21 16L21 15" stroke="#1a4798" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.704"></path> </g></svg>Listes des &eacute;coles maternelles proposant les accueils du matin</a></div>
+</div>
+
+<div class="faq-download">
+<div><a class="faq-download-link" href="https://superminot.marseille.fr/familles/module/form/consult.dhtml?method=download&amp;id=59"><svg fill="none" height="30px" stroke="#1a4798" viewbox="0 0 24.00 20.00" width="30px" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M12 16L12 8" stroke="#1a4798" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.704"></path> <path d="M9 13L11.913 15.913V15.913C11.961 15.961 12.039 15.961 12.087 15.913V15.913L15 13" stroke="#1a4798" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.704"></path> <path d="M3 15L3 16L3 19C3 20.1046 3.89543 21 5 21L19 21C20.1046 21 21 20.1046 21 19L21 16L21 15" stroke="#1a4798" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.704"></path> </g></svg>Listes des &eacute;coles maternelles proposant les animations du soir</a></div>
+</div>
+
+<div class="faq-download">
+<div><a class="faq-download-link" href="https://superminot.marseille.fr/familles/module/form/consult.dhtml?method=download&amp;id=23"><svg fill="none" height="30px" stroke="#1a4798" viewbox="0 0 24.00 20.00" width="30px" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M12 16L12 8" stroke="#1a4798" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.704"></path> <path d="M9 13L11.913 15.913V15.913C11.961 15.961 12.039 15.961 12.087 15.913V15.913L15 13" stroke="#1a4798" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.704"></path> <path d="M3 15L3 16L3 19C3 20.1046 3.89543 21 5 21L19 21C20.1046 21 21 20.1046 21 19L21 16L21 15" stroke="#1a4798" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.704"></path> </g></svg>Listes des &eacute;coles &eacute;l&eacute;mentaires proposant les accueils du matin</a></div>
+</div>
+
+<div class="faq-download">
+<div><a class="faq-download-link" href="https://superminot.marseille.fr/familles/module/form/consult.dhtml?method=download&amp;id=24"><svg fill="none" height="30px" stroke="#1a4798" viewbox="0 0 24.00 20.00" width="30px" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M12 16L12 8" stroke="#1a4798" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.704"></path> <path d="M9 13L11.913 15.913V15.913C11.961 15.961 12.039 15.961 12.087 15.913V15.913L15 13" stroke="#1a4798" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.704"></path> <path d="M3 15L3 16L3 19C3 20.1046 3.89543 21 5 21L19 21C20.1046 21 21 20.1046 21 19L21 16L21 15" stroke="#1a4798" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.704"></path> </g></svg>Listes des &eacute;coles &eacute;l&eacute;mentaires proposant les animations du soir</a></div>
+</div>
+
+<div class="faq-download">
+<div><a class="faq-download-link" href="https://superminot.marseille.fr/familles/module/form/consult.dhtml?method=download&amp;id=12"><svg fill="none" height="30px" stroke="#1a4798" viewbox="0 0 24.00 20.00" width="30px" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M12 16L12 8" stroke="#1a4798" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.704"></path> <path d="M9 13L11.913 15.913V15.913C11.961 15.961 12.039 15.961 12.087 15.913V15.913L15 13" stroke="#1a4798" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.704"></path> <path d="M3 15L3 16L3 19C3 20.1046 3.89543 21 5 21L19 21C20.1046 21 21 20.1046 21 19L21 16L21 15" stroke="#1a4798" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.704"></path> </g></svg>Tarifs des activit&eacute;s p&eacute;riscolaires</a></div>
+</div>
+
+<div class="faq-download">
+<div><a class="faq-download-link" href="https://superminot.marseille.fr/familles/module/form/consult.dhtml?method=download&amp;id=56"><svg fill="none" height="30px" stroke="#1a4798" viewbox="0 0 24.00 20.00" width="30px" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M12 16L12 8" stroke="#1a4798" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.704"></path> <path d="M9 13L11.913 15.913V15.913C11.961 15.961 12.039 15.961 12.087 15.913V15.913L15 13" stroke="#1a4798" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.704"></path> <path d="M3 15L3 16L3 19C3 20.1046 3.89543 21 5 21L19 21C20.1046 21 21 20.1046 21 19L21 16L21 15" stroke="#1a4798" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.704"></path> </g></svg>Listes des &eacute;coles avec p&eacute;riscolaire jusqu&#39;&agrave; 18h30</a></div>
+</div>
+</div></div></div></div><script id="j_idt203_s" type="text/javascript">PrimeFaces.cw("Panel","widget_j_idt203",{id:"j_idt203"});</script>
+						</div>
+												
+					</div>
+					
+					
+				</div>
+				
+			</div>
+		</div>
+	</div>
+	
+	
+	<div id="spacerRow" class="spacerRow"></div>
+		
+	
+	
+	<div class="template-footer">
+	<div id="permalinkFooter" class="text-center">
+		<div class="container"><hr />
+<div class="row">
+<div class="col-md-3"><a href="https://www.marseille.fr" target="_blank"><img src="https://superminot.marseille.fr/familles/custom-data/cms/media/logo-couleur.png" style="height: 62px; width: 215px;" /></a></div>
+
+<div class="col-md-6"><a href="https://www.acce-o.fr/client/marseille" target="_blank"><img src="/familles/custom-data/cms/media/design/acceo.png" style="width: 30px; height: 30px;" /></a> | <a href="https://www.google.com/maps/place/40+rue+fauchier,13002+marseille" target="_blank"><span style="font-weight:bold;">Accueil Superminot</span> - 40 rue Fauchier 13002 Marseille - lundi &agrave; vendredi <span style="text-decoration-line: underline;">8h &agrave; 12h</span> et <span style="text-decoration-line: underline;">13h &agrave; 16h</span></a></div>
+
+
+</div>
+		</div>
+	</div>
+
+<div id="baselineFooter" class="text-center voffset-3">
+	<div class="container">
+		<div>
+				<a href="#" class="ui-link ui-widget" onclick="return false;" data-toggle="modal" data-target="#footerLegalModal">Mentions légales
+				</a>
+				|
+			
+				<a href="#" class="ui-link ui-widget" onclick="return false;" data-toggle="modal" data-target="#footerCookieModal">Cookies
+				</a>
+				|
+			
+			
+			<a href="#" class="ui-link ui-widget" onclick="return false;" data-toggle="modal" data-target="#footerModal">
+				by MaelisPortail
+			</a>
+		</div>
+	
+	
+	<div class="modal fade" id="footerModal" tabindex="-1" role="dialog" aria-labelledby="footerModalLabel">
+		<div class="modal-dialog " role="document">
+			<div class="modal-content">
+					<div class="modal-header">
+						<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+							<span aria-hidden="true">x</span>
+						</button>
+						<h4 class="modal-title" id="footerModalLabel">Information
+						</h4>
+					</div>
+				<div class="modal-body">
+			Ce portail Famille a été généré avec l'application MaelisPortail de la société Sigec.<br />
+			Si vous souhaitez plus d'information, <a href="http://www.sigec.fr" target="_blank" class="ui-link ui-widget">contactez-nous</a>.
+		
+				</div>
+				<div class="modal-footer">
+					<div class="text-center">
+						<button type="button" class="btn btn-default" data-dismiss="modal">Fermer</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	
+	
+	<div class="modal fade" id="footerLegalModal" tabindex="-1" role="dialog" aria-labelledby="footerLegalModalLabel">
+		<div class="modal-dialog modal-lg" role="document">
+			<div class="modal-content">
+					<div class="modal-header">
+						<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+							<span aria-hidden="true">x</span>
+						</button>
+						<h4 class="modal-title" id="footerLegalModalLabel">Mentions légales
+						</h4>
+					</div>
+				<div class="modal-body">
+				<div class="text-left"><div>
+<p align="center" class="Standard" style="margin: 0cm 0cm 0.0001pt; font-size: medium; font-family: &quot;Liberation Serif&quot;, serif; text-align: center;"><span style="font-size: 16pt; font-family: Arial, sans-serif;">Mentions l&eacute;gales&nbsp;<span class="SpellE">Superminot</span><o:p></o:p></span></p>
+
+<p class="Standard" style="margin: 0cm 0cm 0.0001pt; font-size: medium; font-family: &quot;Liberation Serif&quot;, serif;"><span style="font-family: Arial, sans-serif;">&nbsp;</span></p>
+
+<p class="Standard" style="margin: 0cm 0cm 0.0001pt; font-size: medium; font-family: &quot;Liberation Serif&quot;, serif;"><span style="font-family: Arial, sans-serif;">&nbsp;</span></p>
+
+<p class="standard0" style="margin-right: 0cm; margin-left: 0cm; font-size: medium; font-family: &quot;Times New Roman&quot;, serif;"><i><span style="font-family: Arial, sans-serif;">La&nbsp;<b>Ville de Marseille</b>&nbsp;a mis en place un syst&egrave;me de gestion des dossiers d&rsquo;inscription de votre enfant en cr&egrave;che,&nbsp;&agrave; l&#39;&eacute;cole (pour tout le parcours scolaire)&nbsp;et en garderie p&eacute;riscolaire (garderie du matin et animation soir).</span></i><i><o:p></o:p></i></p>
+
+<p class="standard0" style="margin-right: 0cm; margin-left: 0cm; font-size: medium; font-family: &quot;Times New Roman&quot;, serif;"><i><span style="font-family: Arial, sans-serif;">La collecte de vos donn&eacute;es &agrave; caract&egrave;re personnel est n&eacute;cessaire &agrave; la gestion de votre dossier d&rsquo;inscription par les services de la Ville de Marseille. Les donn&eacute;es enregistr&eacute;es sont les suivantes&nbsp;:</span></i></p>
+
+<p class="standard0" style="margin-right: 0cm; margin-left: 0cm; font-size: medium; font-family: &quot;Times New Roman&quot;, serif;"><i><span style="font-family: Arial, sans-serif;">Identit&eacute; des responsables l&eacute;gaux et des enfants, adresse, coordonn&eacute;es t&eacute;l&eacute;phoniques, mail, nom de l&rsquo;employeur et adresse de l&rsquo;employeur, num&eacute;ro de compte pour le paiement.<br />
+Dans le strict cadre des finalit&eacute;s &eacute;nonc&eacute;es ci-dessus, les destinataires de ces donn&eacute;es sont les personnels d&ucirc;ment habilit&eacute;s de la Ville de Marseille, ses sous-traitants, les directeurs d&#39;&eacute;cole, les personnels d&#39;associations, et s&rsquo;il y a lieu, les organismes sociaux des personnes impliqu&eacute;es.</span></i></p>
+
+<p class="standard0" style="margin-right: 0cm; margin-left: 0cm; font-size: medium; font-family: &quot;Times New Roman&quot;, serif;"><i><span style="font-family: Arial, sans-serif;">Vos donn&eacute;es seront conserv&eacute;es jusqu&rsquo;&agrave; expiration des d&eacute;lais de prescription l&eacute;gaux.&nbsp;</span></i></p>
+
+<p class="standard0" style="margin-right: 0cm; margin-left: 0cm; font-size: medium; font-family: &quot;Times New Roman&quot;, serif;"><i><span style="font-family: Arial, sans-serif;">Vous disposez d&rsquo;un droit d&rsquo;acc&egrave;s, de rectification et d&rsquo;effacement de vos donn&eacute;es personnelles. Lorsqu&rsquo;un consentement est n&eacute;cessaire au traitement, vous disposez du droit de le retirer.<br />
+Sous certaines conditions r&eacute;glementaires, vous disposez du droit de demander la limitation du traitement ou de vous y opposer.<br />
+Vous pouvez demander la portabilit&eacute; des donn&eacute;es que vous avez transmis lors de la cr&eacute;ation de votre compte.<br />
+Vous pouvez exercer ces diff&eacute;rents droits en contactant directement le Responsable de D&eacute;l&eacute;gu&eacute; &agrave; la Protection des Donn&eacute;es (DPO) de la Ville de Marseille &agrave; l&rsquo;adresse mail suivante&nbsp;:</span></i></p>
+
+<p class="standard0" style="margin-right: 0cm; margin-left: 0cm; font-size: medium; font-family: &quot;Times New Roman&quot;, serif;"><i><span style="font-family: Arial, sans-serif;"><a href="mailto:dpo@marseille.fr?subject=Droit%20d%27acc%C3%A9s%20aux%20informations%20personelles%20sur%20Superminot" style="color: blue; text-decoration-line: underline;">dpo@marseille.fr</a></span></i></p>
+
+<p class="standard0" style="margin-right: 0cm; margin-left: 0cm; font-size: medium; font-family: &quot;Times New Roman&quot;, serif;"><br />
+<i><span style="font-family: Arial, sans-serif;">Ou par courrier &agrave; l&rsquo;adresse postale suivante&nbsp;:</span></i></p>
+
+<p class="standard0" style="margin-right: 0cm; margin-left: 0cm; font-size: medium; font-family: &quot;Times New Roman&quot;, serif;"><br />
+<i><span style="font-family: Arial, sans-serif;">D&eacute;l&eacute;gu&eacute; &agrave; la Protection des Donn&eacute;es (DPO) Ville de Marseille, DGANSI, 13233 MARSEILLE CEDEX 20</span></i></p>
+
+<p class="standard0" style="margin-right: 0cm; margin-left: 0cm; font-size: medium; font-family: &quot;Times New Roman&quot;, serif;"><i><span style="font-family: Arial, sans-serif;">Toute r&eacute;clamation touchant &agrave; la collecte ou au traitement de vos donn&eacute;es &agrave; caract&egrave;re personnel sont &agrave; adresser au DPO de la Ville de Marseille dont les coordonn&eacute;es sont indiqu&eacute;es ci-dessus.<br />
+En cas de d&eacute;saccord persistant concernant vos donn&eacute;es, vous pouvez saisir directement la CNIL aux adresses suivantes&nbsp;:</span></i></p>
+
+<p class="standard0" style="margin-right: 0cm; margin-left: 0cm; font-size: medium; font-family: &quot;Times New Roman&quot;, serif;"><i><span style="font-family: Arial, sans-serif;">-&nbsp;<a href="https://www.cnil.fr/fr/vous-souhaitez-contacter-la-cnil/" style="color: blue; text-decoration-line: underline;"><span style="color: windowtext; text-decoration-line: none;">https://www.cnil.fr/fr/vous-souhaitez-contacter-la-cnil/</span></a><br />
+- CNIL, 3 place de Fontenoy, 75007 Paris<br />
+- T&eacute;l&eacute;phone&nbsp;: 01 53&nbsp;<span class="grame">73&nbsp;22</span>&nbsp;22</span></i></p>
+</div>
+				</div>
+				</div>
+				<div class="modal-footer">
+					<div class="text-center">
+						<button type="button" class="btn btn-default" data-dismiss="modal">Fermer</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	
+	
+	<div class="modal fade" id="footerCookieModal" tabindex="-1" role="dialog" aria-labelledby="footerCookieModalLabel">
+		<div class="modal-dialog modal-lg" role="document">
+			<div class="modal-content">
+					<div class="modal-header">
+						<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+							<span aria-hidden="true">x</span>
+						</button>
+						<h4 class="modal-title" id="footerCookieModalLabel">Cookies
+						</h4>
+					</div>
+				<div class="modal-body">
+				<div class="text-left"><div>&nbsp;</div>
+
+<div class="alert alert-warning">
+<div>Cookie d&#39;exclusion install&eacute;. Vos visites sur ce site web ne seront pas enregistr&eacute;es par notre outil d&#39;analyse web.&nbsp;</div>
+
+<div>&nbsp;</div>
+
+<div>&Agrave; noter : si vous nettoyez vos cookies et supprimez le cookie d&#39;exclusion, ou bien si vous changez d&#39;ordinateur et/ou de navigateur, il vous faudra de nouveau effectuer la proc&eacute;dure d&#39;exclusion.</div>
+</div>
+<form id="j_idt285:j_idt288" name="j_idt285:j_idt288" method="post" action="/familles/view/front/cms/index.xhtml;jsessionid=29EA76C7809276693F0D740C04360EA9" enctype="application/x-www-form-urlencoded">
+<input type="hidden" name="j_idt285:j_idt288" value="j_idt285:j_idt288" />
+
+						<hr />
+						<div class="row">
+							<div class="col-md-9">
+								<h3>Mesure d'audience</h3>
+								<div>
+									 Cette fonctionnalité permet de mesurer la fréquentation du portail et d'en améliorer son interactivité.<br />
+									 Si vous y consentez, des traceurs seront déposés sur votre ordinateur ou sur votre téléphone mobile.
+									 Les traceurs déposés par ces tiers collecteront et utiliseront également vos données de navigation pour des finalités qui leur
+									 sont propres, conformément à leur politique de confidentialité.
+								</div>
+							</div>
+							<div class="col-md-3 text-center voffset-3"><div id="j_idt285:j_idt288:cookieTracking" class="ui-selectoneradio ui-widget ui-grid ui-grid-responsive"><div class="ui-grid-row"><div class="ui-grid-col-6"><div class="ui-radiobutton ui-widget"><div class="ui-helper-hidden-accessible"><input id="j_idt285:j_idt288:cookieTracking:0" name="j_idt285:j_idt288:cookieTracking" type="radio" value="true" checked="checked" /></div><div class="ui-radiobutton-box ui-widget ui-corner-all ui-state-default ui-state-active"><span class="ui-radiobutton-icon ui-icon ui-icon-bullet ui-c"></span></div></div><label for="j_idt285:j_idt288:cookieTracking:0">Accepter</label></div><div class="ui-grid-col-6"><div class="ui-radiobutton ui-widget"><div class="ui-helper-hidden-accessible"><input id="j_idt285:j_idt288:cookieTracking:1" name="j_idt285:j_idt288:cookieTracking" type="radio" value="false" /></div><div class="ui-radiobutton-box ui-widget ui-corner-all ui-state-default"><span class="ui-radiobutton-icon ui-icon ui-icon-blank ui-c"></span></div></div><label for="j_idt285:j_idt288:cookieTracking:1">Refuser</label></div></div></div><script id="j_idt285:j_idt288:cookieTracking_s" type="text/javascript">$(function(){PrimeFaces.cw("SelectOneRadio","widget_j_idt285_j_idt288_cookieTracking",{id:"j_idt285:j_idt288:cookieTracking"});});</script>
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-md-9">
+								<h3>Sécurité (non paramétrable)</h3>
+								<div>
+									Ces cookies sont utilisés pour améliorer la performance et la sécurité du portail.
+								</div>
+							</div>
+							<div class="col-md-3 text-center voffset-3"><div id="j_idt285:j_idt288:cookieSecurity" class="ui-selectoneradio ui-widget ui-grid ui-grid-responsive"><div class="ui-grid-row"><div class="ui-grid-col-6"><div class="ui-radiobutton ui-widget"><div class="ui-helper-hidden-accessible"><input id="j_idt285:j_idt288:cookieSecurity:0" name="j_idt285:j_idt288:cookieSecurity" type="radio" value="true" checked="checked" disabled="disabled" /></div><div class="ui-radiobutton-box ui-widget ui-corner-all ui-state-default ui-state-active ui-state-disabled"><span class="ui-radiobutton-icon ui-icon ui-icon-bullet ui-c"></span></div></div><label for="j_idt285:j_idt288:cookieSecurity:0" class="ui-state-disabled">Accepter</label></div><div class="ui-grid-col-6"><div class="ui-radiobutton ui-widget"><div class="ui-helper-hidden-accessible"><input id="j_idt285:j_idt288:cookieSecurity:1" name="j_idt285:j_idt288:cookieSecurity" type="radio" value="false" disabled="disabled" /></div><div class="ui-radiobutton-box ui-widget ui-corner-all ui-state-default ui-state-disabled"><span class="ui-radiobutton-icon ui-icon ui-icon-blank ui-c"></span></div></div><label for="j_idt285:j_idt288:cookieSecurity:1" class="ui-state-disabled">Refuser</label></div></div></div><script id="j_idt285:j_idt288:cookieSecurity_s" type="text/javascript">$(function(){PrimeFaces.cw("SelectOneRadio","widget_j_idt285_j_idt288_cookieSecurity",{id:"j_idt285:j_idt288:cookieSecurity"});});</script>
+							</div>
+						</div>
+						
+						<hr />
+						<div class="row">
+							<div class="col-md-9 text-center"><a id="j_idt285:j_idt288:j_idt296" href="#" class="ui-commandlink ui-widget btn btn-primary" onclick="PrimeFaces.ab({s:&quot;j_idt285:j_idt288:j_idt296&quot;,u:&quot;j_idt285:j_idt288&quot;,onco:function(xhr,status,args){$('#footerCookieModal').modal('hide');;}});return false;">
+									Tout accepter
+								</a><a id="j_idt285:j_idt288:j_idt298" href="#" class="ui-commandlink ui-widget btn btn-danger" onclick="PrimeFaces.ab({s:&quot;j_idt285:j_idt288:j_idt298&quot;,u:&quot;j_idt285:j_idt288&quot;,onco:function(xhr,status,args){$('#footerCookieModal').modal('hide');;}});return false;" style="margin-left: 10px;">
+									Tout refuser
+								</a>
+							</div>
+							<div class="col-md-3 text-center voffset-xs-3 voffset-sm-3"><a id="j_idt285:j_idt288:j_idt301" href="#" class="ui-commandlink ui-widget btn btn-success" onclick="PrimeFaces.ab({s:&quot;j_idt285:j_idt288:j_idt301&quot;,u:&quot;j_idt285:j_idt288&quot;,onco:function(xhr,status,args){$('#footerCookieModal').modal('hide');;}});return false;">
+									Sauvegarder mes choix
+								</a>
+							</div>
+						</div><input type="hidden" name="javax.faces.ViewState" id="j_id1:javax.faces.ViewState:1" value="7314640679626837781:7323101320965204736" autocomplete="off" />
+</form>
+				</div>
+				</div>
+				<div class="modal-footer">
+					<div class="text-center">
+						<button type="button" class="btn btn-default" data-dismiss="modal">Fermer</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+				<script type="text/javascript">
+				$( document ).ready(function() {
+					$('#footerCookieModal').modal();
+				});
+				</script>
+	</div>
+</div>
+	</div>
+	
+	
+	
+    
+	<div class="scrollTop" onclick="scrollToTopPage()" title="Revenir en haut de la page">
+		<div>&gt;</div>
+	</div>
+	<script>
+		function scrollToTopPage(){
+			$("html, body").animate({ scrollTop: "0px" });
+		}
+		
+		$(window).scroll(function (event) {
+		    var scroll = $(window).scrollTop();
+		    if(scroll == 0)
+		    	$(".scrollTop").hide("slow");
+		    else
+		    	$(".scrollTop").show("slow");
+		});
+	</script>
+	
+	
+    
+    
+	<script src="/familles/view/custom/script/bootstrap/3.3.6/js/bootstrap.min.js"></script><script type="text/javascript">
+    $( document ).ready(function() {
+	    $('.spec-ui-tooltip').tooltip() ;
+	    
+		$('iframe.autoHeight').iFrameResize({
+				warningTimeout: 0 
+			});
+	});
+    </script><!-- Matomo --><script>
+  var _paq = window._paq = window._paq || [];
+  /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+  _paq.push(['trackPageView']);
+  _paq.push(['enableLinkTracking']);
+  (function() {
+    var u="https://analytics.e-mrs.fr/";
+    _paq.push(['setTrackerUrl', u+'matomo.php']);
+    _paq.push(['setSiteId', '5']);
+    var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+    g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+  })();
+</script><!-- End Matomo Code --></body>
+</html>

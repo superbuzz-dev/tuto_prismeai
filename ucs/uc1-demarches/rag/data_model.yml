@@ -1,0 +1,316 @@
+# =============================================================================
+# Data Model — RAG d'une grande ville (exemple : Marseille, ~870 000 hab.)
+# -----------------------------------------------------------------------------
+# Vocabulaire contrôlé des métadonnées. Pour chaque champ "enum", le LLM
+# d'enrichissement DOIT choisir une clé canonique de la liste (sinon `autre`).
+# Les `synonymes` servent à guider le LLM ET à normaliser les questions.
+#
+# Convention :
+#   niveau: document  -> classé une fois par document, hérité par ses chunks
+#   niveau: chunk     -> classé chunk par chunk
+#   filtrable: true   -> utilisable en filtre de recherche
+# =============================================================================
+
+version: 0.1
+date: 2026-11-17
+langue_defaut: fr
+
+# -----------------------------------------------------------------------------
+# 1. Champs libres (pas d'enum) — rappel du schéma complet
+# -----------------------------------------------------------------------------
+champs_libres:
+  chunk_id:        { niveau: chunk,    type: string,   source: calcul }
+  doc_id:          { niveau: document, type: string,   source: calcul }
+  doc_title:       { niveau: document, type: string,   source: document }
+  doc_version:     { niveau: document, type: string,   source: document }
+  doc_date:        { niveau: document, type: date,     source: document, filtrable: true }
+  date_effet:      { niveau: document, type: date,     source: document, filtrable: true }   # entrée en vigueur
+  date_fin_effet:  { niveau: document, type: date,     source: document, filtrable: true }   # abrogation, fin de dispositif
+  embedded_at:     { niveau: chunk,    type: datetime, source: calcul }
+  section_path:    { niveau: chunk,    type: string,   source: structure }
+  position:        { niveau: chunk,    type: int,      source: calcul }
+  prev_chunk_id:   { niveau: chunk,    type: string,   nullable: true, source: calcul }
+  next_chunk_id:   { niveau: chunk,    type: string,   nullable: true, source: calcul }
+  summary:         { niveau: chunk,    type: string,   source: llm, max_mots: 40 }
+  keywords:        { niveau: chunk,    type: list,     source: llm, max: 5 }
+  questions:       { niveau: chunk,    type: list,     source: llm, nombre: 4 }
+  source_uri:      { niveau: document, type: string,   source: document }
+  page:            { niveau: chunk,    type: int,      source: structure }
+  reference_acte:  { niveau: document, type: string,   source: document }   # ex. n° de délibération "24/0512/VDV"
+  exercice:        { niveau: document, type: int,      source: document, filtrable: true }   # année budgétaire
+
+# -----------------------------------------------------------------------------
+# 2. Champs contrôlés (enums)
+# -----------------------------------------------------------------------------
+
+# ---- 2.1 Diffusion et sécurité (règles, pas seulement LLM) ------------------
+audience:
+  niveau: document
+  filtrable: true
+  valeurs:
+    public:   { label: "Grand public (site web, guichet)" }
+    interne:  { label: "Agents de la ville" }
+    partenaires: { label: "Partenaires (associations, Métropole, État, prestataires)" }
+
+confidentialite:
+  niveau: document
+  filtrable: true
+  regle: "plancher imposé par doc_type ; le LLM peut monter le niveau, jamais le baisser"
+  valeurs:
+    public:            { label: "Publiable" }
+    interne:           { label: "Usage interne" }
+    restreint:         { label: "Diffusion restreinte (direction, élus, projet)" }
+    confidentiel:      { label: "Confidentiel (RH individuel, juridique, sécurité SI)" }
+    secret_securite:   { label: "Sûreté / défense (plans, vulnérabilités, dispositifs)" }
+
+donnees_personnelles:
+  niveau: document
+  filtrable: true
+  valeurs:
+    aucune:        { label: "Aucune donnée personnelle" }
+    agents_pro:    { label: "Coordonnées professionnelles d'agents" }
+    nominatives:   { label: "Données nominatives (usagers, agents)" }
+    sensibles:     { label: "Données sensibles RGPD art. 9 (santé, opinions, etc.)" }
+    mineurs:       { label: "Données concernant des mineurs" }
+    judiciaires:   { label: "Infractions, condamnations (RGPD art. 10)" }
+
+# Décision d'indexation, déduite de doc_type + donnees_personnelles
+indexation:
+  niveau: document
+  valeurs:
+    rag:          { label: "Indexé dans le RAG" }
+    rag_restreint: { label: "Indexé dans un vector store séparé, accès limité" }
+    exclu:        { label: "Non indexé : registre nominatif -> base métier / Collection" }
+
+# ---- 2.2 Organisation : direction émettrice ---------------------------------
+direction:
+  niveau: document
+  filtrable: true
+  valeurs:
+    dgs:                { label: "Direction générale des services", synonymes: ["DGS", "direction générale"] }
+    cabinet:            { label: "Cabinet du Maire", synonymes: ["cabinet", "maire", "élus"] }
+    assemblees:         { label: "Assemblées et actes administratifs", synonymes: ["conseil municipal", "séance", "délibérations", "secrétariat général"] }
+    finances:           { label: "Finances et budget", synonymes: ["DF", "budget", "comptabilité", "trésorerie"] }
+    commande_publique:  { label: "Commande publique", synonymes: ["marchés publics", "achats", "DCP"] }
+    juridique:          { label: "Affaires juridiques", synonymes: ["contentieux", "assurances", "DAJ"] }
+    rh:                 { label: "Ressources humaines", synonymes: ["DRH", "personnel", "paie", "carrière"] }
+    dsi:                { label: "Systèmes d'information", synonymes: ["DSN", "DSI", "informatique", "numérique"] }
+    communication:      { label: "Communication", synonymes: ["presse", "site web", "réseaux sociaux"] }
+    citoyennete:        { label: "Citoyenneté : état civil, élections, titres d'identité", synonymes: ["état civil", "élections", "CNI", "passeport", "mairie de secteur"] }
+    education:          { label: "Éducation", synonymes: ["écoles", "scolaire", "cantine", "périscolaire"] }
+    petite_enfance:     { label: "Petite enfance", synonymes: ["crèches", "multi-accueil", "RPE", "relais petite enfance"] }
+    jeunesse:           { label: "Jeunesse", synonymes: ["centres sociaux", "accueils de loisirs", "ALSH", "centres aérés"] }
+    action_sociale:     { label: "Action sociale / CCAS", synonymes: ["CCAS", "solidarités", "seniors", "handicap"] }
+    sante_publique:     { label: "Santé publique et hygiène", synonymes: ["SCHS", "hygiène", "vaccination", "insalubrité"] }
+    logement:           { label: "Logement et lutte contre l'habitat indigne", synonymes: ["habitat", "péril", "arrêté de péril", "mise en sécurité"] }
+    vie_associative:    { label: "Vie associative", synonymes: ["associations", "subventions", "maison des associations"] }
+    culture:            { label: "Culture", synonymes: ["musées", "bibliothèques", "BMVR", "Alcazar", "opéra", "archives"] }
+    sport:              { label: "Sports", synonymes: ["piscines", "stades", "gymnases", "équipements sportifs"] }
+    mer_littoral:       { label: "Mer, littoral, plages", synonymes: ["plages", "baignade", "calanques", "nautisme"] }
+    espaces_verts:      { label: "Parcs, jardins, espaces verts", synonymes: ["parcs", "jardins", "arbres", "nature en ville"] }
+    proprete:           { label: "Propreté urbaine", synonymes: ["encombrants", "tags", "nettoiement"] }
+    voirie_espace_public: { label: "Espace public et voirie communale", synonymes: ["domaine public", "terrasses", "occupation", "marchés forains"] }
+    urbanisme:          { label: "Urbanisme (instruction des autorisations)", synonymes: ["permis de construire", "ADS", "PLUi"] }
+    patrimoine_bati:    { label: "Bâtiments et patrimoine immobilier", synonymes: ["bâtiments communaux", "travaux", "maintenance", "ERP"] }
+    police_municipale:  { label: "Police municipale et tranquillité publique", synonymes: ["PM", "sécurité publique", "vidéoprotection", "CSU", "fourrière"] }
+    risques_majeurs:    { label: "Prévention des risques et gestion de crise", synonymes: ["PCS", "DICRIM", "inondation", "incendie de forêt", "canicule"] }
+    economie_emploi:    { label: "Économie, commerce, emploi", synonymes: ["commerce", "artisans", "foires", "emploi"] }
+    funeraire:          { label: "Opérations funéraires et cimetières", synonymes: ["cimetières", "concessions", "inhumation", "crémation"] }
+    relations_internationales: { label: "Relations internationales et européennes", synonymes: ["jumelage", "fonds européens", "FEDER"] }
+    autre:              { label: "Non classé — revue humaine" }
+
+# ---- 2.3 Nature du document (le cœur du modèle) ------------------------------
+# famille -> doc_type. Chaque doc_type porte des valeurs par défaut (règles).
+doc_type:
+  niveau: document
+  filtrable: true
+  familles:
+
+    actes_reglementaires:
+      deliberation:            { label: "Délibération du conseil municipal", defaut: { audience: public, confidentialite: public } , synonymes: ["délib", "rapport au conseil"] }
+      arrete_municipal:        { label: "Arrêté du maire (réglementaire)", defaut: { audience: public, confidentialite: public }, synonymes: ["arrêté", "arrêté de circulation", "arrêté de stationnement"] }
+      arrete_individuel:       { label: "Arrêté individuel (nomination, autorisation nominative)", defaut: { confidentialite: confidentiel, donnees_personnelles: nominatives } }
+      decision_du_maire:       { label: "Décision du maire (délégation L2122-22)" }
+      recueil_actes:           { label: "Recueil des actes administratifs", defaut: { audience: public } }
+      reglement:               { label: "Règlement (intérieur, de service, d'usage d'un équipement)", synonymes: ["règlement intérieur", "règlement des cimetières", "règlement des cantines"] }
+      convention:              { label: "Convention (partenariat, objectifs, mise à disposition)", synonymes: ["CPO", "convention pluriannuelle d'objectifs", "convention d'occupation"] }
+
+    finances_budget:
+      budget_primitif:         { label: "Budget primitif", synonymes: ["BP"], defaut: { audience: public } }
+      budget_supplementaire:   { label: "Budget supplémentaire / décision modificative", synonymes: ["BS", "DM"] }
+      compte_administratif:    { label: "Compte administratif / financier unique", synonymes: ["CA", "CFU"] }
+      rapport_orientation_budgetaire: { label: "Rapport d'orientation budgétaire", synonymes: ["ROB", "DOB"] }
+      note_financiere:         { label: "Note / analyse financière interne", defaut: { audience: interne } }
+      tarifs:                  { label: "Grille tarifaire des services", synonymes: ["tarifs", "quotient familial"], defaut: { audience: public } }
+      regie:                   { label: "Acte de régie (recettes/avances)" }
+      piece_comptable:         { label: "Facture, mandat, titre", defaut: { indexation: exclu } }
+
+    commande_publique:
+      dce:                     { label: "Dossier de consultation (RC, CCAP, CCTP, BPU)", synonymes: ["RC", "CCAP", "CCTP", "BPU", "DPGF", "appel d'offres"] }
+      avis_marche:             { label: "Avis de marché / de publicité", defaut: { audience: public } }
+      rapport_analyse_offres:  { label: "Rapport d'analyse des offres", defaut: { confidentialite: confidentiel } }
+      contrat_marche:          { label: "Marché notifié, avenant", synonymes: ["avenant", "acte d'engagement"] }
+      delegation_service_public: { label: "DSP, concession", synonymes: ["DSP", "concession", "délégataire"] }
+
+    ressources_humaines:
+      fiche_poste:             { label: "Fiche de poste" }
+      offre_emploi:            { label: "Offre d'emploi / de stage", defaut: { audience: public } }
+      organigramme:            { label: "Organigramme", defaut: { donnees_personnelles: agents_pro } }
+      note_rh:                 { label: "Note / circulaire RH", synonymes: ["circulaire", "note de service RH"] }
+      reglement_temps_travail: { label: "Règlement du temps de travail, congés, télétravail", synonymes: ["RTT", "télétravail", "1607 heures", "astreintes"] }
+      lignes_directrices_gestion: { label: "Lignes directrices de gestion", synonymes: ["LDG"] }
+      plan_formation:          { label: "Plan de formation" }
+      rapport_social_unique:   { label: "Rapport social unique / bilan social", synonymes: ["RSU", "bilan social"] }
+      instance_dialogue_social: { label: "PV / ordre du jour CST, F3SCT, CAP", synonymes: ["CST", "F3SCT", "CHSCT", "CAP", "comité social territorial"] }
+      accord_collectif:        { label: "Protocole / accord collectif" }
+      document_unique_risques: { label: "Document unique d'évaluation des risques professionnels", synonymes: ["DUERP", "DUER"] }
+      dossier_agent:           { label: "Dossier individuel d'agent (paie, carrière, santé)", defaut: { confidentialite: confidentiel, donnees_personnelles: sensibles, indexation: exclu } }
+
+    systemes_information:
+      politique_securite_si:   { label: "PSSI, charte informatique", synonymes: ["PSSI", "charte informatique", "charte numérique"], defaut: { audience: interne } }
+      procedure_technique:     { label: "Procédure / mode opératoire technique", synonymes: ["mode opératoire", "runbook", "documentation technique"] }
+      architecture_si:         { label: "Schéma d'architecture, cartographie SI", defaut: { confidentialite: secret_securite } }
+      pca_pra:                 { label: "Plan de continuité / reprise d'activité", synonymes: ["PCA", "PRA", "PCI"], defaut: { confidentialite: restreint } }
+      rapport_incident:        { label: "Rapport d'incident / de vulnérabilité", synonymes: ["cyberattaque", "incident de sécurité", "pentest"], defaut: { confidentialite: secret_securite } }
+      registre_traitements:    { label: "Registre des traitements RGPD", synonymes: ["registre RGPD", "DPO"] }
+      aipd:                    { label: "Analyse d'impact (AIPD/DPIA)", synonymes: ["AIPD", "DPIA", "PIA"] }
+      guide_utilisateur:       { label: "Guide utilisateur d'un logiciel métier", synonymes: ["tutoriel", "manuel utilisateur", "FAQ outil"] }
+
+    securite_surete:
+      plan_communal_sauvegarde: { label: "Plan communal de sauvegarde", synonymes: ["PCS"], defaut: { confidentialite: restreint } }
+      dicrim:                  { label: "DICRIM (information des habitants sur les risques)", defaut: { audience: public } }
+      consigne_securite_erp:   { label: "Consignes de sécurité, registre de sécurité ERP", synonymes: ["commission de sécurité", "ERP", "évacuation"] }
+      dispositif_evenement:    { label: "Dispositif de sécurité d'un événement", defaut: { confidentialite: secret_securite } }
+      main_courante:           { label: "Main courante, rapport d'intervention police municipale", defaut: { donnees_personnelles: judiciaires, indexation: exclu } }
+
+    organisation_interne:
+      note_interne:            { label: "Note interne / note de service", synonymes: ["note de service", "note à l'attention de"] }
+      compte_rendu:            { label: "Compte rendu / relevé de décisions", synonymes: ["CR", "PV", "réunion"] }
+      procedure_metier:        { label: "Procédure métier / fiche réflexe", synonymes: ["procédure", "process", "fiche réflexe", "logigramme"] }
+      rapport_activite:        { label: "Rapport d'activité" }
+      projet_service:          { label: "Projet de service / feuille de route" }
+      rapport_audit:           { label: "Rapport d'audit / d'inspection / CRC", synonymes: ["chambre régionale des comptes", "CRC", "inspection générale"], defaut: { confidentialite: restreint } }
+      courrier:                { label: "Courrier entrant / sortant", defaut: { donnees_personnelles: nominatives, indexation: rag_restreint } }
+
+    information_usager:
+      fiche_demarche:          { label: "Fiche démarche (comment faire pour…)", synonymes: ["démarche", "comment obtenir", "pièces à fournir"], defaut: { audience: public } }
+      formulaire:              { label: "Formulaire / Cerfa", synonymes: ["Cerfa", "imprimé", "dossier de demande"], defaut: { audience: public } }
+      faq:                     { label: "Foire aux questions", defaut: { audience: public } }
+      guide_usager:            { label: "Guide (rentrée scolaire, associations, seniors…)", defaut: { audience: public } }
+      horaires_coordonnees:    { label: "Horaires, adresses, coordonnées d'équipements", defaut: { audience: public } }
+      actualite:               { label: "Actualité, communiqué de presse", synonymes: ["communiqué", "presse", "news"], defaut: { audience: public } }
+      magazine_municipal:      { label: "Magazine / lettre d'information municipale", defaut: { audience: public } }
+
+    aides_subventions:
+      reglement_aide:          { label: "Règlement d'intervention d'une aide / subvention", synonymes: ["critères d'éligibilité", "règlement d'attribution"], defaut: { audience: public } }
+      appel_a_projets:         { label: "Appel à projets / à manifestation d'intérêt", synonymes: ["AAP", "AMI"], defaut: { audience: public } }
+      liste_beneficiaires:     { label: "Liste des subventions attribuées (associations)", defaut: { audience: public } }   # données publiques (montants par association)
+      dossier_demande_aide:    { label: "Dossier de demande déposé par un usager / association", defaut: { donnees_personnelles: nominatives, indexation: exclu } }
+
+    urbanisme_cadre_de_vie:
+      document_urbanisme:      { label: "Règlement / OAP / zonage PLUi (compétence Métropole)", synonymes: ["PLU", "PLUi", "zonage", "OAP"] }
+      autorisation_urbanisme:  { label: "Permis, déclaration préalable, CU (dossier)", defaut: { donnees_personnelles: nominatives, indexation: exclu } }
+      etude:                   { label: "Étude, diagnostic, schéma directeur" }
+      enquete_publique:        { label: "Dossier / rapport d'enquête publique", defaut: { audience: public } }
+
+    registres_nominatifs:      # => jamais dans le RAG documentaire
+      acte_etat_civil:         { label: "Acte de naissance, mariage, décès", synonymes: ["acte", "copie intégrale", "extrait d'acte", "fiche d'état civil"], defaut: { donnees_personnelles: nominatives, indexation: exclu } }
+      liste_electorale:        { label: "Liste électorale", defaut: { donnees_personnelles: nominatives, indexation: exclu } }
+      dossier_titre_identite:  { label: "Dossier CNI / passeport (recueil pour l'État)", synonymes: ["CNI", "carte d'identité", "passeport", "DR", "ANTS"], defaut: { donnees_personnelles: nominatives, indexation: exclu } }
+      liste_inscrits_creche:   { label: "Liste d'enfants inscrits en crèche", defaut: { donnees_personnelles: mineurs, indexation: exclu } }
+      liste_inscrits_ecole:    { label: "Liste d'élèves inscrits / affectations", defaut: { donnees_personnelles: mineurs, indexation: exclu } }
+      dossier_aide_sociale:    { label: "Dossier individuel d'aide sociale (CCAS)", defaut: { donnees_personnelles: sensibles, indexation: exclu } }
+      registre_cimetiere:      { label: "Registre des concessions et inhumations", defaut: { donnees_personnelles: nominatives, indexation: exclu } }
+
+    autre:
+      autre:                   { label: "Non classé — revue humaine" }
+
+# ---- 2.4 Thématique usager (niveau chunk : un guide peut couvrir plusieurs) --
+thematique:
+  niveau: chunk
+  filtrable: true
+  multiple: true            # 1 à 3 valeurs
+  valeurs:
+    etat_civil:      { label: "État civil", synonymes: ["naissance", "reconnaissance", "mariage", "PACS", "décès", "changement de prénom", "livret de famille", "acte"] }
+    titres_identite: { label: "Carte d'identité et passeport", synonymes: ["CNI", "passeport", "pré-demande ANTS", "rendez-vous titre", "perte", "vol"] }
+    elections:       { label: "Élections", synonymes: ["liste électorale", "inscription électorale", "procuration", "bureau de vote", "carte électorale"] }
+    recensement:     { label: "Recensement (population, citoyen)", synonymes: ["recensement citoyen", "JDC", "INSEE"] }
+    petite_enfance:  { label: "Petite enfance (0-3 ans)", synonymes: ["crèche", "multi-accueil", "assistante maternelle", "place en crèche"] }
+    scolarite:       { label: "Scolarité (maternelle, élémentaire)", synonymes: ["inscription scolaire", "école", "dérogation", "carte scolaire", "secteur scolaire"] }
+    restauration_periscolaire: { label: "Cantine et périscolaire", synonymes: ["cantine", "restauration scolaire", "garderie", "accueil du matin", "mercredi"] }
+    loisirs_jeunesse: { label: "Loisirs et vacances des jeunes", synonymes: ["centre aéré", "ALSH", "colonies", "séjours"] }
+    vie_associative: { label: "Vie associative", synonymes: ["subvention", "création d'association", "salle", "prêt de matériel", "forum des associations"] }
+    solidarite:      { label: "Solidarité et aides sociales", synonymes: ["CCAS", "aide d'urgence", "domiciliation", "secours", "précarité"] }
+    seniors_handicap: { label: "Seniors et handicap", synonymes: ["personnes âgées", "maintien à domicile", "PMR", "accessibilité", "canicule registre"] }
+    logement_habitat: { label: "Logement et habitat", synonymes: ["logement social", "insalubrité", "péril", "habitat indigne", "marchands de sommeil"] }
+    sante:           { label: "Santé", synonymes: ["vaccination", "hygiène", "nuisibles", "moustique tigre"] }
+    fiscalite_locale: { label: "Fiscalité et redevances locales", synonymes: ["impôts locaux", "taxe foncière", "taxe d'habitation résidence secondaire", "taxe de séjour", "TLPE", "redevance"] }
+    urbanisme:       { label: "Urbanisme", synonymes: ["permis de construire", "déclaration préalable", "certificat d'urbanisme", "travaux", "PLUi"] }
+    occupation_espace_public: { label: "Occupation de l'espace public", synonymes: ["terrasse", "échafaudage", "déménagement", "stationnement réservé", "marché forain", "tournage"] }
+    proprete_dechets: { label: "Propreté et déchets", synonymes: ["encombrants", "dépôt sauvage", "tags", "collecte"] }
+    voirie_mobilite: { label: "Voirie et mobilité", synonymes: ["circulation", "stationnement", "travaux de voirie", "pistes cyclables"] }
+    securite_tranquillite: { label: "Sécurité et tranquillité publique", synonymes: ["police municipale", "fourrière", "objets trouvés", "bruit", "vidéoprotection"] }
+    risques_majeurs: { label: "Risques majeurs", synonymes: ["inondation", "feu de forêt", "canicule", "alerte", "PCS"] }
+    culture:         { label: "Culture", synonymes: ["musée", "bibliothèque", "spectacle", "patrimoine", "archives"] }
+    sport:           { label: "Sport", synonymes: ["piscine", "stade", "gymnase", "club sportif"] }
+    mer_plages:      { label: "Mer et plages", synonymes: ["baignade", "qualité de l'eau", "plage", "calanques", "poste de secours"] }
+    nature_parcs:    { label: "Parcs et nature", synonymes: ["parc", "jardin partagé", "arbres", "animaux"] }
+    funeraire:       { label: "Funéraire", synonymes: ["cimetière", "concession", "obsèques", "crémation"] }
+    commerce_economie: { label: "Commerce et économie", synonymes: ["commerçant", "licence", "débit de boissons", "ouverture dominicale"] }
+    emploi:          { label: "Emploi et recrutement à la ville", synonymes: ["recrutement", "concours", "stage", "apprentissage"] }
+    vie_municipale:  { label: "Vie municipale et démocratie locale", synonymes: ["conseil municipal", "élus", "CIQ", "budget participatif", "conseil d'arrondissement"] }
+    fonctionnement_interne: { label: "Fonctionnement interne (agents)", synonymes: ["congés", "télétravail", "paie", "formation", "outils informatiques", "procédure interne"] }
+    autre:           { label: "Non classé — revue humaine" }
+
+# ---- 2.5 Public visé ---------------------------------------------------------
+public_cible:
+  niveau: chunk
+  filtrable: true
+  multiple: true
+  valeurs:
+    particulier:   { synonymes: ["habitant", "usager", "citoyen", "famille"] }
+    parent:        { synonymes: ["parents", "famille avec enfants"] }
+    senior:        { synonymes: ["personne âgée", "retraité"] }
+    jeune:         { synonymes: ["étudiant", "16-25 ans"] }
+    association:   { synonymes: ["association loi 1901", "club", "bénévoles"] }
+    entreprise:    { synonymes: ["commerçant", "artisan", "professionnel", "prestataire"] }
+    agent:         { synonymes: ["agent municipal", "fonctionnaire", "personnel", "salarié de la ville"] }
+    manager:       { synonymes: ["encadrant", "chef de service", "directeur"] }
+    elu:           { synonymes: ["élu", "adjoint", "conseiller municipal"] }
+
+# ---- 2.6 Territoire (Marseille : 16 arrondissements, 8 secteurs) ------------
+territoire:
+  niveau: chunk
+  filtrable: true
+  multiple: true
+  valeurs:
+    ville_entiere: { label: "Toute la ville" }
+    secteur_1: { label: "1er secteur (1er, 7e)",  arrondissements: [1, 7],   synonymes: ["1/7", "mairie des 1er et 7e"] }
+    secteur_2: { label: "2e secteur (2e, 3e)",    arrondissements: [2, 3],   synonymes: ["2/3", "mairie des 2e et 3e"] }
+    secteur_3: { label: "3e secteur (4e, 5e)",    arrondissements: [4, 5],   synonymes: ["4/5", "mairie des 4e et 5e"] }
+    secteur_4: { label: "4e secteur (6e, 8e)",    arrondissements: [6, 8],   synonymes: ["6/8", "mairie des 6e et 8e"] }
+    secteur_5: { label: "5e secteur (9e, 10e)",   arrondissements: [9, 10],  synonymes: ["9/10", "mairie des 9e et 10e"] }
+    secteur_6: { label: "6e secteur (11e, 12e)",  arrondissements: [11, 12], synonymes: ["11/12", "mairie des 11e et 12e"] }
+    secteur_7: { label: "7e secteur (13e, 14e)",  arrondissements: [13, 14], synonymes: ["13/14", "mairie des 13e et 14e"] }
+    secteur_8: { label: "8e secteur (15e, 16e)",  arrondissements: [15, 16], synonymes: ["15/16", "mairie des 15e et 16e", "quartiers nord"] }
+
+# ---- 2.7 Cycle de vie --------------------------------------------------------
+statut:
+  niveau: document
+  filtrable: true
+  valeurs:
+    brouillon:  { label: "Projet / brouillon" }
+    en_vigueur: { label: "Valide et applicable" }
+    abroge:     { label: "Abrogé / remplacé", regle: "exclu des recherches par défaut" }
+    archive:    { label: "Archivé (historique)" }
+
+# -----------------------------------------------------------------------------
+# 3. Règles appliquées par le code (pas par le LLM)
+# -----------------------------------------------------------------------------
+regles:
+  - "Si doc_type a des `defaut`, ils s'appliquent ; le LLM ne peut que durcir confidentialite/donnees_personnelles."
+  - "indexation=exclu => le document n'est pas envoyé au vector store (log seulement)."
+  - "donnees_personnelles in [sensibles, mineurs, judiciaires] => indexation au minimum rag_restreint."
+  - "confidentialite in [confidentiel, secret_securite] => vector store dédié, jamais le vector store public."
+  - "Valeur hors liste => `autre` + file de revue humaine ; on enrichit les synonymes, pas l'enum à la volée."
+  - "statut=abroge => filtre par défaut `statut != abroge` à la recherche."

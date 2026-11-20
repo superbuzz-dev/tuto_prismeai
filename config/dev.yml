@@ -18,3 +18,4 @@ secrets:
 # Cas d'usage déployés, dans l'ordre (UC4 en dernier : il référence les autres agents)
 ucs:
   - uc0-expert-prisme
+  - uc1-demarches
