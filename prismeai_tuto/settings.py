@@ -23,7 +23,7 @@ class Settings:
     conf: dict = field(repr=False)
 
     def secret(self, name: str) -> str | None:
-        """Valeur d'un secret du workspace : variable SECRET_<NOM_EN_MAJUSCULES> (webhookSigningKey -> SECRET_WEBHOOK_SIGNING_KEY)."""
+        """Valeur d'un secret du workspace : variable SECRET_<NOM_EN_MAJUSCULES> (webhookApiKey -> SECRET_WEBHOOK_API_KEY)."""
         return os.environ.get(secret_env_var(name)) or None
 
 

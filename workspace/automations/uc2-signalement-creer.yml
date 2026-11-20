@@ -1,0 +1,90 @@
+slug: uc2-signalement-creer
+name: UC2/Signalement/Créer un signalement
+description: >-
+  Webhook public protégé par la clé x-api-key. Valide et qualifie le signalement (Custom Code Python :
+  type, arrondissement, priorité, service, numéro unique), l'enregistre, émet signalement.cree.
+  Réponse JSON : 201 {numero, statut, service, message} | 400 {erreur, details} | 401.
+arguments:
+  body:
+    type: object
+    properties:
+      type: { type: string }
+      adresse: { type: string }
+      description: { type: string }
+      canal: { type: string }
+  headers:
+    type: object
+when:
+  endpoint: true          # POST /workspaces/<id>/webhooks/uc2-signalement-creer
+do:
+  - conditions:
+      # 1. Appelant authentifié : le webhook est public ; clé partagée = config.webhookApiKey → coffre
+      # Fermé par défaut : clé attendue absente, clé reçue absente ou différente → 401
+      '!{{config.webhookApiKey}} or !{{headers["x-api-key"]}} or {{headers["x-api-key"]}} != {{config.webhookApiKey}}':
+        - set:
+            name: $http
+            value: { status: 401 }
+        - set:
+            name: reponse
+            value: { erreur: NonAutorise, message: "Clé x-api-key absente ou invalide." }
+      default:
+        # 2. Validation + qualification en Python (rien de ce qui vient de l'habitant n'est cru tel quel)
+        - Custom Code.run function:
+            function: qualifier_signalement
+            parameters:
+              # champ absent → chaîne vide (sinon la variable Python n'existe pas et la fonction échoue)
+              categorie: '{% {{body.type}} || "" %}'
+              adresse: '{% {{body.adresse}} || "" %}'
+              description: '{% {{body.description}} || "" %}'
+              services: '{{config.signalement.services}}'
+            output: q
+        - conditions:
+            '!{{q.valide}}':
+              - set:
+                  name: $http
+                  value: { status: 400 }
+              - set:
+                  name: reponse
+                  value:
+                    erreur: SignalementInvalide
+                    message: Le signalement est incomplet ou invalide.
+                    details: '{{q.erreurs}}'
+            default:
+              # 3. Enregistrement (CRUD centralisé : variante A ou B derrière la même automation)
+              - uc2-signalement-enregistrer:
+                  signalement:
+                    numero: '{{q.numero}}'
+                    type: '{{q.type}}'
+                    adresse: '{{q.adresse}}'
+                    arrondissement: '{{q.arrondissement}}'
+                    description: '{{q.description}}'
+                    service: '{{q.service}}'
+                    priorite: '{{q.priorite}}'
+                    danger: '{{q.danger}}'
+                    statut: nouveau
+                    canal: '{% {{body.canal}} || "api" %}'
+                    creeLe: '{{run.date}}'
+                    creeLeTs: '{% date({{run.date}}).ts %}'
+                    majLe: '{{run.date}}'
+                    relances: 0
+              # 4. Événement : le routage vers le service est fait par uc2-on-signalement-cree
+              - emit:
+                  event: signalement.cree
+                  payload:
+                    numero: '{{q.numero}}'
+                    type: '{{q.type}}'
+                    arrondissement: '{{q.arrondissement}}'
+                    service: '{{q.service}}'
+                    priorite: '{{q.priorite}}'
+                    danger: '{{q.danger}}'
+              - set:
+                  name: $http
+                  value: { status: 201 }
+              - set:
+                  name: reponse
+                  value:
+                    numero: '{{q.numero}}'
+                    statut: nouveau
+                    service: '{{q.service}}'
+                    message: 'Signalement {{q.numero}} enregistré et transmis à : {{q.service}}.'
+output: '{{reponse}}'

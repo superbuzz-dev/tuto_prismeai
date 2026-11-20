@@ -1,0 +1,53 @@
+slug: uc2a-signalements-stats
+name: UC2/Variante A/Compter les signalements
+description: >-
+  Variante A (M7 / M14) : nombre de signalements par valeur d'un champ (type, statut, arrondissement,
+  canal…), avec un filtre optionnel. Webhook protégé par la clé x-api-key.
+  Réponse : 200 [{<champ>, n}] | 400 | 401.
+arguments:
+  body:
+    type: object
+    properties:
+      groupBy: { type: string }
+      filtre: { type: object }
+  headers:
+    type: object
+when:
+  endpoint: true
+do:
+  - set:
+      name: filtre
+      value: {}
+  - conditions:
+      '{{body.filtre}} and isObject({{body.filtre}})':
+        - set:
+            name: filtre
+            value: '{{body.filtre}}'
+  - conditions:
+      '!{{config.webhookApiKey}} or !{{headers["x-api-key"]}} or {{headers["x-api-key"]}} != {{config.webhookApiKey}}':
+        - set:
+            name: $http
+            value: { status: 401 }
+        - set:
+            name: reponse
+            value: { erreur: NonAutorise }
+      # groupBy en liste blanche ; le filtre est libre : réservé aux appelants qui ont la clé (scripts internes)
+      '!({{body.groupBy}} matches regex("^(type|statut|arrondissement|canal|service|priorite)$"))':
+        - set:
+            name: $http
+            value: { status: 400 }
+        - set:
+            name: reponse
+            value: { erreur: ChampInvalide, message: "groupBy : type, statut, arrondissement, canal, service ou priorite." }
+      default:
+        - Signalements.aggregate:
+            query: '{{filtre}}'
+            opts:
+              groupBy: '{{body.groupBy}}'
+              sort: { n: -1 }
+            steps:
+              - inputField: numero
+                type: count
+                outputField: n
+            output: reponse
+output: '{{reponse}}'

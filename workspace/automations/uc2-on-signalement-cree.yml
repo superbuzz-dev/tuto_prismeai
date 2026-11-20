@@ -1,0 +1,33 @@
+slug: uc2-on-signalement-cree
+name: UC2/Événements/Notifier le service destinataire
+description: >-
+  Abonnée à signalement.cree : notifie le service destinataire (ici un événement
+  signalement.service.notifie, visible dans Activity ; en production : mail ou ticket), alerte en plus
+  si le signalement est dangereux, et date la notification dans la table.
+arguments:
+  payload:
+    type: object
+when:
+  events:
+    - signalement.cree
+do:
+  - emit:
+      event: signalement.service.notifie
+      payload:
+        numero: '{{payload.numero}}'
+        service: '{{payload.service}}'
+        priorite: '{{payload.priorite}}'
+  - conditions:
+      '{{payload.danger}}':
+        - emit:
+            event: signalement.danger
+            payload:
+              numero: '{{payload.numero}}'
+              type: '{{payload.type}}'
+              arrondissement: '{{payload.arrondissement}}'
+  - Signalements.updateOne:
+      query:
+        numero: '{{payload.numero}}'
+      data:
+        $set:
+          notifieLe: '{{run.date}}'

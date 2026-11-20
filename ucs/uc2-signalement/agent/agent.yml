@@ -1,0 +1,96 @@
+# UC2 — Signalement citoyen : agent grand public qui ENREGISTRE (le prompt est dans AGENT.md).
+# Il écrit dans les données de la Ville : deux outils seulement, et une approbation humaine avant
+# chaque création (tool_permissions). Les démarches administratives sont l'UC1, un autre agent.
+name: Marseille - Signalement citoyen
+description: >-
+  Enregistre un problème sur la voie publique à Marseille (voirie, éclairage, propreté, mobilier urbain),
+  donne un numéro de suivi et informe du statut d'un signalement existant.
+profile: agent_full          # seul profil (avec orchestrator) où l'approbation d'action est active
+model: "{{ models.defaut }}"
+temperature: 0
+publish: true
+
+# Outils function : la plateforme POSTe les arguments en JSON sur l'url.
+# x-api-key : clé partagée exigée par les webhooks (config.webhookApiKey → coffre du workspace).
+functions:
+  - name: creer_signalement             # ^[a-zA-Z0-9_-]+$
+    description: >-
+      Enregistre un signalement sur la voie publique à Marseille et renvoie son numéro de suivi
+      et le service destinataire. À n'appeler qu'une fois le type, l'adresse et la description connus
+      et récapitulés à l'habitant.
+    url: "{{ webhooks }}/uc2-signalement-creer"
+    headers:
+      x-api-key: "{{ secrets.webhookApiKey }}"
+    parameters:
+      type: object
+      properties:
+        type:
+          type: string
+          enum: [voirie, eclairage, proprete, mobilier, autre]
+          description: "voirie (chaussée, trottoir, nid-de-poule), eclairage (lampadaire), proprete (dépôt sauvage, tags), mobilier (banc, poubelle, panneau)"
+        adresse:
+          type: string
+          description: Adresse ou lieu précis à Marseille, avec l'arrondissement ou le code postal si connu
+        description:
+          type: string
+          description: Description courte et factuelle du problème, sans nom ni coordonnées de personne
+      required: [type, adresse, description]
+      additionalProperties: false
+  - name: suivre_signalement
+    description: >-
+      Donne le statut d'un signalement existant (type, arrondissement, statut, service, dates)
+      à partir de son numéro de suivi au format SIG-AAAAMMJJ-XXXXXX.
+    url: "{{ webhooks }}/uc2-signalement-suivre"
+    headers:
+      x-api-key: "{{ secrets.webhookApiKey }}"
+    parameters:
+      type: object
+      properties:
+        numero:
+          type: string
+          description: Numéro de suivi, ex. SIG-20261120-3FA9C2
+      required: [numero]
+      additionalProperties: false
+
+# Approbation humaine (HITL) : la création attend un « Approuver » ; le suivi (lecture) est automatique.
+tool_permissions:
+  default: auto
+  tools:
+    - tool: creer_signalement
+      policy: always_ask                # auto | always_ask | ask_external | ask_first
+
+# Garde-fous (M9) — pas de contrôle d'hallucination : pas de RAG, les faits viennent des outils.
+guardrails:
+  - id: injection-detect
+    display_name: Prompt Injection Detection
+    type: input
+    config:
+      sensitivity: high
+  - id: pii-detect                      # l'habitant n'a pas à donner son identité : masquée avant le modèle
+    display_name: PII Detection
+    type: input
+    config:
+      mode: regex
+      action: mask
+      types: [email, phone, ssn, credit_card]
+  - id: topic-guard
+    display_name: Topic Guard
+    type: input
+    config:
+      allowed_topics:
+        - signaler un problème sur la voie publique à Marseille
+        - voirie, chaussée, trottoir, nid-de-poule
+        - éclairage public, lampadaire
+        - propreté, dépôt sauvage, tags, encombrants abandonnés
+        - mobilier urbain, banc, poubelle, panneau
+        - suivi d'un signalement par son numéro
+      action: redirect
+      off_topic_message: >-
+        J'enregistre et je suis les signalements sur la voie publique à Marseille (voirie, éclairage,
+        propreté, mobilier urbain). Pour les démarches administratives, adressez-vous au service des démarches.
+  - id: toxicity-check
+    display_name: Toxicity Check
+    type: output
+    config:
+      threshold: 0.7
+      action: regenerate

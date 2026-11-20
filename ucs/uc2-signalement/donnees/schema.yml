@@ -1,0 +1,21 @@
+# Schéma des signalements — commun aux deux variantes de données de l'UC2.
+#   variante A : app Collection du workspace  → workspace/imports/Signalements.yml (types de l'app)
+#   variante B : produit Collections (MCP)    → créé par variante_b/collections_rest.py avec `type_b`
+# Aucune donnée personnelle de l'habitant : le suivi se fait par numéro.
+colonnes:
+  numero:         { type_b: text,     description: "SIG-AAAAMMJJ-XXXXXX, unique" }
+  type:           { type_b: text,     description: "voirie | eclairage | proprete | mobilier | autre" }
+  adresse:        { type_b: text }
+  arrondissement: { type_b: integer,  description: "1 à 16, vide si inconnu" }
+  description:    { type_b: text }
+  service:        { type_b: text,     description: "service destinataire" }
+  priorite:       { type_b: integer,  description: "1 (faible) à 4 (danger)" }
+  danger:         { type_b: boolean }
+  statut:         { type_b: text,     description: "nouveau | en_cours | resolu | rejete" }
+  canal:          { type_b: text,     description: "agent | api | historique…" }
+  creeLe:         { type_b: datetime }
+  creeLeTs:       { type_b: double,   description: "creeLe en millisecondes (comparaisons de délai)" }
+  majLe:          { type_b: datetime }
+
+types: [voirie, eclairage, proprete, mobilier, autre]
+statuts: [nouveau, en_cours, resolu, rejete]

@@ -13,9 +13,10 @@ models:
 # Secrets du workspace : valeur lue dans l'environnement (SECRET_<NOM_EN_MAJUSCULES>),
 # utilisée dans le workspace sous la forme {{secret.<nom>}}.
 secrets:
-  - webhookSigningKey                 # signature des webhooks appelés par les agents (UC2, UC3)
+  - webhookApiKey                 # signature des webhooks appelés par les agents (UC2, UC3)
 
 # Cas d'usage déployés, dans l'ordre (UC4 en dernier : il référence les autres agents)
 ucs:
   - uc0-expert-prisme
   - uc1-demarches
+  - uc2-signalement

@@ -16,3 +16,4 @@ __pycache__/
 # Artefacts régénérables (RAG, rapports)
 ucs/uc1-demarches/rag/build/
 reports/
+ucs/uc2-signalement/donnees/build/

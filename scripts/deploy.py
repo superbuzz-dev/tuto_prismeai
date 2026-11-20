@@ -55,8 +55,10 @@ def main():
     workspace.push(rest, ws["id"], definition, secrets, args.dry_run)
 
     # 2. Agents, dans l'ordre de la config
+    # Contexte des gabarits {{ … }} des agent.yml. `secrets` : pour les en-têtes des outils function
+    # (la valeur est alors stockée dans la config de l'agent : réservé aux clés propres à ces webhooks).
     ctx = {"models": conf.get("models", {}), "workspace_id": ws["id"], "api_url": s.api_url,
-           "webhooks": workspace.webhooks_url(rest, ws["id"])}
+           "webhooks": workspace.webhooks_url(rest, ws["id"]), "secrets": secrets}
     config = workspace.get_config(rest, ws["id"])
     deployed = dict(config.get("deployedAgents") or {})
     kbs = config.get("knowledgeBases") or {}          # écrit par l'ingestion RAG (ucs/<uc>/pipeline)
