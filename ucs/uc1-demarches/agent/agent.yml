@@ -10,6 +10,13 @@ model: "{{ models.defaut }}"
 temperature: 0
 publish: true
 
+# Mémoire : celle de la conversation ; pas de mémoire long terme pour un agent grand public
+# (elle conserverait ce que l'habitant dit de lui d'une conversation à l'autre).
+memoire:
+  travail: true
+  session: true
+  long_terme: false
+
 # Base Knowledges de l'UC, désignée par sa clé (rag/rag.yml → base.cle) : son id est lu dans
 # config.value.knowledgeBases du workspace, écrit par pipeline/upload.py.
 knowledge_bases:

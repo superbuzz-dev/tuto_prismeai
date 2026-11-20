@@ -1,6 +1,6 @@
 # UC2 — variante A : la table des signalements est une app Collection installée DANS le workspace.
 # Les automations l'utilisent par le nom de l'instance : Signalements.insert, Signalements.find…
-# Seules uc2-signalement-enregistrer / -lire / -relance y écrivent ou y lisent (CRUD centralisé) :
+# Écritures et lectures : automations uc2-* et uc3-* uniquement, jamais d'accès direct depuis un agent :
 # passer à la variante B (produit Collections) ne change que ces automations.
 #
 # Aucune donnée personnelle de l'habitant (nom, téléphone, e-mail) : le suivi se fait par numéro.
@@ -24,6 +24,12 @@ config:
     majLe: { type: string }
     notifieLe: { type: string, nullable: true }
     relances: { type: integer, nullable: true }
+    # UC3 — priorisation (Custom Code prioriser_signalement, automation uc3-priorisation)
+    scorePriorite: { type: integer, nullable: true }     # 0 à 100
+    niveauPriorite: { type: string, nullable: true }     # P1 | P2 | P3
+    adresseNormalisee: { type: string, nullable: true }
+    priorisationLe: { type: string, nullable: true }
+    priorisationId: { type: string, nullable: true }     # correlationId de l'exécution : trace dans Activity
   uniques:
     - properties: [numero]
   indexes:

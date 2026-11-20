@@ -10,7 +10,7 @@ traitements (validation, routage, notification, relance) sont dans le workspace,
 |---|---|
 | Agent | « Marseille - Signalement citoyen », profil `agent_full` (seul profil grand public avec approbation d'action), température 0, publié |
 | Prompt | `agent/AGENT.md` : urgence → 112 / 18 d'abord ; 3 informations (type, adresse, description), une question à la fois ; récapitulatif avant création ; jamais de données personnelles |
-| Mémoire | aucune configurée (outil système `memory` de la plateforme laissé tel quel) |
+| Mémoire | section `memoire` : travail + session, **long terme coupée** (agent_full l'active par défaut ; un habitant donne des adresses) |
 | RAG | aucun (les démarches relèvent de l'UC1) |
 | Outils | 2 fonctions vers des webhooks, avec la clé en en-tête `x-api-key` : `creer_signalement` (**approbation demandée**, `always_ask`) et `suivre_signalement` |
 | Données (A) | app Collection `Signalements` du workspace : table vivante, numéro unique, index |
@@ -25,7 +25,7 @@ Choix A / B détaillé : `docs/choix-donnees-A-B.md`.
 | Garde-fou | Moment | Réglage |
 |---|---|---|
 | `injection-detect` | entrée | sensibilité haute |
-| `pii-detect` | entrée | regex, masquage : l'habitant n'a pas à donner son identité |
+| `pii-detect` | entrée | **llm**, masquage : l'habitant n'a pas à donner son identité (le mode regex masquait les numéros `SIG-AAAAMMJJ-…` comme des téléphones) |
 | `topic-guard` | entrée | sujets = signalements sur l'espace public ; hors sujet → réponse polie |
 | `toxicity-check` | sortie | régénération |
 | Approbation d'action | outil | `creer_signalement` : rien n'est écrit sans accord explicite |
@@ -66,9 +66,9 @@ pytest tests/unit/test_uc2_custom_code.py tests/e2e/test_uc2_*.py
 ```
 
 Les tests e2e couvrent : webhooks (401 / 400 / 201 / 404, tentative d'injection), approbation
-acceptée et refusée, information manquante, hors sujet, mêmes chiffres en A et en B.
+acceptée et refusée, information manquante, hors sujet, suivi par numéro via l'agent, mêmes chiffres en A et en B.
 
 ## Reste à faire
 
 - Envoi d'une photo avec réponse en continu (M12).
-- Priorisation en Custom Code (M15), à faire avec l'UC3.
+- Priorisation en Custom Code (M15) : faite dans l'UC3 (`ucs/uc3-backoffice/uc3.md`).

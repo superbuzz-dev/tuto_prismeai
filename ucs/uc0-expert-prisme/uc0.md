@@ -9,7 +9,7 @@ Il répond avec ses connaissances et renvoie vers les pages officielles listées
 |---|---|
 | Agent | « Expert Prisme.ai », profil `simple` (le plus léger), modèle `models.defaut`, publié |
 | Prompt | `agent/AGENT.md` : périmètre, ton, liste des liens de la documentation officielle |
-| Mémoire | aucune configurée (l'outil système `memory` ajouté par la plateforme est laissé tel quel) |
+| Mémoire | section `memoire` de `agent.yml` : mémoire de travail (la conversation) seulement, ni session ni long terme |
 | RAG | aucun |
 | Outils | aucun |
 | Données | aucune |

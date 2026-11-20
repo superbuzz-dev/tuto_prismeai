@@ -6,3 +6,9 @@ description: Répond aux questions fréquentes sur la plateforme Prisme.ai et or
 profile: simple            # simple | workflow | agent_light | agent_full | orchestrator
 model: "{{ models.defaut }}"
 publish: true              # publié : visible dans Chat / Store
+
+# Mémoire (outil système memory, présent d'office) : conversation seulement, rien d'une conversation à l'autre.
+memoire:
+  travail: true
+  session: false
+  long_terme: false

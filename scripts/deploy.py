@@ -57,9 +57,12 @@ def main():
     # 2. Agents, dans l'ordre de la config
     # Contexte des gabarits {{ … }} des agent.yml. `secrets` : pour les en-têtes des outils function
     # (la valeur est alors stockée dans la config de l'agent : réservé aux clés propres à ces webhooks).
-    ctx = {"models": conf.get("models", {}), "workspace_id": ws["id"], "api_url": s.api_url,
-           "webhooks": workspace.webhooks_url(rest, ws["id"]), "secrets": secrets}
+    # `collections` : ids des collections du produit Collections (config.value.collections, écrit par
+    # ucs/uc2-signalement/variante_b/importer.py), pour l'URL d'un serveur MCP limité à une collection.
     config = workspace.get_config(rest, ws["id"])
+    ctx = {"models": conf.get("models", {}), "workspace_id": ws["id"], "api_url": s.api_url,
+           "webhooks": workspace.webhooks_url(rest, ws["id"]), "secrets": secrets,
+           "collections": config.get("collections") or {}}
     deployed = dict(config.get("deployedAgents") or {})
     kbs = config.get("knowledgeBases") or {}          # écrit par l'ingestion RAG (ucs/<uc>/pipeline)
     for uc in ucs:

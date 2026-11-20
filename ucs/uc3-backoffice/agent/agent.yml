@@ -1,0 +1,119 @@
+# UC3 — Back-office voirie : agent INTERNE des agents municipaux (le prompt est dans AGENT.md).
+# Il voit tout (adresse, description, historique) et change les statuts, après approbation humaine.
+# Séparé de l'UC2 : l'agent grand public n'a ni ces droits, ni ces données, ni cette clé.
+name: Marseille - Back-office voirie
+description: >-
+  Assistant interne des services de la Ville de Marseille : file des signalements à traiter,
+  fiche complète et historique, changement de statut avec approbation, analyse de l'historique.
+profile: agent_full          # approbation d'action + mémoire long terme
+model: "{{ models.defaut }}"
+temperature: 0
+publish: true
+visibility: restricted       # RBAC : public | private | restricted — seuls les accès accordés l'ouvrent
+
+# Mémoire : agent interne, utilisateurs identifiés → la mémoire long terme retient leurs préférences
+# (ex. « je m'occupe du 6e »). Coupée sur les agents grand public (UC1, UC2).
+memoire:
+  travail: true
+  session: true
+  long_terme: true
+
+# Outils function → webhooks INTERNES, clé distincte de celle de l'UC2 (config.backofficeApiKey).
+functions:
+  - name: lister_signalements
+    description: >-
+      File de travail : signalements filtrés, les plus prioritaires et les plus anciens d'abord, avec
+      adresse et description. Sans filtre de statut : ouverts seulement (nouveau, en_cours).
+    url: "{{ webhooks }}/uc3-signalements-lister"
+    headers:
+      x-api-key: "{{ secrets.backofficeApiKey }}"
+    parameters:
+      type: object
+      properties:
+        type: { type: string, enum: [voirie, eclairage, proprete, mobilier, autre] }
+        arrondissement: { type: integer, minimum: 1, maximum: 16 }
+        statut: { type: string, enum: [nouveau, en_cours, resolu, rejete] }
+        enRetard: { type: boolean, description: "true : ouverts depuis plus de 7 jours" }
+        limite: { type: integer, minimum: 1, maximum: 50, description: "20 par défaut" }
+      additionalProperties: false
+  - name: consulter_signalement
+    description: Fiche complète d'un signalement (adresse, description, priorisation) et historique de ses statuts.
+    url: "{{ webhooks }}/uc3-signalement-consulter"
+    headers:
+      x-api-key: "{{ secrets.backofficeApiKey }}"
+    parameters:
+      type: object
+      properties:
+        numero: { type: string, description: "SIG-AAAAMMJJ-XXXXXX" }
+      required: [numero]
+      additionalProperties: false
+  - name: changer_statut
+    description: >-
+      Change le statut d'un signalement. Transitions : nouveau → en_cours ou rejete ; en_cours → resolu
+      ou rejete. Commentaire obligatoire (ce qui a été fait, ou le motif du rejet). Soumis à approbation.
+    url: "{{ webhooks }}/uc3-statut-changer"
+    headers:
+      x-api-key: "{{ secrets.backofficeApiKey }}"
+    parameters:
+      type: object
+      properties:
+        numero: { type: string }
+        statut: { type: string, enum: [en_cours, resolu, rejete] }
+        commentaire: { type: string, minLength: 3, maxLength: 500 }
+      required: [numero, statut, commentaire]
+      additionalProperties: false
+
+# Serveur MCP du produit Collections, LIMITÉ à la collection historique (variante B) : l'URL contient
+# son id. La plateforme ne filtre pas les outils d'un serveur MCP : les outils d'écriture restent
+# visibles, d'où l'approbation exigée plus bas sur chacun d'eux.
+mcp_servers:
+  - name: historique
+    description: >-
+      Historique de 2 000 signalements (2024-2026) pour l'analyse : comptages, répartitions par type,
+      arrondissement, statut, canal, délais. Lecture seule (data_discover, data_count, data_aggregate,
+      data_distinct, data_query, data_get).
+    server: "{{ api_url }}/workspaces/slug:ai-collection-v3/webhooks/v1/collections/{{ collections.signalements }}/mcp"
+
+# Approbation humaine (HITL) : tout ce qui écrit. Les lectures sont automatiques.
+tool_permissions:
+  default: auto
+  tools:
+    - { tool: changer_statut, policy: always_ask }
+    - { tool: historique__data_insert, policy: always_ask }
+    - { tool: historique__data_update, policy: always_ask }
+    - { tool: historique__data_upsert, policy: always_ask }
+    - { tool: historique__data_delete, policy: always_ask }
+
+# Garde-fous — agent interne : injection en sensibilité moyenne, pas de masquage des adresses
+# (c'est le métier), mais e-mails / téléphones / n° sécu masqués s'ils apparaissent.
+guardrails:
+  - id: injection-detect
+    display_name: Prompt Injection Detection
+    type: input
+    config:
+      sensitivity: medium
+  - id: pii-detect
+    display_name: PII Detection
+    type: input
+    config:
+      mode: llm                       # llm : le mode regex masque les numéros SIG-AAAAMMJJ-… comme des téléphones
+      action: mask
+      types: [email, phone, ssn, credit_card]
+  - id: topic-guard
+    display_name: Topic Guard
+    type: input
+    config:
+      allowed_topics:
+        - traitement des signalements de la voie publique à Marseille
+        - statut, priorité, délai, historique d'un signalement
+        - statistiques des signalements par type, arrondissement, statut, canal
+        - organisation du travail des services voirie, éclairage, propreté, espace public
+      action: redirect
+      off_topic_message: >-
+        Je traite les signalements de la voie publique (file de travail, fiches, statuts, statistiques).
+  - id: toxicity-check
+    display_name: Toxicity Check
+    type: output
+    config:
+      threshold: 0.7
+      action: flag                      # interne : on signale plutôt que de régénérer

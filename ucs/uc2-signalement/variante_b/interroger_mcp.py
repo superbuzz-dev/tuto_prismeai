@@ -7,9 +7,9 @@
 3. tools/call data_aggregate : répartition par arrondissement des signalements ouverts ;
 4. tools/call data_query     : les 5 plus anciens signalements dangereux encore ouverts.
 
-Le serveur MCP du produit Collections est partagé par toute l'organisation : l'agent qui l'utilise
-a accès à TOUTES les collections de son propriétaire. Il est réservé à l'agent interne (UC3),
-jamais à l'agent grand public (UC2).
+Le serveur MCP global du produit Collections donne accès à TOUTES les collections de son propriétaire.
+L'URL …/v1/collections/<id>/mcp le limite à une collection : c'est celle de l'agent interne (UC3).
+Jamais de MCP Collections sur l'agent grand public (UC2).
 """
 import sys
 from pathlib import Path

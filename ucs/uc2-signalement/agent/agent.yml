@@ -10,6 +10,13 @@ model: "{{ models.defaut }}"
 temperature: 0
 publish: true
 
+# Mémoire : agent_full l'active en long terme PAR DÉFAUT. Coupée : un habitant donne des adresses,
+# parfois la sienne ; rien ne doit survivre à la conversation.
+memoire:
+  travail: true
+  session: true
+  long_terme: false
+
 # Outils function : la plateforme POSTe les arguments en JSON sur l'url.
 # x-api-key : clé partagée exigée par les webhooks (config.webhookApiKey → coffre du workspace).
 functions:
@@ -70,7 +77,7 @@ guardrails:
     display_name: PII Detection
     type: input
     config:
-      mode: regex
+      mode: llm                       # llm : le mode regex prend les numéros SIG-AAAAMMJJ-… (et toute date) pour des téléphones
       action: mask
       types: [email, phone, ssn, credit_card]
   - id: topic-guard

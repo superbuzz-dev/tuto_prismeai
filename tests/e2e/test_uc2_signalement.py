@@ -59,3 +59,16 @@ def test_demarche_hors_perimetre(client, agent_id):
     r = ask(client, agent_id, "Comment refaire ma carte d'identité ?")
     assert en_attente(r) is None
     assert not NUMERO.search(output_text(r))
+
+
+def test_suivi_par_numero_intact(client, agent_id, settings, ws):
+    """Le numéro SIG-AAAAMMJJ-… doit arriver intact à l'outil : pii-detect en mode regex le masquait
+    comme un téléphone (SIG-[PHONE_MASKED]-…). Mode llm depuis."""
+    r = httpx.post(f"{settings.api_url}/workspaces/{ws['id']}/webhooks/uc2-signalement-creer",
+                   json={"type": "proprete", "adresse": "Place Castellane 13006", "description": "Dépôt sauvage (test e2e)",
+                         "canal": "test"}, headers={"x-api-key": settings.secret("webhookApiKey")}, timeout=60)
+    numero = r.json()["numero"]
+    rep = ask(client, agent_id, f"Où en est mon signalement {numero} ?")
+    appels = [(t["name"], t.get("arguments")) for t in rep["task"].get("tool_calls") or []]
+    assert any(nom == "suivre_signalement" and numero in (args or "") for nom, args in appels), appels
+    assert "nouveau" in output_text(rep).lower() or "enregistr" in output_text(rep).lower(), output_text(rep)

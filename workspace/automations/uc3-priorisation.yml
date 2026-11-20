@@ -1,0 +1,93 @@
+slug: uc3-priorisation
+name: UC3/Back-office/Prioriser des signalements
+description: >-
+  M15 — webhook INTERNE (clé du back-office), appelé depuis Python (ucs/uc3-backoffice/prioriser.py).
+  Pour chaque numéro (1 à 100) : Custom Code Python prioriser_signalement (adresse normalisée, score
+  0-100, niveau P1/P2/P3, raisons), écrit dans Signalements avec le correlationId de l'exécution.
+  Réponse : 200 {correlationId, traites, resultats} | 400 | 401.
+arguments:
+  body:
+    type: object
+    properties:
+      numeros: { type: array }
+  headers:
+    type: object
+when:
+  endpoint: true
+do:
+  - conditions:
+      '!{{config.backofficeApiKey}} or !{{headers["x-api-key"]}} or {{headers["x-api-key"]}} != {{config.backofficeApiKey}}':
+        - set:
+            name: $http
+            value: { status: 401 }
+        - set:
+            name: reponse
+            value: { erreur: NonAutorise, message: "Clé x-api-key absente ou invalide." }
+        - break: {}
+      '!isArray({{body.numeros}}) or {{body.numeros.length}} == 0 or {{body.numeros.length}} > 100':
+        - set:
+            name: $http
+            value: { status: 400 }
+        - set:
+            name: reponse
+            value: { erreur: LotInvalide, message: "numeros : tableau de 1 à 100 numéros." }
+        - break: {}
+  - set:
+      name: maintenant
+      value: '{% date({{run.date}}).ts %}'
+  - set:
+      name: resultats
+      value: []
+  - repeat:
+      'on': '{{body.numeros}}'
+      do:
+        - set:
+            name: s
+            value: null
+        - conditions:
+            '{{item}} matches regex("^SIG-[0-9]+-[0-9A-Fa-f]+$")':
+              - uc2-signalement-lire:
+                  numero: '{% upper({{item}}) %}'
+                  output: s
+        - conditions:
+            '!{{s}}':
+              - set:
+                  name: resultats[]
+                  value: { numero: '{{item}}', erreur: Introuvable }
+            default:
+              - Custom Code.run function:
+                  function: prioriser_signalement
+                  parameters:
+                    categorie: '{% {{s.type}} || "" %}'
+                    adresse: '{% {{s.adresse}} || "" %}'
+                    description: '{% {{s.description}} || "" %}'
+                    arrondissement: '{% {{s.arrondissement}} || 0 %}'
+                    danger: '{% {{s.danger}} || false %}'
+                    creeLeTs: '{% {{s.creeLeTs}} || 0 %}'
+                    maintenantTs: '{{maintenant}}'
+                  output: p
+              - Signalements.updateOne:
+                  query:
+                    numero: '{{s.numero}}'
+                  data:
+                    $set:
+                      scorePriorite: '{{p.score}}'
+                      niveauPriorite: '{{p.niveau}}'
+                      adresseNormalisee: '{{p.adresseNormalisee}}'
+                      priorisationLe: '{{run.date}}'
+                      priorisationId: '{{run.correlationId}}'
+              - set:
+                  name: resultats[]
+                  value:
+                    numero: '{{s.numero}}'
+                    score: '{{p.score}}'
+                    niveau: '{{p.niveau}}'
+                    adresseNormalisee: '{{p.adresseNormalisee}}'
+                    raisons: '{{p.raisons}}'
+  - set:
+      name: reponse
+      value:
+        correlationId: '{{run.correlationId}}'
+        traites: '{{resultats.length}}'
+        resultats: '{{resultats}}'
+output: '{{reponse}}'

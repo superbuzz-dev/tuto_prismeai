@@ -8,7 +8,7 @@ dans **un seul workspace**, « Marseille - Services », et livrés en solution d
 | UC0 | Expert Prisme.ai — FAQ, liens vers la doc officielle, sans RAG | Formation | ✅ |
 | UC1 | Démarches usagers — RAG sur 8 documents officiels, sources citées, 5 garde-fous | Grand public | ✅ |
 | UC2 | Signalement citoyen — webhooks protégés, Custom Code Python, événements, relance planifiée, approbation humaine, données A/B | Grand public | ✅ |
-| UC3 | Back-office voirie — statut des signalements, validation humaine | Agents municipaux | à venir |
+| UC3 | Back-office voirie — file de travail, statut avec approbation, audit, priorisation Custom Code, analyse MCP, accès restreint | Agents municipaux | ✅ |
 | UC4 | Allô Mairie — orchestrateur UC1 + UC2 | Grand public | à venir |
 
 ## Démarrage
@@ -23,6 +23,8 @@ python ucs/uc1-demarches/pipeline/ingest.py --envoyer   # UC1 : base de connaiss
 python ucs/uc2-signalement/donnees/generer_csv.py       # UC2 : 2 000 signalements historiques fictifs
 python ucs/uc2-signalement/variante_a/importer.py       #       … dans l'app Collection (après deploy)
 python ucs/uc2-signalement/variante_b/importer.py       #       … dans le produit Collections
+python ucs/uc3-backoffice/prioriser.py                  # UC3 : priorisation (Custom Code) de la file ouverte
+python ucs/uc3-backoffice/tableau_de_bord.py            #       tableau de bord type / arrondissement / délai
 python scripts/deploy.py           # déploiement (relançable sans doublon)
 pytest -m "not e2e"                # tests hors ligne
 pytest                             # + tests contre la plateforme
@@ -40,6 +42,7 @@ ucs/uc1-demarches/rag/       sources.yml (registre : URL, date, sha256), raw/ (8
                              data_model.yml, eval/questions.jsonl ; build/ régénérable (ignoré par git)
 ucs/uc1-demarches/pipeline/  convert → chunk → enrich → build → upload → check (ingest.py), search, eval
 ucs/uc2-signalement/         donnees/ (schéma commun, générateur CSV), variante_a/, variante_b/ (REST + MCP)
+ucs/uc3-backoffice/          prioriser.py (M15, Custom Code), tableau_de_bord.py (A par webhook, B par MCP)
 docs/                        choix-donnees-A-B.md : comparaison des deux variantes de données
 scripts/             deploy.py + un script par module code (m10_…, m11_…)
 tests/unit|e2e       hors ligne / contre la plateforme
@@ -51,6 +54,8 @@ tests/unit|e2e       hors ligne / contre la plateforme
   dans le coffre du workspace, et référencées en `{{secret.<nom>}}`.
 - **Webhooks fermés par défaut** : clé `x-api-key` comparée à `{{config.webhookApiKey}}` (référence au
   coffre ; `{{secret.x}}` n'est pas résolu dans une condition), entrées validées avant tout enregistrement.
+  **Une clé par public** : `webhookApiKey` (grand public, UC2) ≠ `backofficeApiKey` (interne, UC3).
+- **Mémoire déclarée** (`memoire:` dans `agent.yml`) : jamais de mémoire long terme sur un agent grand public.
 - **Aucun identifiant en dur.** Les `agent.yml` utilisent des gabarits : `{{ webhooks }}`, `{{ models.defaut }}`…
 - **Automations à plat** : `workspace/automations/<slug>.yml`, le slug est le nom du fichier
   (sinon la plateforme l'ignore), préfixé par l'UC (`uc2-…`).

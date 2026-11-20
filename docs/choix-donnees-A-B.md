@@ -10,7 +10,7 @@ questions, mêmes chiffres (vérifié par `tests/e2e/test_uc2_donnees.py`).
 | Accès depuis une automation | direct : `Signalements.insert / find / updateOne / aggregate` | par `fetch` sur l'API REST |
 | Accès depuis Python | via des webhooks qu'on écrit (`uc2a-signalements-importer`, `-stats`) | API REST prête (`/v1/collections/:id/data`, `/aggregate`) |
 | Accès depuis un agent | outil `function` vers un webhook qu'on écrit | **serveur MCP prêt** : `data_count`, `data_aggregate`, `data_query`… |
-| Contrôle d'accès | celui du workspace + la clé des webhooks ; on choisit exactement ce qui est exposé | celui de l'organisation : le MCP voit **toutes** les collections de son propriétaire |
+| Contrôle d'accès | celui du workspace + la clé des webhooks ; on choisit exactement ce qui est exposé | celui de l'organisation : le MCP global voit **toutes** les collections de son propriétaire ; l'URL `…/v1/collections/<id>/mcp` le **limite à une collection** (agent UC3) — mais tous ses outils, écriture comprise, restent visibles |
 | Contraintes (unicité, index) | `uniques`, `indexes` dans l'import | non exposées par l'API de création |
 | Import de 2 000 lignes | 5 s (insertions en boucle : pas d'`insertMany` dans l'app sur Alten) | 4 s (lots de 100) |
 | Mise en œuvre | plus de code (webhooks, liste blanche des champs, clé) | quasi nulle |
@@ -32,3 +32,5 @@ questions, mêmes chiffres (vérifié par `tests/e2e/test_uc2_donnees.py`).
 - `on:` d'un `repeat` est lu `true:` par YAML 1.1 : la boucle ne s'exécute pas, sans erreur. Écrire `'on':`.
 - Pas de littéral `[…]` ni `{…}` dans une expression : liste blanche avec `matches regex("^(a|b)$")`.
 - `GET …/data` du produit Collections renvoie le nombre de la **page**, pas le total : compter par agrégation.
+- Pas de filtre d'outils sur un serveur MCP d'agent (`tool_filter` ignoré) : les outils d'écriture du MCP
+  Collections (`<nom>__data_delete`…) sont mis en approbation `always_ask` (UC3).

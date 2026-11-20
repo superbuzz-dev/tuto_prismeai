@@ -11,7 +11,7 @@ le signalement est l'UC2.
 |---|---|
 | Agent | « Marseille - Démarches usagers », profil `agent_light` (peut relancer une recherche), température 0, publié |
 | Prompt | `agent/AGENT.md` : répondre seulement depuis les documents, citer la source, dire « je ne sais pas » sinon |
-| Mémoire | aucune configurée (outil système `memory` de la plateforme laissé tel quel) |
+| Mémoire | section `memoire` : travail + session, **pas de long terme** (agent grand public : rien ne survit à la conversation) |
 | RAG | base Knowledges « Marseille - Démarches usagers (UC1) », clé `uc1-demarches`, embeddings `text-embedding-3-large`, 1 fichier = 1 chunk |
 | Outil | `file_search` nommé `demarches_marseille`, 6 résultats max |
 | Données | aucune collection |

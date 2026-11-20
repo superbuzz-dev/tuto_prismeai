@@ -12,7 +12,9 @@
 config:
   value:
     ville: Marseille
-    webhookApiKey: '{{secret.webhookApiKey}}'   # clé exigée par les webhooks des UCs (en-tête x-api-key)
+    webhookApiKey: '{{secret.webhookApiKey}}'   # clé des webhooks grand public (UC2), en-tête x-api-key
+    backofficeApiKey: '{{secret.backofficeApiKey}}'   # clé DISTINCTE des webhooks internes (UC3) :
+                                                      # une fuite de la clé publique n'ouvre pas le back-office
     signalement:
       delaiRelanceJours: 7        # uc2-relance-retards : un signalement « nouveau » plus vieux est relancé
       services:                   # type de signalement → service destinataire

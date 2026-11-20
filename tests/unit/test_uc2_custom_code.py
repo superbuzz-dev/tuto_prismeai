@@ -1,30 +1,17 @@
 """UC2 — la fonction Custom Code Python est testée HORS plateforme.
 
-Le champ `code` de imports/Custom Code.yml est le corps d'une fonction : on l'enveloppe dans un
-`def` avec les paramètres déclarés, puis on l'exécute comme le ferait la plateforme.
+Voir prismeai_tuto/custom_code.py : le corps de la fonction est enveloppé dans un `def` et exécuté.
 """
 import re
-import textwrap
 
 import pytest
 import yaml
 
+from prismeai_tuto.custom_code import fonction
 from prismeai_tuto.settings import ROOT
 
-CC = yaml.safe_load((ROOT / "workspace" / "imports" / "Custom Code.yml").read_text(encoding="utf-8"))
 SERVICES = yaml.safe_load((ROOT / "workspace" / "index.yml").read_text(encoding="utf-8"))[
     "config"]["value"]["signalement"]["services"]
-
-
-def fonction(nom: str):
-    f = CC["config"]["functions"][nom]
-    assert f["language"] == "python"
-    params = ", ".join(f["parameters"])
-    source = f"def {nom}({params}):\n" + textwrap.indent(f["code"], "    ")
-    espace = {}
-    exec(compile(source, f"Custom Code/{nom}", "exec"), espace)   # noqa: S102 — code du dépôt
-    return espace[nom]
-
 
 qualifier = fonction("qualifier_signalement")
 

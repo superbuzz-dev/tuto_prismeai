@@ -26,7 +26,7 @@ def test_chaque_uc_configure_a_un_agent_complet():
     for conf_file in CONFIGS:
         conf = yaml.safe_load(conf_file.read_text(encoding="utf-8"))
         ctx = {"models": conf["models"], "webhooks": "https://x/webhooks", "workspace_id": "x", "api_url": "https://x/v2",
-               "secrets": {nom: "x" for nom in conf.get("secrets", [])}}
+               "secrets": {nom: "x" for nom in conf.get("secrets", [])}, "collections": {"signalements": "x"}}
         for uc in conf["ucs"]:
             d = agents.load(ROOT / "ucs" / uc / "agent", ctx)    # rend aussi les {{ }} : clé inconnue = échec
             for champ in ("name", "description", "profile", "model", "instructions"):
