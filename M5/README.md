@@ -1,0 +1,9 @@
+# M5 — Agent simple + Collection (serveur MCP) (2 h)
+
+1 collection du produit Collections (ex. « équipements municipaux » : nom, arrondissement, horaires) ;
+1 agent simple relié à son serveur MCP.
+
+- **A / Console** : créer la collection, importer un CSV, URL MCP + clé API (lecture seule, puis écriture), Custom MCP Server.
+- **B / Code IDE** : lire/écrire par l'API REST, puis appeler le serveur MCP en direct (`tools/list`, `tools/call`).
+
+Livrable : un agent qui lit et écrit dans la collection.
