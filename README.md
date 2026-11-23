@@ -24,4 +24,10 @@ pip install -e .
 cp .env.example .env      # URL de l'API, jeton, WORKSPACE_ID (M1)
 ```
 
+`commun.py` regroupe les quelques fonctions partagées à partir de M2 (client SDK, agent retrouvé par son nom,
+déploiement d'un dossier `agent/`, envoi d'un message). M0 et M1 utilisent le SDK sans intermédiaire.
+
+Ménage de la plateforme (anciens agents, bases, collections, workspaces) : `python menage.py` (inventaire),
+puis `python menage.py --supprimer` (confirmation demandée).
+
 L'ancienne version (plan v2, UC0 → UC3) est conservée dans git : tag `v2-final`.

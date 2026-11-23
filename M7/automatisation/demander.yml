@@ -1,0 +1,66 @@
+# M7 — Automatisation (webhook) « demander » : question HTTP → agent publié → réponse JSON.
+#   POST {API}/workspaces/{WORKSPACE_ID}/webhooks/demander   {"question": "…"}
+#   → {"question", "reponse", "agent", "conversation"}
+# L'agent appelé est config.agentId (écrit par deployer.py) : changer de source (RAG M3,
+# Collections M5…) = changer d'agent, sans toucher à l'appelant.
+slug: demander
+name: formation/M7/Demander à l'agent
+description: Reçoit une question, la transmet à l'agent configuré (config.agentId) et renvoie sa réponse en JSON.
+arguments:
+  body:
+    type: object
+when:
+  endpoint: true
+validateArguments: true
+do:
+  - conditions:
+      '!{{body.question}}':
+        - set:
+            name: $http
+            value:
+              status: 400
+              headers:
+                content-type: application/json
+        - set:
+            name: resultat
+            value:
+              erreur: QUESTION_MANQUANTE
+              message: 'Corps attendu : {"question": "…"}'
+        - break: {}
+  # sendMessage : l'API Agent Factory, avec l'identité du workspace (l'agent doit être publié, sinon 403)
+  - fetch:
+      url: '{{global.apiUrl}}/workspaces/slug:agent-factory/webhooks/v1/agents/{{config.agentId}}/messages/send'
+      method: POST
+      auth:
+        prismeai:
+          forwardWorkspaceAuth: true
+      body:
+        message:
+          parts:
+            - text: '{{body.question}}'
+      outputMode: detailed_response
+      output: envoi
+  # « Valide » dans l'Activité ne garantit pas que l'agent a répondu : on contrôle le statut
+  - conditions:
+      '{{envoi.status}} >= 400':
+        - set:
+            name: $http
+            value:
+              status: 502
+              headers:
+                content-type: application/json
+        - set:
+            name: resultat
+            value:
+              erreur: AGENT_EN_ERREUR
+              statut_agent: '{{envoi.status}}'
+              detail: '{{envoi.body}}'
+        - break: {}
+  - set:
+      name: resultat
+      value:
+        question: '{{body.question}}'
+        reponse: '{{envoi.body.task.output.messages[0].parts[0].text}}'
+        agent: '{{config.agentId}}'
+        conversation: '{{envoi.body.task.contextId}}'
+output: '{{resultat}}'

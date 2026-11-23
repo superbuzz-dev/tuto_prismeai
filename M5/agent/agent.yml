@@ -1,0 +1,17 @@
+# M5 — Agent « Équipements municipaux » relié au serveur MCP de la collection (le prompt est dans AGENT.md)
+name: Équipements municipaux
+description: Renseigne sur les équipements municipaux de Marseille (piscines, bibliothèques, mairies…) et met la liste à jour.
+profile: simple
+model: claude-haiku-5-5
+temperature: 0
+publish: true
+
+# ${VAR} = variable lue dans .env (COLLECTION_ID écrit par collection.py, COLLECTION_API_KEY créée en console)
+# Piège : l'URL du serveur MCP, pas celle de la page de la collection.
+# Droits : réglés par la PORTÉE de la clé (lecture seule / écriture), pas par le prompt.
+mcp_servers:
+  - name: equipements
+    description: Collection des équipements municipaux (nom, type, arrondissement, adresse, horaires).
+    server: ${MCP_URL}
+    headers:
+      Authorization: Bearer ${COLLECTION_API_KEY}

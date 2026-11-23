@@ -6,3 +6,10 @@
 - **B / Code IDE** : lister ses workspaces par le SDK, mettre l'identifiant dans `.env` (`WORKSPACE_ID`).
 
 Livrable : le workspace créé et son identifiant lu depuis l'IDE.
+
+## Code
+
+```bash
+python M1/workspace.py            # liste ses workspaces, repère « Formation Prisme.ai »
+python M1/workspace.py --ecrire   # écrit WORKSPACE_ID dans .env
+```

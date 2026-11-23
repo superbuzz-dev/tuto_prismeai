@@ -7,3 +7,12 @@
 - **B / Code IDE** : lire/écrire par l'API REST, puis appeler le serveur MCP en direct (`tools/list`, `tools/call`).
 
 Livrable : un agent qui lit et écrit dans la collection.
+
+## Code
+
+```bash
+python M5/collection.py            # crée la collection, importe donnees/equipements.csv, lit (COLLECTION_ID → .env)
+python M5/collection.py --ajouter  # écriture REST
+python M5/mcp_direct.py            # JSON-RPC : initialize, tools/list, tools/call
+python M5/deployer.py              # agent relié au serveur MCP (COLLECTION_API_KEY dans .env)
+```

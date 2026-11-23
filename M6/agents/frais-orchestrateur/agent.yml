@@ -1,0 +1,23 @@
+# Orchestrateur du processus "note de frais" (le prompt est dans AGENT.md)
+name: Frais - Orchestrateur
+description: Traite une note de frais de bout en bout en déléguant aux agents spécialisés.
+profile: orchestrator      # 300k tokens, 5 $, profondeur 3
+model: claude-sonnet-5-5   # c'est lui qui raisonne ; les sous-agents restent en Haiku
+temperature: 0
+publish: true              # seul agent publié de la chaîne
+
+# Sous-agents désignés par leur NOM AFFICHÉ (create_agent.py retrouve leur id).
+# Le prompt, lui, utilise le nom d'outil : frais_extracteur, frais_controleur, frais_redacteur.
+sub_agents:
+  - Frais - Extracteur
+  - Frais - Contrôleur
+  - Frais - Rédacteur
+
+# ACL (appliquées par apply_acl.py, ignorées par create_agent.py)
+access:
+  - type: group
+    id: alten-dev:frais-admin
+    role: admin
+  - type: group
+    id: alten-dev:frais-utilisateurs
+    role: user

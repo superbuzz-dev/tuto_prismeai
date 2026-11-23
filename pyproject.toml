@@ -9,3 +9,6 @@ dependencies = [
     "python-dotenv>=1.0",
     "pyyaml>=6.0",
 ]
+
+[tool.setuptools]
+py-modules = ["commun"]   # utilitaires partagés des modules M2 → M9 ; les dossiers Mx/ ne sont pas des paquets

@@ -8,3 +8,11 @@ RAG construit uniquement avec les fonctions Prisme.ai : pas de découpage ni d'e
 - **B / Code IDE** : interroger la base par l'API (recherche seule), puis via l'agent ; comparer sur 3 questions.
 
 Livrable : une base indexée et un agent qui répond avec sources.
+
+## Code
+
+```bash
+python M3/creer_base.py   # dépôt des 8 documents (réglages par défaut), attente de l'indexation
+python M3/deployer.py     # agent relié à la base, publié
+python M3/comparer.py     # recherche seule vs agent, sur 3 questions
+```

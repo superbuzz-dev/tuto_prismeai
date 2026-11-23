@@ -6,3 +6,10 @@ Activité (Builder), Insights, API events, sur les agents et l'automatisation (w
 - **B / Code IDE** : `sante.py` : events des dernières 24 h, appels / erreurs / taux / durée, code retour non nul au-delà de 5 %.
 
 Livrable : les 2 pannes diagnostiquées et le rapport de santé.
+
+## Code
+
+```bash
+python M8/sante.py                       # 24 h, code retour 1 si taux d'erreur > 5 %
+python M8/sante.py --heures 2 --seuil 10
+```

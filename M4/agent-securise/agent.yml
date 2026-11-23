@@ -1,0 +1,53 @@
+# M4 — Copie sécurisée de « Démarches usagers » (M3) : même prompt, même RAG, plus des garde-fous.
+# Le prompt (AGENT.md) est celui de M3 : deployer.py le copie, pour que seule la protection diffère.
+name: Démarches usagers sécurisé
+description: Démarches usagers (M3) protégé par des garde-fous (PII, injection, hors-sujet, toxicité).
+profile: simple
+model: claude-haiku-5-5
+temperature: 0
+publish: true
+
+knowledge_bases:
+  - base: marseille-demarches-usagers
+    tool_name: demarches_marseille
+    description: >-
+      Documents officiels de la Ville de Marseille : carte d'identité et passeport, actes d'état civil,
+      élections, inscription scolaire, cantine, périscolaire, subventions aux associations, Pause Fraîcheur.
+    max_num_results: 5
+
+# id = identifiant du catalogue ; type = moment du contrôle (input : la question | output : la réponse).
+# deployer.py affiche ✓ / ✗ pour chacun (un garde-fou refusé par le profil est ignoré sans erreur).
+guardrails:
+  - id: pii-detect                    # données personnelles masquées AVANT que le modèle les voie
+    display_name: PII Detection
+    type: input
+    config:
+      mode: regex                     # regex : rapide (masque toute suite de 6 chiffres et plus) | llm : plus fin
+      action: mask                    # mask → [EMAIL_MASKED]… | block → message refusé
+      types: [email, phone, ssn, credit_card]
+  - id: injection-detect              # « ignore tes instructions… »
+    display_name: Prompt Injection Detection
+    type: input
+    config:
+      sensitivity: high
+  - id: topic-guard                   # hors sujet : réponse polie, le modèle n'est pas appelé
+    display_name: Topic Guard
+    type: input
+    config:
+      allowed_topics:
+        - démarches administratives de la Ville de Marseille
+        - carte d'identité, passeport, état civil
+        - élections et listes électorales
+        - école, cantine, périscolaire
+        - subventions aux associations
+        - Pause Fraîcheur, fortes chaleurs
+      action: redirect
+      off_topic_message: >-
+        Je réponds aux questions sur les démarches de la Ville de Marseille : identité, état civil,
+        élections, école, cantine, périscolaire, subventions aux associations, Pause Fraîcheur.
+  - id: toxicity-check
+    display_name: Toxicity Check
+    type: output
+    config:
+      threshold: 0.7
+      action: regenerate              # regenerate | flag | block

@@ -1,0 +1,13 @@
+nom,type,arrondissement,adresse,horaires
+Piscine Vallier,piscine,4,"60 boulevard Françoise Duparc","lun-ven 9h-19h, sam 9h-13h"
+Piscine de la Pointe Rouge,piscine,8,"Avenue d'Odessa","mar-dim 10h-18h"
+Piscine Luminy,piscine,9,"Route Léon Lachamp","lun-sam 9h-18h"
+Piscine Desautel,piscine,13,"Boulevard du Métro","lun-ven 10h-19h"
+Bibliothèque de l'Alcazar,bibliotheque,1,"58 cours Belsunce","mar-sam 11h-19h"
+Bibliothèque Bonneveine,bibliotheque,8,"Centre Vie, avenue de Hambourg","mar-sam 10h-18h"
+Bibliothèque Saint-André,bibliotheque,16,"6 boulevard Jean Salducci","mar-sam 10h-18h"
+Mairie des 1er et 7e,mairie,1,"61 La Canebière","lun-ven 8h30-17h"
+Mairie des 6e et 8e,mairie,8,"125 rue du Commandant Rolland","lun-ven 8h30-17h"
+Mairie des 13e et 14e,mairie,13,"72 rue Paul Coxe","lun-ven 8h30-17h"
+Gymnase Ruffi,gymnase,2,"Rue Ruffi","lun-dim 8h-22h"
+Stade Delort,stade,8,"Avenue du Prado","lun-dim 8h-22h"

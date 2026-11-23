@@ -1,0 +1,14 @@
+# Sous-agent 2/3 du processus "note de frais" (le prompt est dans AGENT.md)
+name: Frais - Contrôleur
+description: Vérifie qu'une dépense respecte la politique de frais de l'entreprise.
+profile: simple
+model: claude-haiku-5-5
+temperature: 0
+publish: false             # sous-agent : non publié, seul l'orchestrateur l'est
+
+
+# ACL
+access:
+  - type: group
+    id: alten-dev:frais-admin
+    role: admin
