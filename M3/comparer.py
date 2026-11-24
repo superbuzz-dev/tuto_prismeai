@@ -1,31 +1,41 @@
-"""M3 — Recherche seule dans la base, puis réponse de l'agent : comparer sur 3 questions.
+"""M3 — Recherche seule dans la base, puis réponse de l'agent, sur 3 questions.
 
     python M3/comparer.py
-    python M3/comparer.py "Combien coûte la cantine ?"
 
-La recherche renvoie des passages (et leur score de similarité) ; l'agent en fait une réponse.
-À observer : la réponse s'appuie-t-elle sur les passages du haut ? cite-t-elle la source ?
+La recherche renvoie des passages et leur score de similarité ; l'agent en fait une réponse.
+À observer : l'agent s'appuie-t-il sur les passages du haut ? cite-t-il le bon document ?
 """
-import sys
-from pathlib import Path
+import os
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from commun import agent_par_nom, base_par_nom, client, demander  # noqa: E402
+from dotenv import load_dotenv
+from prismeai import PrismeAI
 
-QUESTIONS = sys.argv[1:] or [
+load_dotenv()
+
+client = PrismeAI(
+    bearer_token=os.environ["PRISMEAI_ACCESS_TOKEN"],
+    base_url=os.environ["PRISMEAI_API_URL"],
+)
+
+base = next(b for b in client.knowledge_bases.list() if b["name"] == "rag_vdm_code")
+agent = next(a for a in client.agents.list() if a["name"] == "Démarches usagers_code")
+
+questions = [
     "Quels documents faut-il pour refaire une carte d'identité ?",
     "Comment inscrire mon enfant à la cantine ?",
     "Qu'est-ce que le réseau Pause Fraîcheur ?",
 ]
 
-c = client()
-base = base_par_nom(c, "marseille-demarches-usagers") or sys.exit("Base absente : lancer M3/creer_base.py")
-agent = agent_par_nom(c, "Démarches usagers") or sys.exit("Agent absent : lancer M3/deployer.py")
+for question in questions:
+    print("\n" + "=" * 80 + "\n> " + question)
 
-for q in QUESTIONS:
-    print(f"\n{'=' * 80}\n> {q}\n\n-- Recherche seule (3 premiers passages)")
-    for r in c.knowledge_bases.search(base["id"], query=q, limit=3).get("data", []):
-        texte = " ".join((r.get("content") or [{}])[0].get("text", "").split())
-        print(f"  {r.get('score', 0):.2f}  {r.get('filename') or r.get('file_id', '')}\n        {texte[:200]}…")
-    reponse, _, _ = demander(c, agent["id"], q)
-    print(f"\n-- Agent\n{reponse}")
+    # 1. Recherche seule : les 3 passages les plus proches de la question
+    print("\n-- Recherche seule")
+    resultats = client.knowledge_bases.search(base["id"], query=question, limit=3)
+    for r in resultats["data"]:
+        print(f"  {r['score']:.2f}  {r['filename']}")
+
+    # 2. L'agent : il fait la même recherche, puis rédige une réponse
+    print("\n-- Agent")
+    reponse = client.agents.messages.send(agent["id"], message={"parts": [{"text": question}]})
+    print(reponse["task"]["output"]["messages"][-1]["parts"][0]["text"])

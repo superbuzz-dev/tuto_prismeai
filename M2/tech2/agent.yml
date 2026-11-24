@@ -1,0 +1,7 @@
+# M2 / tech2 — Définition de l'agent (le prompt est dans AGENT.md).
+# Chaque clé est passée telle quelle à client.agents.create / client.agents.update.
+name: Assistant simple_yml
+description: Un assistant qui répond simplement
+profile: simple            # le plus petit profil : pas d'outils, juste répondre
+model: claude-haiku-5-5
+temperature: 0.3

@@ -23,3 +23,14 @@ Uniquement les appels du SDK, sans bibliothèque maison :
 |---|---|
 | Linux / macOS | `python M2/agent_base.py` puis `python M2/discuter.py` |
 | Windows | `python M2\agent_base.py` puis `python M2\discuter.py` |
+
+### Variante `tech2/` : l'agent décrit dans des fichiers
+
+| Fichier | Rôle |
+|---|---|
+| `tech2/agent.yml` | réglages de l'agent « Assistant simple_yml » (nom, profil, modèle, température) |
+| `tech2/AGENT.md` | le prompt |
+| `tech2/creer_agent.py` | lit les deux fichiers, crée l'agent ou le **met à jour** s'il existe (`agents.create` / `agents.update`), le publie |
+
+Pour changer l'agent : modifier `agent.yml` ou `AGENT.md`, puis relancer
+`python M2/tech2/creer_agent.py` (Windows : `python M2\tech2\creer_agent.py`).

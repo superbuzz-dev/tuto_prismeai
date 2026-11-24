@@ -1,42 +1,53 @@
-"""M3 — Base Knowledges « marseille-demarches-usagers » : les 8 documents de documents/.
+"""M3 — Créer la base de connaissances « rag_vdm_code » avec les 8 documents de documents/.
 
     python M3/creer_base.py
 
-Uniquement les fonctions Prisme.ai : chaque fichier est déposé dans Storage puis rattaché à la base,
-avec les réglages par défaut (découpage, embedding, parseur). Pas de découpage maison.
-Relançable : un fichier déjà présent (même nom) n'est pas renvoyé.
+Réglages = ceux du preset « Qualité » de la console (relus sur la base rag_vdm_console) :
+analyse des fichiers par « unstructured », découpage sémantique (500 à 2000 tokens).
+Tout est fait par Prisme.ai : pas de découpage ni d'embedding maison.
 """
-import mimetypes
-import sys
+import os
 import time
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from commun import base_par_nom, client  # noqa: E402
+from dotenv import load_dotenv
+from prismeai import PrismeAI
 
-NOM = "marseille-demarches-usagers"
-DOCS = Path(__file__).resolve().parent / "documents"
+load_dotenv()
 
-c = client()
-kb = c.knowledge_bases
-base = base_par_nom(c, NOM) or kb.create(name=NOM, description="8 documents officiels de la Ville de Marseille (M3)")
-print(f"Base {NOM} : {base['id']}")
+client = PrismeAI(
+    bearer_token=os.environ["PRISMEAI_ACCESS_TOKEN"],
+    base_url=os.environ["PRISMEAI_API_URL"],
+)
 
-deja = {d.get("name") or d.get("filename") for d in kb.documents.list(base["id"], limit=200)}
-for f in sorted(DOCS.iterdir()):
-    if f.name in deja:
-        print("  déjà présent :", f.name)
-        continue
-    fichier = c.files.upload(f, filename=f.name, content_type=mimetypes.guess_type(f.name)[0])
-    kb.documents.add(base["id"], native_file_id=fichier["id"])
-    print("  ajouté :", f.name)
-    time.sleep(1)   # ménage le serveur (429 sinon)
+nom = "rag_vdm_code"
+documents = sorted((Path(__file__).parent / "documents").iterdir())
 
-print("Indexation…", end="", flush=True)
-for _ in range(60):
-    n = kb.get(base["id"]).get("document_counts") or {}
-    if n.get("queued", 0) + n.get("in_progress", 0) == 0:
+# Déjà là ? On ne crée pas de doublon.
+base = next((b for b in client.knowledge_bases.list() if b["name"] == nom), None)
+
+if base is None:
+    # Create a knowledge base (réglages du preset « Qualité »)
+    base = client.knowledge_bases.create(
+        name=nom,
+        description="Démarches de la Ville de Marseille : 8 documents officiels",
+        parser="unstructured",
+        chunking_strategy={"type": "semantic", "semantic": {"min_tokens": 500, "max_tokens": 2000}},
+    )
+    print("Base créée :", base["id"])
+
+    # Upload each file, then add it to the knowledge base
+    for chemin in documents:
+        fichier = client.files.upload(chemin)
+        client.knowledge_bases.documents.add(base["id"], native_file_id=fichier["id"])
+        print("  ajouté :", chemin.name)
+else:
+    print("Base déjà existante :", base["id"])
+
+# Attendre la fin de l'indexation (découpage + embeddings, faits par la plateforme)
+while True:
+    compte = client.knowledge_bases.get(base["id"])["document_counts"]
+    print(f"  indexés : {compte['completed']} / {compte['total']}  (en échec : {compte['failed']})")
+    if compte["queued"] + compte["in_progress"] == 0:
         break
-    print(".", end="", flush=True)
-    time.sleep(5)
-print(f"\n{n.get('completed')} documents prêts, {n.get('failed')} en échec")
+    time.sleep(10)
