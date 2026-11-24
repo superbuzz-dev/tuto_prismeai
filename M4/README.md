@@ -3,7 +3,7 @@
 2 agents sur la même base (les 8 documents de M3, dans une base propre à M4), avec le même prompt :
 « M4_Démarches nu » (sans protection) et « M4_Démarches sécurisé » (PII Detection, Prompt Injection Detection,
 Topic Guard, Toxicity Check, Hallucination Check). Seule la protection diffère.
-Le catalogue compte un 6e guardrail, Action Approval (validation humaine avant une action) : vu en M5.
+Le catalogue compte un 6e guardrail, Action Approval (validation humaine avant une action) : la validation humaine est vue en M5.
 
 | Créé par | Base | Agents |
 |---|---|---|

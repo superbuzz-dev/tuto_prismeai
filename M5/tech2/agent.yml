@@ -1,0 +1,27 @@
+# M5 / tech2 — Définition de l'agent (le prompt est dans AGENT.md).
+# Toutes les clés sauf « tools » sont passées telles quelles à client.agents.create / client.agents.update.
+name: M5_Équipements_yml
+description: Renseigne sur les équipements municipaux de Marseille et met la liste à jour
+profile: simple
+model: claude-haiku-5-5
+temperature: 0
+
+# Validation humaine avant chaque écriture. Nom d'outil = <nom de l'outil MCP>__<outil du serveur>.
+# (Le guardrail Action Approval du catalogue est accepté mais non appliqué sur cette instance.)
+tool_permissions:
+  default: auto                      # les autres outils (lecture) : sans validation
+  tools:
+    - {tool: equipements__data_insert, policy: always_ask}
+    - {tool: equipements__data_update, policy: always_ask}
+    - {tool: equipements__data_upsert, policy: always_ask}
+    - {tool: equipements__data_delete, policy: always_ask}
+
+# Chaque outil est passé à client.tools.create.
+# « collection » = NOM de la collection (collection.yml) : le script en déduit l'URL du serveur MCP (server)
+# et crée une clé API de la collection avec les droits « cle » (son secret va dans headers).
+tools:
+  - type: mcp
+    name: equipements
+    description: Collection des équipements municipaux (nom, type, arrondissement, adresse, horaires).
+    collection: M5_Équipements municipaux_yml
+    cle: [read, write]               # lecture seule : [read] → l'agent ne pourra plus écrire du tout

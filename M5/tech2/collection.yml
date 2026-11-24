@@ -1,0 +1,11 @@
+# M5 / tech2 — Définition de la collection.
+# name, description, properties sont passés tels quels à l'API REST (POST …/collections).
+name: M5_Équipements municipaux_yml
+description: Équipements municipaux de Marseille (M5)
+properties:                          # les colonnes et leur type
+  nom: {type: text}
+  type: {type: text}
+  arrondissement: {type: integer}
+  adresse: {type: text}
+  horaires: {type: text}
+donnees: ../donnees/equipements.csv  # importé à la création de la collection, relatif à ce fichier

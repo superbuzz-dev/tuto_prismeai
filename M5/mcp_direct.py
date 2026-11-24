@@ -1,27 +1,32 @@
 """M5 — Appeler le serveur MCP de la collection en direct : ce que fait l'agent en coulisses.
 
+    python M5/collection.py      # d'abord : la collection
     python M5/mcp_direct.py
 
 MCP = JSON-RPC 2.0 sur HTTP : initialize, puis tools/list (les outils proposés au modèle),
 puis tools/call. La réponse arrive en JSON ou en flux SSE (lignes « data: … ») : on gère les deux.
-Authentification : la clé API créée dans l'onglet Partage (COLLECTION_API_KEY dans .env) ;
-sa portée (lecture seule / écriture) décide de ce que l'agent peut faire. À défaut, le jeton personnel.
+Authentification : ici le jeton personnel ; l'agent, lui, utilise une clé API de la collection
+(créée par creer_agent.py), dont les droits (read / write) décident de ce qu'il peut faire.
 """
 import itertools
 import json
+import os
 import sys
-from pathlib import Path
 
 import httpx
+from dotenv import load_dotenv
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from commun import api_url, env  # noqa: E402
+load_dotenv()
 
-URL = f"{api_url()}/workspaces/slug:ai-collection-v3/webhooks/v1/collections/{env('COLLECTION_ID')}/mcp"
-CLE = env("COLLECTION_API_KEY", obligatoire=False) or env("PRISMEAI_ACCESS_TOKEN")
-ids = itertools.count(1)
-http = httpx.Client(timeout=60, headers={"Authorization": f"Bearer {CLE}",
+base_url = os.environ["PRISMEAI_API_URL"].rstrip("/")
+http = httpx.Client(timeout=60, headers={"Authorization": f"Bearer {os.environ['PRISMEAI_ACCESS_TOKEN']}",
                                          "Accept": "application/json, text/event-stream"})
+
+# La collection, retrouvée par son nom ; son serveur MCP est limité à elle seule
+API = f"{base_url}/workspaces/slug:ai-collection-v3/webhooks/v1/collections"
+cid = next(c["coll_id"] for c in http.get(API).json()["items"] if c["name"] == "M5_Équipements municipaux_code")
+URL = f"{API}/{cid}/mcp"
+ids = itertools.count(1)
 session = {}
 
 
