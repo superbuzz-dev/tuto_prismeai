@@ -8,6 +8,7 @@ Deux workspaces, pour distinguer les deux parties du module :
     python M1/workspace.py --ecrire            # WORKSPACE_ID = celui de la console
     python M1/workspace.py --code --ecrire     # WORKSPACE_ID = celui créé par code
     python M1/workspace.py --creer --ecrire    # crée « …_code » s'il n'existe pas, puis l'écrit
+    python M1/workspace.py --supprimer         # supprime « …_code » (confirmation demandée)
 
 Le SDK couvre les produits (agents, Knowledges…) ; les workspaces passent par l'API REST (httpx).
 """
@@ -29,8 +30,12 @@ p = argparse.ArgumentParser()
 p.add_argument("--code", action="store_true", help=f"viser « {NOM_CODE} » au lieu de « {NOM_CONSOLE} »")
 p.add_argument("--creer", action="store_true", help=f"créer « {NOM_CODE} » s'il n'existe pas (implique --code)")
 p.add_argument("--ecrire", action="store_true", help="écrire WORKSPACE_ID dans .env")
+p.add_argument("--supprimer", action="store_true",
+               help=f"supprimer « {NOM_CODE} » (jamais celui de la console), après confirmation")
 args = p.parse_args()
-nom = NOM_CODE if (args.code or args.creer) else NOM_CONSOLE
+if args.supprimer and (args.creer or args.ecrire):
+    p.error("--supprimer ne se combine pas avec --creer ni --ecrire")
+nom = NOM_CODE if (args.code or args.creer or args.supprimer) else NOM_CONSOLE
 
 api = httpx.Client(base_url=os.environ["PRISMEAI_API_URL"].rstrip("/"), timeout=30,
                    headers={"Authorization": f"Bearer {os.environ['PRISMEAI_ACCESS_TOKEN']}"})
@@ -44,6 +49,22 @@ for w in workspaces:
     print(f"  {w['id']:12} {w['name']}{repere}")
 
 ws = next((w for w in workspaces if w["name"] == nom), None)
+
+if args.supprimer:
+    if ws is None:
+        sys.exit(f"\n« {NOM_CODE} » introuvable : rien à supprimer")
+    reponse = input(f"\nSupprimer définitivement « {ws['name']} » ({ws['id']}) et tout son contenu ? [oui/non] ")
+    if reponse.strip().lower() != "oui":
+        sys.exit("Abandon : rien n'a été supprimé")
+    api.delete(f"/workspaces/{ws['id']}").raise_for_status()
+    print(f"Workspace supprimé : {ws['id']}")
+    # Vider WORKSPACE_ID s'il pointait sur ce workspace, pour ne pas garder un identifiant mort
+    texte = ENV.read_text(encoding="utf-8") if ENV.exists() else ""
+    if re.search(rf"^WORKSPACE_ID={re.escape(ws['id'])}\s*$", texte, re.M):
+        ENV.write_text(re.sub(r"^WORKSPACE_ID=.*$", "WORKSPACE_ID=", texte, flags=re.M), encoding="utf-8")
+        print(f"WORKSPACE_ID vidé dans {ENV.name}")
+    sys.exit(0)
+
 if ws is None and args.creer:
     r = api.post("/workspaces", json={
         "name": NOM_CODE,

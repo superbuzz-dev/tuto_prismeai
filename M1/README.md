@@ -17,4 +17,5 @@ Guide pas à pas : [guide.md](guide.md).
 python M1/workspace.py                     # liste ses workspaces, repère les deux
 python M1/workspace.py --creer --ecrire    # crée « …_code » et écrit WORKSPACE_ID dans .env
 python M1/workspace.py --ecrire            # WORKSPACE_ID = le workspace console
+python M1/workspace.py --supprimer         # supprime « …_code » (confirmation demandée)
 ```

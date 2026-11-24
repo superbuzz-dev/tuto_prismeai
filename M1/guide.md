@@ -65,6 +65,26 @@ Sans risque de doublon : relancé, le script retrouve le workspace existant au l
 | le workspace console | `python M1/workspace.py --ecrire` |
 | le workspace code | `python M1/workspace.py --code --ecrire` |
 
+### 4. Supprimer le workspace créé par code
+
+| Système | Commande |
+|---|---|
+| Linux / macOS | `python M1/workspace.py --supprimer` |
+| Windows | `python M1\workspace.py --supprimer` |
+
+```
+Supprimer définitivement « Formation Prisme.ai_code » (2LhwF77) et tout son contenu ? [oui/non] oui
+Workspace supprimé : 2LhwF77
+WORKSPACE_ID vidé dans .env
+```
+
+- Ne touche **que** `Formation Prisme.ai_code`, jamais le workspace console.
+- Demande une confirmation : taper `oui` en toutes lettres, toute autre réponse annule.
+- Supprime aussi tout ce que le workspace contient (automatisations, apps installées…) : irréversible.
+- Si `WORKSPACE_ID` pointait sur ce workspace, il est vidé dans `.env`.
+
+Pour refaire l'exercice : `--supprimer`, puis `--creer --ecrire`.
+
 ### Options du script
 
 | Option | Effet |
@@ -73,6 +93,7 @@ Sans risque de doublon : relancé, le script retrouve le workspace existant au l
 | `--code` | cherche `Formation Prisme.ai_code` à la place |
 | `--creer` | crée `Formation Prisme.ai_code` s'il n'existe pas (implique `--code`) |
 | `--ecrire` | écrit `WORKSPACE_ID=<id>` dans `.env` (remplace la ligne existante) |
+| `--supprimer` | supprime `Formation Prisme.ai_code` après confirmation (seul, sans `--creer` ni `--ecrire`) |
 
 ### Déboguer
 
