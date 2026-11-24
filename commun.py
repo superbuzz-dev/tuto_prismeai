@@ -1,4 +1,4 @@
-"""Petits utilitaires partagés par les scripts des modules M2 → M9.
+"""Petits utilitaires partagés par les scripts des modules M2 → M10.
 
 M0 et M1 n'en dépendent pas : ils montrent le SDK « à nu ». Ensuite, on factorise ici
 ce qui se répète d'un module à l'autre, et rien de plus :

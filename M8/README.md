@@ -1,15 +1,22 @@
-# M8 — Supervision et monitoring (1,5 h)
+# M8 — App web : page Builder (2 h)
 
-Activité (Builder), Insights, API events, sur les agents et l'automatisation (webhook) de M2 → M7.
+1 page « Démarches Marseille » dans le Builder (blocs Form + RichText) et 1 automatisation déclenchée
+par un événement de la page, qui appelle l'agent « Démarches usagers » (M3, publié) et renvoie la réponse.
 
-- **A / Console** : retrouver les exécutions, suivre un correlationId, diagnostiquer 2 pannes (agent dépublié, clé MCP révoquée).
-- **B / Code IDE** : `sante.py` : events des dernières 24 h, appels / erreurs / taux / durée, code retour non nul au-delà de 5 %.
+Parcours : formulaire → événement `question-posee` → automatisation → agent publié → événement
+`reponse-prete` → bloc réponse mis à jour. Différence avec M7 : pas d'URL d'appel, la page et
+l'automatisation se parlent par événements, dans le workspace.
 
-Livrable : les 2 pannes diagnostiquées et le rapport de santé.
+- **A / Console** : créer la page et ses blocs, l'automatisation sur événement, régler l'accès
+  (privée puis publique), poser 3 questions depuis l'URL de la page.
+- **B / Code IDE** : page et automatisation en YAML dans `M8/app/`, poussées dans le workspace par
+  script ; modifier la page dans l'IDE, redéployer ; retrouver la chaîne dans l'Activité (prépare M9).
+
+Pièges : agent publié ; réponse envoyée au seul demandeur (`target` de l'événement), sinon tous les
+visiteurs la reçoivent ; une page privée exige d'être connecté.
+
+Livrable : une page web publiée qui répond aux questions d'habitants, déployée depuis l'IDE.
 
 ## Code
 
-```bash
-python M8/sante.py                       # 24 h, code retour 1 si taux d'erreur > 5 %
-python M8/sante.py --heures 2 --seuil 10
-```
+À écrire.

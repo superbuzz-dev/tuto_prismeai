@@ -14,4 +14,4 @@ knowledge_bases:
     description: >-
       Documents officiels de la Ville de Marseille : carte d'identité et passeport, actes d'état civil,
       élections, inscription scolaire, cantine, périscolaire, subventions aux associations, Pause Fraîcheur.
-    max_num_results: 5                  # peu de morceaux retrouvés = moins de tokens (M9)
+    max_num_results: 5                  # peu de morceaux retrouvés = moins de tokens (M10)

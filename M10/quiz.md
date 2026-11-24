@@ -1,4 +1,4 @@
-# M9 — Quiz final (10 questions, 20 min)
+# M10 — Quiz final (10 questions, 20 min)
 
 Une seule bonne réponse par question. Corrigé en groupe à la fin.
 

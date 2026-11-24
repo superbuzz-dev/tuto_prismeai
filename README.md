@@ -1,6 +1,6 @@
 # Formation Prisme.ai pour développeurs — partie code
 
-Code IDE de la formation (plan v3, 18 h, M0 → M9), fil rouge Ville de Marseille.
+Code IDE de la formation (plan v3, 20 h, M0 → M10), fil rouge Ville de Marseille.
 Un dossier par module ; chaque module se fait d'abord dans la console (A), puis en code (B).
 
 | Module | Sujet |
@@ -13,8 +13,9 @@ Un dossier par module ; chaque module se fait d'abord dans la console (A), puis 
 | [M5](M5/) | Agent simple + Collection (serveur MCP) |
 | [M6](M6/) | Orchestrateur multi-agents |
 | [M7](M7/) | Automatisation (webhook) |
-| [M8](M8/) | Supervision et monitoring |
-| [M9](M9/) | FinOps et quiz final |
+| [M8](M8/) | App web : page Builder |
+| [M9](M9/) | Supervision et monitoring |
+| [M10](M10/) | FinOps et quiz final |
 
 ## Démarrage
 

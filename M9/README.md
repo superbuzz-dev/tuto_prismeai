@@ -1,16 +1,15 @@
-# M9 — FinOps et quiz final (1,5 h)
+# M9 — Supervision et monitoring (1,5 h)
 
-Consommation en tokens et coût des agents M2 → M7 ; budgets des profils.
+Activité (Builder), Insights, API events, sur les agents et l'automatisation (webhook) de M2 → M8 (page web comprise).
 
-- **A / Console** : coûts par agent et par modèle dans Insights, budget abaissé jusqu'à l'arrêt.
-- **B / Code IDE** : `couts.py` (tokens × prix → tableau par agent) ; frais-redacteur Haiku → Sonnet → Haiku.
+- **A / Console** : retrouver les exécutions, suivre un correlationId, diagnostiquer 2 pannes (agent dépublié, clé MCP révoquée).
+- **B / Code IDE** : `sante.py` : events des dernières 24 h, appels / erreurs / taux / durée, code retour non nul au-delà de 5 %.
 
-Livrable : tableau de coûts, recommandation de modèle argumentée, quiz rempli.
+Livrable : les 2 pannes diagnostiquées et le rapport de santé.
 
 ## Code
 
 ```bash
-python M9/couts.py    # une question type par agent : tokens × prix → tableau
+python M9/sante.py                       # 24 h, code retour 1 si taux d'erreur > 5 %
+python M9/sante.py --heures 2 --seuil 10
 ```
-
-Le quiz : [quiz.md](quiz.md).

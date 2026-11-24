@@ -2,7 +2,7 @@
 name: Support Prisme.ai
 description: Répond aux questions fréquentes sur la plateforme Prisme.ai à partir de sa documentation et de sa FAQ.
 profile: simple            # simple | workflow | agent_light | agent_full | orchestrator
-model: claude-haiku-5-5    # le plus petit modèle qui suffit pour une FAQ (M9)
+model: claude-haiku-5-5    # le plus petit modèle qui suffit pour une FAQ (M10)
 temperature: 0.2
 publish: true              # publié : appelable depuis un script ou une automatisation (sinon 403)
 

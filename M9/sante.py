@@ -1,7 +1,7 @@
-"""M8 — Rapport de santé des dernières 24 h : appels, erreurs, taux d'erreur, durée moyenne.
+"""M9 — Rapport de santé des dernières 24 h : appels, erreurs, taux d'erreur, durée moyenne.
 
-    python M8/sante.py                 # 24 h, seuil 5 %
-    python M8/sante.py --heures 2 --seuil 10
+    python M9/sante.py                 # 24 h, seuil 5 %
+    python M9/sante.py --heures 2 --seuil 10
 
 Deux sources, regroupées dans un seul tableau :
 - automatisations : events du workspace (API events) — runtime.automations.executed (durée)

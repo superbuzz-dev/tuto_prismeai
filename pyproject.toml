@@ -11,4 +11,4 @@ dependencies = [
 ]
 
 [tool.setuptools]
-py-modules = ["commun"]   # utilitaires partagés des modules M2 → M9 ; les dossiers Mx/ ne sont pas des paquets
+py-modules = ["commun"]   # utilitaires partagés des modules M2 → M10 ; les dossiers Mx/ ne sont pas des paquets

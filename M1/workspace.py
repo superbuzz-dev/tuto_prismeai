@@ -68,7 +68,7 @@ if args.supprimer:
 if ws is None and args.creer:
     r = api.post("/workspaces", json={
         "name": NOM_CODE,
-        "description": "Formation Prisme.ai pour développeurs (M1 → M9) — version créée par code",
+        "description": "Formation Prisme.ai pour développeurs (M1 → M10) — version créée par code",
     })
     r.raise_for_status()
     ws = r.json()
@@ -78,6 +78,15 @@ if ws is None:
     sys.exit(f"\n« {nom} » introuvable : {conseil}")
 
 print(f"\nWorkspace retenu : « {ws['name']} »  WORKSPACE_ID={ws['id']}")
+
+# Contenu : un workspace créé par l'API est vide (aucune automatisation, page ni app).
+# S'il ne l'est plus, c'est qu'on l'a rempli, par exemple en l'ouvrant dans la console.
+detail = api.get(f"/workspaces/{ws['id']}")
+detail.raise_for_status()
+detail = detail.json()
+for cle, libelle in (("automations", "automatisation(s)"), ("pages", "page(s)"), ("imports", "app(s) installée(s)")):
+    elements = detail.get(cle) or {}
+    print(f"  {len(elements)} {libelle}" + (f" : {', '.join(elements)}" if elements else ""))
 if args.ecrire:
     texte = ENV.read_text(encoding="utf-8") if ENV.exists() else ""
     ligne = f"WORKSPACE_ID={ws['id']}"

@@ -1,7 +1,7 @@
 # M1 — Créer un workspace
 
 Objectif : disposer du workspace de la formation et mettre son identifiant dans `.env`
-(`WORKSPACE_ID`), réutilisé par tous les scripts de M2 à M7.
+(`WORKSPACE_ID`), réutilisé par tous les scripts de M2 à M8.
 
 Prérequis : M0 terminé (`python M0/tester_connexion.py` tout en `[OK]`).
 
@@ -18,10 +18,35 @@ les objets des modules suivants (agents, bases, collections).
 
 ---
 
+## Un workspace de base, vide
+
+On crée un **workspace de base vide** : aucune automatisation, aucune page, aucune app installée.
+Chaque brique sera ajoutée par le module qui l'utilise (agents M2 → M6, automatisation M7,
+page web M8).
+
+À la création dans la console, le studio propose de partir d'un **modèle de départ** qui crée
+des éléments en même temps que le workspace :
+
+| Modèle | Ce qu'il prépare | Module de la formation |
+|---|---|---|
+| Serveur MCP | des outils exposés aux agents IA | M5 |
+| API & webhooks | des points d'entrée HTTP | M7 |
+| Automatisation | des tâches planifiées ou déclenchées par un événement | M7, M9 |
+| App web | des pages (interfaces, portails) | M8 |
+| Agent | un assistant branché sur des outils | M2 → M6 |
+
+Pour la formation, choisir **Vide**. Ces modèles ne débloquent rien : un workspace vide peut
+recevoir les mêmes briques plus tard.
+
+Côté code, `POST /workspaces` crée toujours un workspace vide. Le script affiche le contenu du
+workspace retenu, ce qui permet de le vérifier.
+
+---
+
 ## A / Console (15 min)
 
-1. Studio › **Workspaces** › **Créer un workspace**.
-2. Nom : `Formation Prisme.ai` ; description : `Formation Prisme.ai pour développeurs (M1 → M9)`.
+1. Studio › **Workspaces** › **Créer un workspace**, choisir **Vide**.
+2. Nom : `Formation Prisme.ai` ; description : `Formation Prisme.ai pour développeurs (M1 → M10)`.
 3. **Paramètres › Partage** : inviter les membres et leur donner un rôle (éditeur, lecteur…).
 4. Faire le tour : agents, automatisations, apps installées, paramètres.
 5. Repérer l'identifiant du workspace dans l'URL du studio (`…/workspaces/<id>/…`).
@@ -51,8 +76,13 @@ Les deux workspaces de la formation sont repérés par `← console` et `← cod
 Workspace créé : 2LhwF77  Formation Prisme.ai_code
 
 Workspace retenu : « Formation Prisme.ai_code »  WORKSPACE_ID=2LhwF77
+  0 automatisation(s)
+  0 page(s)
+  0 app(s) installée(s)
 écrit dans .env
 ```
+
+Le workspace est vide : seuls un nom et une description sont envoyés à l'API.
 
 Sans risque de doublon : relancé, le script retrouve le workspace existant au lieu d'en créer un autre.
 

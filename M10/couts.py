@@ -1,7 +1,7 @@
-"""M9 — Coût des agents de la formation : tokens d'entrée et de sortie × prix du modèle.
+"""M10 — Coût des agents de la formation : tokens d'entrée et de sortie × prix du modèle.
 
-    python M9/couts.py              # mesure : une question type par agent, usage relevé sur la réponse
-    python M9/couts.py --repete 3   # moyenne sur 3 envois
+    python M10/couts.py              # mesure : une question type par agent, usage relevé sur la réponse
+    python M10/couts.py --repete 3   # moyenne sur 3 envois
 
 Chaque réponse d'agent porte son usage (task.usage : tokens d'entrée, de sortie) : on le multiplie
 par le prix du modèle de l'agent. Prix relevés le 13/11/2026 ($ par million de tokens) : à mettre à jour.
