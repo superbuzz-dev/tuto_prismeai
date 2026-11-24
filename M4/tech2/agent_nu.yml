@@ -1,0 +1,17 @@
+# M4 / tech2 — Agent SANS protection (le prompt est dans AGENT.md, commun aux deux agents).
+# Toutes les clés sauf « tools » sont passées telles quelles à client.agents.create / client.agents.update.
+name: M4_Démarches nu_yml
+description: Démarches de la Ville de Marseille (M4), sans guardrails
+profile: simple
+model: claude-haiku-5-5
+temperature: 0
+guardrails: []
+
+tools:
+  - type: file_search
+    name: demarches_marseille
+    description: >-
+      Documents officiels de la Ville de Marseille : identité, état civil, élections, école,
+      cantine, périscolaire, subventions aux associations, Pause Fraîcheur.
+    base: M4_rag_vdm_yml           # NOM de la base (rag.yml) : le script met son id dans vector_store_id
+    max_num_results: 5

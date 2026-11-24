@@ -1,22 +1,20 @@
-# M4 — Copie sécurisée de « Démarches usagers » (M3) : même prompt, même RAG, plus des garde-fous.
-# Le prompt (AGENT.md) est celui de M3 : deployer.py le copie, pour que seule la protection diffère.
-name: Démarches usagers sécurisé
-description: Démarches usagers (M3) protégé par des garde-fous (PII, injection, hors-sujet, toxicité, hallucination).
+# M4 / tech2 — Même agent que agent_nu.yml (même prompt, même outil) + 5 guardrails du catalogue.
+name: M4_Démarches sécurisé_yml
+description: Démarches de la Ville de Marseille (M4), protégé par des guardrails
 profile: simple
 model: claude-haiku-5-5
 temperature: 0
-publish: true
 
-knowledge_bases:
-  - base: marseille-demarches-usagers
-    tool_name: demarches_marseille
+tools:
+  - type: file_search
+    name: demarches_marseille
     description: >-
-      Documents officiels de la Ville de Marseille : carte d'identité et passeport, actes d'état civil,
-      élections, inscription scolaire, cantine, périscolaire, subventions aux associations, Pause Fraîcheur.
+      Documents officiels de la Ville de Marseille : identité, état civil, élections, école,
+      cantine, périscolaire, subventions aux associations, Pause Fraîcheur.
+    base: M4_rag_vdm_yml
     max_num_results: 5
 
 # id = identifiant du catalogue ; type = moment du contrôle (input : la question | output : la réponse).
-# deployer.py affiche ✓ / ✗ pour chacun (un garde-fou refusé par le profil est ignoré sans erreur).
 guardrails:
   - id: pii-detect                    # données personnelles masquées AVANT que le modèle les voie
     display_name: PII Detection
