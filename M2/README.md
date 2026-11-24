@@ -1,6 +1,6 @@
 # M2 — Agent simple (1,5 h)
 
-1 agent « Assistant simple » (console) et sa version « Assistant simple_code » (script) :
+1 agent « M2_Assistant simple » (console) et sa version « M2_Assistant simple_code » (script) :
 profil simple, modèle Haiku, quelques lignes d'instructions. Aucun outil, aucun document : le RAG arrive en M3.
 
 - **A / Console** : créer l'agent dans Agent Creator, le tester sur 5 questions, changer une consigne
@@ -28,7 +28,7 @@ Uniquement les appels du SDK, sans bibliothèque maison :
 
 | Fichier | Rôle |
 |---|---|
-| `tech2/agent.yml` | réglages de l'agent « Assistant simple_yml » (nom, profil, modèle, température) |
+| `tech2/agent.yml` | réglages de l'agent « M2_Assistant simple_yml » (nom, profil, modèle, température) |
 | `tech2/AGENT.md` | le prompt |
 | `tech2/creer_agent.py` | lit les deux fichiers, crée l'agent ou le **met à jour** s'il existe (`agents.create` / `agents.update`), le publie |
 

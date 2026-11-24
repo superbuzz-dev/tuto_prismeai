@@ -17,7 +17,7 @@ client = PrismeAI(
     base_url=os.environ["PRISMEAI_API_URL"],
 )
 
-agent = next(a for a in client.agents.list() if a["name"] == "Assistant simple_code")
+agent = next(a for a in client.agents.list() if a["name"] == "M2_Assistant simple_code")
 
 # 1re question : nouvelle conversation
 reponse = client.agents.messages.send(

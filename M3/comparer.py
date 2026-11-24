@@ -17,8 +17,8 @@ client = PrismeAI(
     base_url=os.environ["PRISMEAI_API_URL"],
 )
 
-base = next(b for b in client.knowledge_bases.list() if b["name"] == "rag_vdm_code")
-agent = next(a for a in client.agents.list() if a["name"] == "Démarches usagers_code")
+base = next(b for b in client.knowledge_bases.list() if b["name"] == "M3_rag_vdm_code")
+agent = next(a for a in client.agents.list() if a["name"] == "M3_Démarches usagers_code")
 
 questions = [
     "Quels documents faut-il pour refaire une carte d'identité ?",

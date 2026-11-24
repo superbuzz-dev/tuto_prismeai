@@ -1,4 +1,4 @@
-"""M3 — Créer un agent simple relié à la base rag_vdm_code, le publier, lui poser une question.
+"""M3 — Créer un agent simple relié à la base M3_rag_vdm_code, le publier, lui poser une question.
 
     python M3/creer_base.py   # d'abord : la base
     python M3/agent_rag.py
@@ -17,8 +17,8 @@ client = PrismeAI(
     base_url=os.environ["PRISMEAI_API_URL"],
 )
 
-nom = "Démarches usagers_code"
-base = next(b for b in client.knowledge_bases.list() if b["name"] == "rag_vdm_code")
+nom = "M3_Démarches usagers_code"
+base = next(b for b in client.knowledge_bases.list() if b["name"] == "M3_rag_vdm_code")
 
 # Déjà là ? On ne crée pas de doublon.
 agent = next((a for a in client.agents.list() if a["name"] == nom), None)

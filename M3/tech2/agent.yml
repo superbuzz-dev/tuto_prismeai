@@ -1,0 +1,17 @@
+# M3 / tech2 — Définition de l'agent (le prompt est dans AGENT.md).
+# Toutes les clés sauf « tools » sont passées telles quelles à client.agents.create / client.agents.update.
+name: M3_Démarches usagers_yml
+description: Répond aux habitants sur les démarches de la Ville de Marseille
+profile: simple
+model: claude-haiku-5-5
+
+# Chaque outil est passé à client.tools.create.
+# « base » = NOM de la base (rag.yml) : le script la retrouve et met son id dans vector_store_id.
+tools:
+  - type: file_search
+    name: demarches_marseille
+    description: >-
+      Documents officiels de la Ville de Marseille : identité, état civil, élections, école,
+      cantine, périscolaire, subventions aux associations, Pause Fraîcheur.
+    base: M3_rag_vdm_yml
+    max_num_results: 5

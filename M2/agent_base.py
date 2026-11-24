@@ -17,7 +17,7 @@ client = PrismeAI(
     base_url=os.environ["PRISMEAI_API_URL"],
 )
 
-nom = "Assistant simple_code"
+nom = "M2_Assistant simple_code"
 
 # Déjà là ? On ne crée pas de doublon.
 agent = next((a for a in client.agents.list() if a["name"] == nom), None)

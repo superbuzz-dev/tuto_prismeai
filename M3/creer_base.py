@@ -1,8 +1,8 @@
-"""M3 — Créer la base de connaissances « rag_vdm_code » avec les 8 documents de documents/.
+"""M3 — Créer la base de connaissances « M3_rag_vdm_code » avec les 8 documents de documents/.
 
     python M3/creer_base.py
 
-Réglages = ceux du preset « Qualité » de la console (relus sur la base rag_vdm_console) :
+Réglages = ceux du preset « Qualité » de la console (relus sur la base console M3_rag_vdm) :
 analyse des fichiers par « unstructured », découpage sémantique (500 à 2000 tokens).
 Tout est fait par Prisme.ai : pas de découpage ni d'embedding maison.
 """
@@ -20,7 +20,7 @@ client = PrismeAI(
     base_url=os.environ["PRISMEAI_API_URL"],
 )
 
-nom = "rag_vdm_code"
+nom = "M3_rag_vdm_code"
 documents = sorted((Path(__file__).parent / "documents").iterdir())
 
 # Déjà là ? On ne crée pas de doublon.
