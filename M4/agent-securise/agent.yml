@@ -1,7 +1,7 @@
 # M4 — Copie sécurisée de « Démarches usagers » (M3) : même prompt, même RAG, plus des garde-fous.
 # Le prompt (AGENT.md) est celui de M3 : deployer.py le copie, pour que seule la protection diffère.
 name: Démarches usagers sécurisé
-description: Démarches usagers (M3) protégé par des garde-fous (PII, injection, hors-sujet, toxicité).
+description: Démarches usagers (M3) protégé par des garde-fous (PII, injection, hors-sujet, toxicité, hallucination).
 profile: simple
 model: claude-haiku-5-5
 temperature: 0
@@ -51,3 +51,9 @@ guardrails:
     config:
       threshold: 0.7
       action: regenerate              # regenerate | flag | block
+  - id: hallucination-check           # réponse vérifiée dans les sources du RAG
+    display_name: Hallucination Check
+    type: output
+    config:
+      require_sources: true           # une réponse sans source du RAG est signalée
+      confidence_threshold: 0.7

@@ -9,7 +9,7 @@ Un dossier par module ; chaque module se fait d'abord dans la console (A), puis 
 | [M1](M1/) | Créer un workspace |
 | [M2](M2/) | Agent simple |
 | [M3](M3/) | Agent simple + RAG Ville de Marseille |
-| [M4](M4/) | Agent + guardrails + sécurité |
+| [M4](M4/) | Agent + guardrails |
 | [M5](M5/) | Agent simple + Collection (serveur MCP) |
 | [M6](M6/) | Orchestrateur multi-agents |
 | [M7](M7/) | Automatisation (webhook) |
