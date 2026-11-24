@@ -1,8 +1,13 @@
-"""M1 — Retrouver le workspace « Formation Prisme.ai » et mettre son identifiant dans .env.
+"""M1 — Retrouver (ou créer) le workspace de la formation et mettre son identifiant dans .env.
 
-    python M1/workspace.py              # liste ses workspaces, repère celui de la formation
-    python M1/workspace.py --ecrire     # écrit WORKSPACE_ID=… dans .env
-    python M1/workspace.py --creer      # le crée s'il n'existe pas (normalement fait en console, partie A)
+Deux workspaces, pour distinguer les deux parties du module :
+  « Formation Prisme.ai »        créé à la main dans la console (partie A)
+  « Formation Prisme.ai_code »   créé par ce script (partie B)
+
+    python M1/workspace.py                     # liste ses workspaces, repère les deux
+    python M1/workspace.py --ecrire            # WORKSPACE_ID = celui de la console
+    python M1/workspace.py --code --ecrire     # WORKSPACE_ID = celui créé par code
+    python M1/workspace.py --creer --ecrire    # crée « …_code » s'il n'existe pas, puis l'écrit
 
 Le SDK couvre les produits (agents, Knowledges…) ; les workspaces passent par l'API REST (httpx).
 """
@@ -15,38 +20,47 @@ from pathlib import Path
 import httpx
 from dotenv import load_dotenv
 
-NOM = "Formation Prisme.ai"
+NOM_CONSOLE = "Formation Prisme.ai"
+NOM_CODE = f"{NOM_CONSOLE}_code"
 ENV = Path(__file__).resolve().parent.parent / ".env"
 load_dotenv(ENV)
 
 p = argparse.ArgumentParser()
+p.add_argument("--code", action="store_true", help=f"viser « {NOM_CODE} » au lieu de « {NOM_CONSOLE} »")
+p.add_argument("--creer", action="store_true", help=f"créer « {NOM_CODE} » s'il n'existe pas (implique --code)")
 p.add_argument("--ecrire", action="store_true", help="écrire WORKSPACE_ID dans .env")
-p.add_argument("--creer", action="store_true", help=f"créer « {NOM} » s'il n'existe pas")
 args = p.parse_args()
+nom = NOM_CODE if (args.code or args.creer) else NOM_CONSOLE
 
 api = httpx.Client(base_url=os.environ["PRISMEAI_API_URL"].rstrip("/"), timeout=30,
                    headers={"Authorization": f"Bearer {os.environ['PRISMEAI_ACCESS_TOKEN']}"})
 
 r = api.get("/workspaces", params={"limit": 200})
 r.raise_for_status()
-workspaces = r.json()
+workspaces = sorted(r.json(), key=lambda w: w["name"].lower())
+print("Mes workspaces :")
 for w in workspaces:
-    print(f"  {w['id']:12} {w['name']}")
+    repere = "  ← console" if w["name"] == NOM_CONSOLE else "  ← code" if w["name"] == NOM_CODE else ""
+    print(f"  {w['id']:12} {w['name']}{repere}")
 
-ws = next((w for w in workspaces if w["name"] == NOM), None)
+ws = next((w for w in workspaces if w["name"] == nom), None)
 if ws is None and args.creer:
-    r = api.post("/workspaces", json={"name": NOM, "description": "Formation Prisme.ai pour développeurs (M1 → M9)"})
+    r = api.post("/workspaces", json={
+        "name": NOM_CODE,
+        "description": "Formation Prisme.ai pour développeurs (M1 → M9) — version créée par code",
+    })
     r.raise_for_status()
     ws = r.json()
-    print(f"\nWorkspace créé : {ws['id']}")
+    print(f"\nWorkspace créé : {ws['id']}  {ws['name']}")
 if ws is None:
-    sys.exit(f"\n« {NOM} » introuvable : le créer dans la console (ou relancer avec --creer)")
+    conseil = "le créer dans la console (partie A)" if nom == NOM_CONSOLE else "relancer avec --creer"
+    sys.exit(f"\n« {nom} » introuvable : {conseil}")
 
-print(f"\nWorkspace de la formation : WORKSPACE_ID={ws['id']}")
+print(f"\nWorkspace retenu : « {ws['name']} »  WORKSPACE_ID={ws['id']}")
 if args.ecrire:
     texte = ENV.read_text(encoding="utf-8") if ENV.exists() else ""
     ligne = f"WORKSPACE_ID={ws['id']}"
-    texte = re.sub(r"^WORKSPACE_ID=.*$", ligne, texte, flags=re.M) if "WORKSPACE_ID=" in texte \
+    texte = re.sub(r"^WORKSPACE_ID=.*$", ligne, texte, flags=re.M) if re.search(r"^WORKSPACE_ID=", texte, re.M) \
         else texte.rstrip("\n") + f"\n{ligne}\n"
     ENV.write_text(texte, encoding="utf-8")
     print(f"écrit dans {ENV.name}")
