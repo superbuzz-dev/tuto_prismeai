@@ -16,6 +16,7 @@ Guide pas à pas : [guide.md](guide.md).
 ## Code
 
 ```bash
+python M1/workspace_base.py                # version la plus courte : crée « …_code » (vide) s'il n'existe pas
 python M1/workspace.py                     # liste ses workspaces, repère les deux
 python M1/workspace.py --creer --ecrire    # crée « …_code » et écrit WORKSPACE_ID dans .env
 python M1/workspace.py --ecrire            # WORKSPACE_ID = le workspace console

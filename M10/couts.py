@@ -17,7 +17,7 @@ from commun import agent_par_nom, client, demander  # noqa: E402
 PRIX = {"claude-haiku-5-5": (0.10, 0.50), "claude-sonnet-5-5": (2.0, 10.0)}   # (entrée, sortie)
 TICKET = (Path(__file__).resolve().parent.parent / "M6" / "tickets" / "2-depassement.txt")
 AGENTS = {   # agent → question type
-    "Support Prisme.ai": "Comment publier un agent ?",
+    "Assistant simple_code": "Qu'est-ce qu'un agent IA ?",
     "Démarches usagers": "Comment inscrire mon enfant à la cantine ?",
     "Démarches usagers sécurisé": "Comment inscrire mon enfant à la cantine ?",
     "Équipements municipaux": "Quelles piscines dans le 8e ?",

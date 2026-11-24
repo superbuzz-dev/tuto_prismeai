@@ -56,6 +56,23 @@ workspace retenu, ce qui permet de le vérifier.
 Le SDK Python couvre les produits (agents, Knowledges…), pas les workspaces : le script
 appelle directement l'API REST (`GET /workspaces`, `POST /workspaces`) avec `httpx`.
 
+### 0. Version la plus courte : `workspace_base.py`
+
+Une vingtaine de lignes pour voir l'essentiel : un client `httpx` authentifié par le jeton,
+un `GET /workspaces` pour éviter un doublon, un `POST /workspaces` avec le seul nom.
+
+| Système | Commande |
+|---|---|
+| Linux / macOS | `python M1/workspace_base.py` |
+| Windows | `python M1\workspace_base.py` |
+
+```
+Workspace créé : 2LhwF77 Formation Prisme.ai_code
+```
+
+`workspace.py` reprend la même chose avec les options (lister, écrire dans `.env`, supprimer)
+et l'affichage du contenu.
+
 ### 1. Lister ses workspaces
 
 | Système | Commande |

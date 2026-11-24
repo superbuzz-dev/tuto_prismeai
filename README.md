@@ -7,7 +7,7 @@ Un dossier par module ; chaque module se fait d'abord dans la console (A), puis 
 |---|---|
 | [M0](M0/) | Configurer son poste |
 | [M1](M1/) | Créer un workspace |
-| [M2](M2/) | Agent simple : support Prisme.ai |
+| [M2](M2/) | Agent simple |
 | [M3](M3/) | Agent simple + RAG Ville de Marseille |
 | [M4](M4/) | Agent + guardrails + sécurité |
 | [M5](M5/) | Agent simple + Collection (serveur MCP) |
@@ -25,8 +25,8 @@ pip install -e .
 cp .env.example .env      # URL de l'API, jeton, WORKSPACE_ID (M1)
 ```
 
-`commun.py` regroupe les quelques fonctions partagées à partir de M2 (client SDK, agent retrouvé par son nom,
-déploiement d'un dossier `agent/`, envoi d'un message). M0 et M1 utilisent le SDK sans intermédiaire.
+`commun.py` regroupe les quelques fonctions partagées à partir de M3 (client SDK, agent retrouvé par son nom,
+déploiement d'un dossier `agent/`, envoi d'un message). M0, M1 et M2 utilisent le SDK sans intermédiaire.
 
 Ménage de la plateforme (anciens agents, bases, collections, workspaces) : `python menage.py` (inventaire),
 puis `python menage.py --supprimer` (confirmation demandée).

@@ -1,23 +1,35 @@
-"""M2 — Parler à l'agent publié depuis Python, et enchaîner 2 questions dans la même conversation.
+"""M2 — Enchaîner 2 questions dans la même conversation.
 
     python M2/discuter.py
-    python M2/discuter.py "Comment créer un jeton d'accès ?" "Et combien de temps est-il valable ?"
 
-La 2e question ne se comprend qu'avec la 1re : on renvoie le contextId reçu pour rester dans le fil.
+La 2e question ne se comprend qu'avec la 1re : on renvoie le contextId reçu
+pour rester dans le même fil de conversation.
 """
-import sys
-from pathlib import Path
+import os
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from commun import agent_par_nom, client, demander  # noqa: E402
+from dotenv import load_dotenv
+from prismeai import PrismeAI
 
-questions = sys.argv[1:] or ["Comment ajouter une base de connaissances à un agent ?",
-                             "Et comment vérifier qu'elle est bien indexée ?"]
+load_dotenv()
 
-c = client()
-agent = agent_par_nom(c, "Support Prisme.ai") or sys.exit("Agent absent : lancer M2/deployer.py")
+client = PrismeAI(
+    bearer_token=os.environ["PRISMEAI_ACCESS_TOKEN"],
+    base_url=os.environ["PRISMEAI_API_URL"],
+)
 
-contexte = None
-for q in questions:
-    texte, contexte, usage = demander(c, agent["id"], q, contexte)
-    print(f"\n> {q}\n{texte}\n  (conversation {contexte}, tokens {usage.get('total_tokens', '?')})")
+agent = next(a for a in client.agents.list() if a["name"] == "Assistant simple_code")
+
+# 1re question : nouvelle conversation
+reponse = client.agents.messages.send(
+    agent["id"],
+    message={"parts": [{"text": "Cite une ville du sud de la France."}]},
+)
+print(reponse["task"]["output"]["messages"][-1]["parts"][0]["text"])
+
+# 2e question : même conversation, grâce au contextId de la 1re réponse
+context_id = reponse["task"]["contextId"]
+reponse = client.agents.messages.send(
+    agent["id"],
+    message={"parts": [{"text": "Combien d'habitants compte-t-elle ?"}], "contextId": context_id},
+)
+print(reponse["task"]["output"]["messages"][-1]["parts"][0]["text"])

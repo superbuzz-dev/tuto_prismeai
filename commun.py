@@ -1,6 +1,6 @@
-"""Petits utilitaires partagés par les scripts des modules M2 → M10.
+"""Petits utilitaires partagés par les scripts des modules M3 → M10.
 
-M0 et M1 n'en dépendent pas : ils montrent le SDK « à nu ». Ensuite, on factorise ici
+M0, M1 et M2 n'en dépendent pas : ils montrent le SDK « à nu ». Ensuite, on factorise ici
 ce qui se répète d'un module à l'autre, et rien de plus :
 
     from commun import client, rest, agent_par_nom, deployer_agent, demander
