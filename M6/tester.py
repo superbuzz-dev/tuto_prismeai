@@ -1,21 +1,32 @@
 """M6 — Envoyer les 3 tickets de tickets/ à l'orchestrateur et afficher sa réponse.
 
-    python M6/tester.py
-    python M6/tester.py M6/tickets/2-depassement.txt
+    python M6/tester.py          # l'orchestrateur créé par creer_agents.py (suffixe _code)
+    python M6/tester.py yml      # celui de la variante tech2/ (suffixe _yml)
 
 Attendu : 1 conforme ; 2 non conforme (> 25 € par personne) ; 3 à vérifier (4 couverts, invités non nommés).
 La trace des délégations (orchestrateur → 3 sous-agents) se lit dans la conversation, côté console.
 """
+import os
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from commun import agent_par_nom, client, demander  # noqa: E402
+from dotenv import load_dotenv
+from prismeai import PrismeAI
 
-tickets = [Path(t) for t in sys.argv[1:]] or sorted((Path(__file__).resolve().parent / "tickets").glob("*.txt"))
-c = client()
-orch = agent_par_nom(c, "Frais - Orchestrateur") or sys.exit("Lancer d'abord create_agent.py frais-orchestrateur")
+load_dotenv()
 
-for t in tickets:
-    texte, contexte, usage = demander(c, orch["id"], "Voici mon justificatif :\n\n" + t.read_text(encoding="utf-8"))
-    print(f"\n{'=' * 70}\n{t.name}  (conversation {contexte}, tokens {usage.get('total_tokens', '?')})\n{texte}")
+client = PrismeAI(
+    bearer_token=os.environ["PRISMEAI_ACCESS_TOKEN"],
+    base_url=os.environ["PRISMEAI_API_URL"],
+)
+
+suffixe = sys.argv[1] if len(sys.argv) > 1 else "code"
+nom = f"M6_Frais - Orchestrateur_{suffixe}"
+orchestrateur = next(a for a in client.agents.list() if a["name"] == nom)
+
+for ticket in sorted((Path(__file__).parent / "tickets").glob("*.txt")):
+    reponse = client.agents.messages.send(
+        orchestrateur["id"],
+        message={"parts": [{"text": "Voici mon justificatif :\n\n" + ticket.read_text(encoding="utf-8")}]},
+    )
+    print(f"\n{'=' * 70}\n{ticket.name}\n{reponse['task']['output']['messages'][-1]['parts'][0]['text']}")
