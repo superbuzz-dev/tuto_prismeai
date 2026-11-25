@@ -1,0 +1,13 @@
+# Sous-agent 3/3 du processus "note de frais" (le prompt est dans AGENT.md)
+name: M7_Frais - Rédacteur_yml
+description: Rédige la réponse au salarié à partir de la décision de contrôle.
+profile: simple
+model: claude-haiku-5-5
+temperature: 0.3
+publish: false             # sous-agent : non publié, seul l'orchestrateur l'est (clé lue par droits.py, ignorée par deployer.py)
+
+# Droits : groupes de l'organisation et rôle (clé lue par droits.py, ignorée par deployer.py)
+access:
+  - type: group
+    id: alten-dev:frais-admin
+    role: admin

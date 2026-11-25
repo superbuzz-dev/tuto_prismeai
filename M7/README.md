@@ -1,55 +1,54 @@
-# M7 — Automatisation (webhook) (2,5 h)
+# M7 — Gestion des droits (ACL) (1,5 h)
 
-curl ou page HTML → automatisation (webhook) → agent simple publié → source(s) → réponse JSON.
-Sources au choix : collection Collections (MCP), collection app store, RAG Ville de Marseille.
+Qui peut utiliser, qui peut gérer chaque agent. 2 rôles sur un agent : **admin** (gérer l'agent) et
+**user** (utiliser l'agent). Scénario : le groupe `frais-admin` gère tous les agents ; le groupe
+`frais-utilisateurs` n'utilise que l'orchestrateur, les sous-agents travaillent en coulisses.
 
-- **A / Console** : créer l'automatisation (webhook), appeler l'agent (sendMessage), tester en curl puis en HTML.
-- **B / Code IDE** : appeler l'automatisation (webhook) depuis Python, gérer les erreurs ; changer de source sans toucher à l'appelant.
+- **A / Console** : dans Govern, vérifier les deux groupes et leurs membres ; sur l'orchestrateur,
+  frais-admin → admin, frais-utilisateurs → user ; sur les 3 sous-agents, frais-admin → admin seulement ;
+  tester avec un compte frais-utilisateurs.
+- **B / Code IDE** : les droits par le SDK (`client.access.grant`, `client.access.list`) ; variante
+  `tech2/` : section `access:` dans chaque `agent.yml`.
 
-Livrable : une question posée en curl et en HTML qui revient avec la bonne réponse.
+Livrable : la liste des droits affichée pour les 4 agents, et l'accès direct aux sous-agents refusé pour
+un compte frais-utilisateurs.
 
-Le module est indépendant : sa base `M7_rag_vdm_code` (les 8 documents de `M3/documents`) et son agent publié
-`M7_Démarches_code` ; webhook `M7_demander_code`.
+Le module est indépendant : ses 4 agents `M7_Frais - Extracteur|Contrôleur|Rédacteur|Orchestrateur_code`
+sont une copie de la chaîne de M6 (seul l'orchestrateur est publié).
 
 ## Code
 
 | Fichier | Rôle |
 |---|---|
-| `creer_agent.py` | la base et l'agent publié `M7_Démarches_code` |
-| `automatisation/demander.yml` | l'automatisation (webhook) en DSUL : question → agent → JSON ; 400 si question manquante, 502 si l'agent échoue |
-| `deployer.py` | clé API de l'agent → secret du workspace, puis pousse l'automatisation ; `deployer.py "<nom d'agent>"` = autre source |
-| `appeler.py` | appel Python, sans jeton, avec gestion des erreurs (`--yml` : le webhook de tech2) |
-| `requetes.http`, `page.html` | appel depuis l'IDE et depuis un navigateur (remplacer `WORKSPACE_ID`) |
+| `creer_agents.py` | les 3 sous-agents puis l'orchestrateur (même chaîne qu'en M6) |
+| `droits.py` | `access.grant(agent_id, principal_type="group", principal_id="alten-dev:frais-…", role_slug=…)` pour chaque agent, puis `access.list` |
 
 ```bash
-python M7/creer_agent.py
-python M7/deployer.py
-python M7/appeler.py "Comment inscrire mon enfant à la cantine ?"
-python M7/deployer.py "M5_Équipements_code"      # même appelant, autre agent (voir piège 3)
+python M7/creer_agents.py
+python M7/droits.py
 ```
 
-## Variante tech2 : le module décrit dans des fichiers
+Attendu (`access.list`) : sur chaque agent, `frais-admin admin` et le créateur `owner` ; sur l'orchestrateur
+seul, en plus, `frais-utilisateurs user`.
+
+## Variante tech2 : les droits écrits dans agent.yml
 
 | Fichier | Rôle |
 |---|---|
-| `tech2/rag.yml` | la base `M7_rag_vdm_yml` |
-| `tech2/agent.yml` + `tech2/AGENT.md` | l'agent `M7_Démarches_yml` (réglages + prompt) |
-| `tech2/webhook.yml` | le webhook `M7_demander_yml` : quel agent, quel secret, quel DSUL (celui de `automatisation/`) |
-| `tech2/deployer.py` | déploie base → agent → webhook ; relançable |
+| `tech2/agents/frais-*/agent.yml` + `AGENT.md` | réglages et prompt de chaque agent ; section `access:` (type, id, role) |
+| `tech2/deployer.py` | crée ou met à jour les 4 agents ; **ignore** `access:` |
+| `tech2/droits.py` | applique la section `access:` (tous les agents, ou ceux passés en argument) |
 
 ```bash
 python M7/tech2/deployer.py
-python M7/appeler.py --yml "Quels documents faut-il pour une carte d'identité ?"
+python M7/tech2/droits.py                         # ou : python M7/tech2/droits.py frais-orchestrateur
 ```
 
-## Pièges (constatés sur l'instance Alten, 2026-11-25)
+## Pièges
 
-1. **`forwardWorkspaceAuth` transmet le jeton de l'APPELANT**, pas une identité du workspace : appelé sans jeton
-   (curl, page HTML), le webhook reçoit 401 de l'agent. Solution : une clé API de l'agent
-   (`POST …/agent-factory/webhooks/v1/agents/{id}/api-keys`, `permissions: ["agents:read"]`, `slug` requis),
-   envoyée dans l'en-tête **`x-prismeai-api-key`** (`Authorization: Bearer` refusé).
-2. **`{{secret.X}}` n'est pas résolu dans les en-têtes d'un `fetch`** : passer par la config du workspace
-   (`config.X = '{{secret.X}}'`, lu `{{config.X}}`). `PATCH /config` remplace toute la config : relire, ajouter, réécrire.
-3. **Avec une clé API d'agent, les outils MCP ne sont pas trouvés** (« outil non trouvé ou non configuré ») alors que
-   `file_search` marche : l'agent M5 (collection via MCP) répond bien avec un jeton personnel, pas via ce webhook.
-4. Le webhook est **public** : quiconque a l'URL interroge l'agent. La clé est limitée à cet agent, en lecture.
+1. L'agent doit déjà exister : les droits se posent après sa création (`deployer.py` ignore `access:`).
+2. `owner` est réservé au créateur : il ne s'accorde pas.
+3. Un groupe se désigne par `<org>:<groupe>` (`alten-dev:frais-admin`), pas par son seul nom.
+4. `grant` relancé sur un droit déjà posé lève `ConflictError` (409 « This binding already exists ») : les scripts
+   l'ignorent, ils sont donc relançables. Changer le rôle d'un groupe : `revoke` puis `grant`.
+5. Retirer un droit : `client.access.revoke(agent_id, principal_type, principal_id)`.

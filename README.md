@@ -1,21 +1,22 @@
 # Formation Prisme.ai pour développeurs — partie code
 
-Code IDE de la formation (plan v3, 20 h, M0 → M10), fil rouge Ville de Marseille.
+Code IDE de la formation (plan v3, 19,5 h, M0 → M10), fil rouge Ville de Marseille.
 Un dossier par module ; chaque module se fait d'abord dans la console (A), puis en code (B).
 
 | Module | Sujet |
 |---|---|
 | [M0](M0/) | Configurer son poste |
 | [M1](M1/) | Créer un workspace |
-| [M2](M2/) | Agent simple |
+| [M2](M2/) | Agent simple : support Prisme.ai |
 | [M3](M3/) | Agent simple + RAG Ville de Marseille |
-| [M4](M4/) | Agent + guardrails |
+| [M4](M4/) | Agent + guardrails + sécurité |
 | [M5](M5/) | Agent simple + Collection (serveur MCP) |
 | [M6](M6/) | Orchestrateur multi-agents |
-| [M7](M7/) | Automatisation (webhook) |
-| [M8](M8/) | App web : page Builder |
+| [M7](M7/) | Gestion des droits (ACL) |
+| [M8](M8/) | Automatisation (webhook) |
 | [M9](M9/) | Supervision et monitoring |
 | [M10](M10/) | FinOps et quiz final |
+| [bonus](bonus_app_web/) | App web : page Builder (hors plan) |
 
 ## Démarrage
 
@@ -25,8 +26,9 @@ pip install -e .
 cp .env.example .env      # URL de l'API, jeton, WORKSPACE_ID (M1)
 ```
 
-`commun.py` regroupe les quelques fonctions partagées à partir de M3 (client SDK, agent retrouvé par son nom,
-déploiement d'un dossier `agent/`, envoi d'un message). M0, M1 et M2 utilisent le SDK sans intermédiaire.
+Chaque module est indépendant : il crée ses propres agents et bases, nommés `MX_<nom>_code` (script) ou
+`MX_<nom>_yml` (variante `tech2/`, le module décrit dans des fichiers). M0 → M8 utilisent le SDK sans
+intermédiaire ; `commun.py` ne sert plus qu'à M9, M10 et `menage.py` (à réécrire).
 
 Ménage de la plateforme (anciens agents, bases, collections, workspaces) : `python menage.py` (inventaire),
 puis `python menage.py --supprimer` (confirmation demandée).

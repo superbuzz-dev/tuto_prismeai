@@ -1,10 +1,10 @@
-"""M7 — Créer la source et l'agent que l'automatisation (webhook) appellera :
-la base « M7_rag_vdm_code » (les 8 documents de M3/documents/) et l'agent publié « M7_Démarches_code ».
+"""M8 — Créer la source et l'agent que l'automatisation (webhook) appellera :
+la base « M8_rag_vdm_code » (les 8 documents de M3/documents/) et l'agent publié « M8_Démarches_code ».
 
-    python M7/creer_agent.py
-    python M7/deployer.py        # ensuite : l'automatisation (webhook)
+    python M8/creer_agent.py
+    python M8/deployer.py        # ensuite : l'automatisation (webhook)
 
-Même base et même agent qu'en M3, mais propres à M7 : le module ne dépend d'aucun autre.
+Même base et même agent qu'en M3, mais propres à M8 : le module ne dépend d'aucun autre.
 L'agent DOIT être publié : l'automatisation l'appelle avec l'identité du workspace (sinon 403).
 """
 import os
@@ -22,7 +22,7 @@ client = PrismeAI(
 )
 
 # ---------------------------------------------------------------- 1. La base de connaissances
-nom_base = "M7_rag_vdm_code"
+nom_base = "M8_rag_vdm_code"
 base = next((b for b in client.knowledge_bases.list() if b["name"] == nom_base), None)
 
 if base is None:
@@ -50,7 +50,7 @@ while True:
     time.sleep(10)
 
 # ---------------------------------------------------------------- 2. L'agent
-nom = "M7_Démarches_code"
+nom = "M8_Démarches_code"
 agent = next((a for a in client.agents.list() if a["name"] == nom), None)
 
 if agent is None:

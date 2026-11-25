@@ -1,7 +1,7 @@
-"""M7 — Appeler l'automatisation (webhook) depuis Python et gérer les erreurs.
+"""M8 — Appeler l'automatisation (webhook) depuis Python et gérer les erreurs.
 
-    python M7/appeler.py "Comment inscrire mon enfant à la cantine ?"
-    python M7/appeler.py --yml "Comment inscrire mon enfant à la cantine ?"   # celle de tech2/
+    python M8/appeler.py "Comment inscrire mon enfant à la cantine ?"
+    python M8/appeler.py --yml "Comment inscrire mon enfant à la cantine ?"   # celle de tech2/
 
 L'appelant ne connaît que l'URL : il ne sait pas quel agent ni quelle source répond.
 Erreurs gérées : réseau / délai, 400 (question manquante), 502 (l'agent a échoué : non publié → 403…),
@@ -18,7 +18,7 @@ load_dotenv()
 args = sys.argv[1:]
 suffixe = "yml" if args[:1] == ["--yml"] else "code"
 question = " ".join(a for a in args if a != "--yml") or "Quels documents faut-il pour une carte d'identité ?"
-url = f"{os.environ['PRISMEAI_API_URL'].rstrip('/')}/workspaces/{os.environ['WORKSPACE_ID']}/webhooks/M7_demander_{suffixe}"
+url = f"{os.environ['PRISMEAI_API_URL'].rstrip('/')}/workspaces/{os.environ['WORKSPACE_ID']}/webhooks/M8_demander_{suffixe}"
 
 try:
     r = httpx.post(url, json={"question": question}, timeout=120)

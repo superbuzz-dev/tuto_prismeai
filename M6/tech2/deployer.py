@@ -5,7 +5,7 @@
 
 Ordre : les sous-agents d'abord (sans sub_agents), puis l'orchestrateur, qui les désigne par leur nom.
 Relançable autant de fois qu'on veut : ce qui existe est mis à jour, rien n'est créé en double.
-Dans agent.yml, toutes les clés sont passées à client.agents.create / update, sauf publish, sub_agents et access.
+Dans agent.yml, toutes les clés sont passées à client.agents.create / update, sauf publish et sub_agents.
 """
 import os
 from pathlib import Path
@@ -31,7 +31,6 @@ definitions.sort(key=lambda d: "sub_agents" in d)
 
 for config in definitions:
     publier = config.pop("publish", False)
-    droits = config.pop("access", [])
 
     # Sous-agents : nom → {agent_id, name (nom d'outil cité par le prompt), description}
     if "sub_agents" in config:
@@ -48,11 +47,6 @@ for config in definitions:
     else:
         agent = client.agents.update(agent["id"], **config)
         print("Agent mis à jour :", config["name"])
-
-    # Droits : un groupe de l'organisation, un rôle
-    for regle in droits:
-        client.access.grant(agent["id"], principal_type=regle["type"], principal_id=regle["id"], role_slug=regle["role"])
-        print(f"  droit : {regle['id']} → {regle['role']}")
 
     if publier:
         client.agents.publish(agent["id"])

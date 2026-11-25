@@ -5,9 +5,3 @@ profile: simple
 model: claude-haiku-5-5
 temperature: 0
 publish: false             # sous-agent : non publié, seul l'orchestrateur l'est (clé lue par deployer.py)
-
-# Droits : groupes de l'organisation et rôle (clé lue par deployer.py)
-access:
-  - type: group
-    id: alten-dev:frais-admin
-    role: admin

@@ -1,8 +1,8 @@
-"""M7 — Pousser l'automatisation (webhook) « M7_demander_code » dans le workspace, reliée à un agent publié.
+"""M8 — Pousser l'automatisation (webhook) « M8_demander_code » dans le workspace, reliée à un agent publié.
 
-    python M7/creer_agent.py                            # d'abord : la base et l'agent
-    python M7/deployer.py                               # agent « M7_Démarches_code »
-    python M7/deployer.py "M5_Équipements_code"         # variante : une autre source (agent publié de M5)
+    python M8/creer_agent.py                            # d'abord : la base et l'agent
+    python M8/deployer.py                               # agent « M8_Démarches_code »
+    python M8/deployer.py "M5_Équipements_code"         # variante : une autre source (agent publié de M5)
 
 Le webhook est public (appelé sans jeton) : pour parler à l'agent, il utilise une clé API de cet agent
 (lecture seule, limitée à lui), rangée dans un secret du workspace. Le secret n'est donné qu'à la création
@@ -30,18 +30,18 @@ http = httpx.Client(
     timeout=60,
 )
 ws = os.environ["WORKSPACE_ID"]
-slug = "M7_demander_code"
-secret = "M7_cle_agent_code"
+slug = "M8_demander_code"
+secret = "M8_cle_agent_code"
 
-nom_agent = sys.argv[1] if len(sys.argv) > 1 else "M7_Démarches_code"
+nom_agent = sys.argv[1] if len(sys.argv) > 1 else "M8_Démarches_code"
 agent = next(a for a in client.agents.list() if a["name"] == nom_agent)
 
 # 1. Une clé API de l'agent (droit : lire = lui envoyer des messages) → secret du workspace
 cles = f"/workspaces/slug:agent-factory/webhooks/v1/agents/{agent['id']}/api-keys"
-http.delete(f"{cles}/m7-webhook-code")                 # l'ancienne, si elle existe
+http.delete(f"{cles}/m8-webhook-code")                 # l'ancienne, si elle existe
 r = http.post(cles, json={
-    "name": "M7 webhook (code)",
-    "slug": "m7-webhook-code",
+    "name": "M8 webhook (code)",
+    "slug": "m8-webhook-code",
     "permissions": ["agents:read"],
     "expiresAt": "2027-12-31T00:00:00Z",
 })
@@ -57,7 +57,7 @@ http.patch(f"/workspaces/{ws}/config", json={"value": config}).raise_for_status(
 
 # 2. L'automatisation, avec son slug, son nom, l'agent à appeler et le secret à utiliser
 texte = (Path(__file__).parent / "automatisation" / "demander.yml").read_text(encoding="utf-8")
-for cle, valeur in {"SLUG": slug, "NOM": "M7_Demander à l'agent_code", "AGENT_ID": agent["id"], "SECRET": secret}.items():
+for cle, valeur in {"SLUG": slug, "NOM": "M8_Demander à l'agent_code", "AGENT_ID": agent["id"], "SECRET": secret}.items():
     texte = texte.replace(cle, valeur)
 automatisation = yaml.safe_load(texte)
 

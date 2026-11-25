@@ -1,0 +1,22 @@
+# Orchestrateur du processus "note de frais" (le prompt est dans AGENT.md)
+name: M7_Frais - Orchestrateur_yml
+description: Traite une note de frais de bout en bout en déléguant aux agents spécialisés.
+profile: orchestrator      # 300k tokens, 5 $, profondeur 3
+model: claude-sonnet-5-5   # c'est lui qui raisonne ; les sous-agents restent en Haiku
+temperature: 0
+publish: true              # seul agent publié de la chaîne (clé lue par droits.py, ignorée par deployer.py)
+
+# Sous-agents : agent = son NOM (deployer.py retrouve son id) ; outil = le nom que cite le prompt (AGENT.md).
+sub_agents:
+  - {agent: M7_Frais - Extracteur_yml, outil: frais_extracteur}
+  - {agent: M7_Frais - Contrôleur_yml, outil: frais_controleur}
+  - {agent: M7_Frais - Rédacteur_yml, outil: frais_redacteur}
+
+# Droits : groupes de l'organisation et rôle (clé lue par droits.py, ignorée par deployer.py)
+access:
+  - type: group
+    id: alten-dev:frais-admin
+    role: admin
+  - type: group
+    id: alten-dev:frais-utilisateurs
+    role: user

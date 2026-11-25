@@ -1,7 +1,6 @@
 """M6 — Créer la chaîne de traitement des frais : 3 sous-agents (Haiku) puis l'orchestrateur (Sonnet).
 
     python M6/creer_agents.py
-    python M6/droits.py          # ensuite : qui peut ouvrir quel agent
     python M6/tester.py          # ensuite : les 3 tickets
 
 Les sous-agents d'abord : l'orchestrateur les désigne par leur id.

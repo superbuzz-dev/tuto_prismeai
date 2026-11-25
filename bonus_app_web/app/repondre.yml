@@ -1,0 +1,67 @@
+# Bonus — Automatisation déclenchée par la page : événement question-posee → agent publié → événement reponse-prete.
+# Pas d'URL d'appel (≠ M8 webhook) : la page émet un événement dans le workspace, l'automatisation l'écoute.
+# deployer.py remplace SLUG, NOM, AGENT_ID et SECRET avant de pousser l'automatisation.
+slug: SLUG
+name: NOM
+description: Reçoit la question posée sur la page, la transmet à l'agent et renvoie sa réponse au seul demandeur.
+arguments:
+  payload:
+    type: object
+    properties:
+      question:
+        type: string
+when:
+  events:
+    - question-posee
+do:
+  # 1. Pas de question → message à la page
+  - conditions:
+      '!{{payload.question}}':
+        - emit:
+            event: reponse-prete
+            payload:
+              content: Merci d'écrire une question.
+            target:
+              sessionId: '{{source.sessionId}}'
+        - break: {}
+  # 2. Faire patienter : l'agent met quelques secondes à chercher dans les documents.
+  #    target.sessionId : seul le navigateur qui a posé la question reçoit l'événement
+  #    (sans target, tous les visiteurs ouverts sur la page le reçoivent).
+  - emit:
+      event: reponse-prete
+      payload:
+        content: '_Recherche dans les documents de la Ville…_'
+      target:
+        sessionId: '{{source.sessionId}}'
+  # 3. sendMessage : l'API des agents (l'agent doit être publié).
+  #    La page peut être publique (visiteur sans compte) : on s'authentifie avec la clé API de l'agent,
+  #    gardée en secret du workspace et lue via la config (comme en M8 webhook).
+  - fetch:
+      url: '{{global.apiUrl}}/workspaces/slug:agent-factory/webhooks/v1/agents/AGENT_ID/messages/send'
+      method: POST
+      headers:
+        x-prismeai-api-key: '{{config.SECRET}}'
+      body:
+        message:
+          parts:
+            - text: '{{payload.question}}'
+      outputMode: detailed_response
+      output: envoi
+  # 4. « Valide » dans l'Activité ne garantit pas que l'agent a répondu : on contrôle le statut
+  - conditions:
+      '{{envoi.status}} >= 400':
+        - set:
+            name: texte
+            value: "Le service est indisponible pour le moment (erreur {{envoi.status}}). Réessayez plus tard."
+      default:
+        - set:
+            name: texte
+            value: '{{envoi.body.task.output.messages[0].parts[0].text}}'
+  # 5. La réponse, au seul demandeur ; le bloc RichText (updateOn: reponse-prete) remplace son contenu
+  - emit:
+      event: reponse-prete
+      payload:
+        content: '{{texte}}'
+      target:
+        sessionId: '{{source.sessionId}}'
+output: '{{texte}}'

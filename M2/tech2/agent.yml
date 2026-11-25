@@ -1,7 +1,16 @@
 # M2 / tech2 — Définition de l'agent (le prompt est dans AGENT.md).
-# Chaque clé est passée telle quelle à client.agents.create / client.agents.update.
-name: M2_Assistant simple_yml
-description: Un assistant qui répond simplement
-profile: simple            # le plus petit profil : pas d'outils, juste répondre
+# Toutes les clés sauf « tools » sont passées telles quelles à client.agents.create / client.agents.update.
+name: M2_Support Prisme.ai_yml
+description: Répond aux questions sur Prisme.ai à partir de la documentation et de la FAQ
+profile: simple            # type « Répondeur » dans la console : FAQ, questions-réponses
 model: claude-haiku-5-5
-temperature: 0.3
+temperature: 0
+
+# Chaque outil est passé à client.tools.create.
+# « base » = NOM de la base Knowledges (prisme-docs existe déjà sur Alten) : le script met son id dans vector_store_id.
+tools:
+  - type: file_search
+    name: knowledge_base
+    description: Documentation officielle Prisme.ai (docs.prisme.ai) et FAQ.
+    base: prisme-docs
+    max_num_results: 5

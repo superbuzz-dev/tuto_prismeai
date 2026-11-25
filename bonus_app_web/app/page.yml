@@ -1,0 +1,36 @@
+# Bonus — La page « Démarches Marseille » : un formulaire qui émet question-posee,
+# un bloc de texte mis à jour par reponse-prete (envoyé par l'automatisation repondre.yml).
+# deployer.py remplace SLUG et NOM, puis pousse la page dans le workspace.
+slug: SLUG
+name:
+  fr: NOM
+description:
+  fr: Posez votre question sur les démarches de la Ville de Marseille.
+blocks:
+  - slug: RichText
+    content:
+      fr: |
+        # Démarches Marseille
+        Carte d'identité, état civil, école, cantine, élections, Pause Fraîcheur…
+        Posez votre question : l'assistant répond à partir des documents officiels de la Ville.
+    markdown: true
+  - slug: Form
+    schema:
+      type: object
+      required:
+        - question
+      properties:
+        question:
+          type: string
+          title:
+            fr: Votre question
+          description:
+            fr: "Exemple : Comment inscrire mon enfant à la cantine ?"
+          ui:widget: textarea
+    submitLabel:
+      fr: Envoyer
+    onSubmit: question-posee
+  - slug: RichText
+    updateOn: reponse-prete
+    content: ''
+    markdown: true

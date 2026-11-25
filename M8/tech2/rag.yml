@@ -1,6 +1,6 @@
-# M7 / tech2 — Définition de la base de connaissances.
+# M8 / tech2 — Définition de la base de connaissances.
 # Toutes les clés sauf « documents » sont passées telles quelles à client.knowledge_bases.create.
-name: M7_rag_vdm_yml
+name: M8_rag_vdm_yml
 description: "Démarches de la Ville de Marseille : 8 documents officiels"
 parser: unstructured                 # preset « Qualité » de la console
 chunking_strategy:
