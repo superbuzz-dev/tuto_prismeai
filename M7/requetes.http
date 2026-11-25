@@ -1,16 +1,16 @@
-### M7 — Appels de l'automatisation (webhook) « demander »
-### VS Code : extension REST Client ; PyCharm : client HTTP intégré. Remplacer WORKSPACE_ID.
+### M7 — Appels de l'automatisation (webhook) « M7_demander_code »
+### VS Code : extension REST Client ; PyCharm : client HTTP intégré. Remplacer WORKSPACE_ID (fichier .env). Aucun jeton : le webhook est public.
 @api = https://api.prisme-dev.alten.ai/v2
 @ws = WORKSPACE_ID
 
 ### Question normale
-POST {{api}}/workspaces/{{ws}}/webhooks/demander
+POST {{api}}/workspaces/{{ws}}/webhooks/M7_demander_code
 Content-Type: application/json
 
 {"question": "Comment inscrire mon enfant à la cantine ?"}
 
 ### Question manquante → 400
-POST {{api}}/workspaces/{{ws}}/webhooks/demander
+POST {{api}}/workspaces/{{ws}}/webhooks/M7_demander_code
 Content-Type: application/json
 
 {}

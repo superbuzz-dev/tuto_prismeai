@@ -1,43 +1,74 @@
-"""M7 — Pousser l'automatisation (webhook) « demander » dans le workspace et choisir l'agent qu'elle appelle.
+"""M7 — Pousser l'automatisation (webhook) « M7_demander_code » dans le workspace, reliée à un agent publié.
 
-    python M7/deployer.py                                # agent « Démarches usagers » (RAG M3)
-    python M7/deployer.py --agent "Équipements municipaux"   # même appelant, autre source (Collections M5)
+    python M7/creer_agent.py                            # d'abord : la base et l'agent
+    python M7/deployer.py                               # agent « M7_Démarches_code »
+    python M7/deployer.py "M5_Équipements_code"         # variante : une autre source (agent publié de M5)
 
-1. config.agentId = id de l'agent choisi (PATCH /config REMPLACE toute la valeur : on relit, fusionne, réécrit) ;
-2. automatisations/demander.yml créée ou mise à jour (son slug = le nom du fichier) ;
-3. affiche l'URL du webhook, à mettre dans page.html, requetes.http ou appeler.py.
+Le webhook est public (appelé sans jeton) : pour parler à l'agent, il utilise une clé API de cet agent
+(lecture seule, limitée à lui), rangée dans un secret du workspace. Le secret n'est donné qu'à la création
+de la clé : on la recrée donc à chaque déploiement.
+Le SDK couvre les agents, pas les automatisations ni les clés : on passe par l'API REST (httpx).
 """
-import argparse
+import os
 import sys
 from pathlib import Path
 
+import httpx
 import yaml
+from dotenv import load_dotenv
+from prismeai import PrismeAI
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from commun import agent_par_nom, client, rest, workspace_id  # noqa: E402
+load_dotenv()
 
-p = argparse.ArgumentParser()
-p.add_argument("--agent", default="Démarches usagers", help="nom affiché de l'agent appelé (publié)")
-args = p.parse_args()
+client = PrismeAI(
+    bearer_token=os.environ["PRISMEAI_ACCESS_TOKEN"],
+    base_url=os.environ["PRISMEAI_API_URL"],
+)
+http = httpx.Client(
+    base_url=os.environ["PRISMEAI_API_URL"],
+    headers={"Authorization": f"Bearer {os.environ['PRISMEAI_ACCESS_TOKEN']}"},
+    timeout=60,
+)
+ws = os.environ["WORKSPACE_ID"]
+slug = "M7_demander_code"
+secret = "M7_cle_agent_code"
 
-agent = agent_par_nom(client(), args.agent) or sys.exit(f"Agent « {args.agent} » introuvable")
-ws = workspace_id()
-http = rest()
+nom_agent = sys.argv[1] if len(sys.argv) > 1 else "M7_Démarches_code"
+agent = next(a for a in client.agents.list() if a["name"] == nom_agent)
 
+# 1. Une clé API de l'agent (droit : lire = lui envoyer des messages) → secret du workspace
+cles = f"/workspaces/slug:agent-factory/webhooks/v1/agents/{agent['id']}/api-keys"
+http.delete(f"{cles}/m7-webhook-code")                 # l'ancienne, si elle existe
+r = http.post(cles, json={
+    "name": "M7 webhook (code)",
+    "slug": "m7-webhook-code",
+    "permissions": ["agents:read"],
+    "expiresAt": "2027-12-31T00:00:00Z",
+})
+r.raise_for_status()
+http.patch(f"/workspaces/{ws}/security/secrets", json={secret: {"value": r.json()["apiKey"]}}).raise_for_status()
+print(f"Clé API de l'agent créée, rangée dans le secret {secret}")
 
-def ok(r):
-    if r.is_error:
-        sys.exit(f"{r.request.method} {r.request.url.path} → {r.status_code} : {r.text[:300]}")
-    return r.json() if r.content else None
+# L'automatisation lit le secret à travers la config : config.<secret> = '{{secret.<secret>}}'
+# (PATCH /config REMPLACE toute la config : on relit, on ajoute, on réécrit)
+config = http.get(f"/workspaces/{ws}/config").json().get("value") or {}
+config[secret] = "{{secret.%s}}" % secret
+http.patch(f"/workspaces/{ws}/config", json={"value": config}).raise_for_status()
 
+# 2. L'automatisation, avec son slug, son nom, l'agent à appeler et le secret à utiliser
+texte = (Path(__file__).parent / "automatisation" / "demander.yml").read_text(encoding="utf-8")
+for cle, valeur in {"SLUG": slug, "NOM": "M7_Demander à l'agent_code", "AGENT_ID": agent["id"], "SECRET": secret}.items():
+    texte = texte.replace(cle, valeur)
+automatisation = yaml.safe_load(texte)
 
-config = (ok(http.get(f"/workspaces/{ws}/config")) or {}).get("value") or {}
-ok(http.patch(f"/workspaces/{ws}/config", json={"value": {**config, "agentId": agent["id"]}}))
-print(f"config.agentId = {agent['id']} ({args.agent})")
+# Créer, ou mettre à jour si elle existe déjà
+if http.get(f"/workspaces/{ws}/automations/{slug}").status_code == 200:
+    r = http.patch(f"/workspaces/{ws}/automations/{slug}", json=automatisation)
+    print("Automatisation mise à jour :", slug)
+else:
+    r = http.post(f"/workspaces/{ws}/automations", json=automatisation)
+    print("Automatisation créée :", slug)
+r.raise_for_status()
 
-auto = yaml.safe_load((Path(__file__).resolve().parent / "automatisation" / "demander.yml").read_text(encoding="utf-8"))
-existe = http.get(f"/workspaces/{ws}/automations/{auto['slug']}").status_code == 200
-ok(http.patch(f"/workspaces/{ws}/automations/{auto['slug']}", json=auto) if existe
-   else http.post(f"/workspaces/{ws}/automations", json=auto))
-print(f"Automatisation {auto['slug']} {'mise à jour' if existe else 'créée'}")
-print(f"\nURL : {http.base_url}/workspaces/{ws}/webhooks/{auto['slug']}")
+print("Agent appelé :", nom_agent, agent["id"])
+print(f"URL : {os.environ['PRISMEAI_API_URL'].rstrip('/')}/workspaces/{ws}/webhooks/{slug}")

@@ -1,0 +1,6 @@
+# M7 / tech2 — Le webhook : quelle automatisation, sous quel nom, vers quel agent.
+slug: M7_demander_yml                         # URL : {API}/workspaces/{WORKSPACE_ID}/webhooks/M7_demander_yml
+name: M7_Demander à l'agent_yml
+agent: M7_Démarches_yml                       # NOM de l'agent appelé ; changer de source = changer ce nom
+secret: M7_cle_agent_yml                      # secret du workspace qui garde la clé API de l'agent
+automatisation: ../automatisation/demander.yml   # le DSUL, commun avec la version code

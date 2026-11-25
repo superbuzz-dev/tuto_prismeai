@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- M7 — Page minimale : champ + bouton → automatisation (webhook) « demander ».
-     Remplacer URL ci-dessous par celle affichée par M7/deployer.py, puis ouvrir le fichier dans un navigateur. -->
+     Remplacer WORKSPACE_ID dans URL par celui du .env (URL affichée par M7/deployer.py), puis ouvrir le fichier dans un navigateur. -->
 <html lang="fr">
 <head>
   <meta charset="utf-8">
@@ -17,7 +17,7 @@
     <button>Demander</button></form>
   <pre id="r"></pre>
   <script>
-    const URL = "https://api.prisme-dev.alten.ai/v2/workspaces/WORKSPACE_ID/webhooks/demander";
+    const URL = "https://api.prisme-dev.alten.ai/v2/workspaces/WORKSPACE_ID/webhooks/M7_demander_code";
     document.getElementById("f").addEventListener("submit", async (e) => {
       e.preventDefault();
       const r = document.getElementById("r");

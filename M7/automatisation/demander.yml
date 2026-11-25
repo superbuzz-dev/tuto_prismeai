@@ -1,18 +1,18 @@
-# M7 — Automatisation (webhook) « demander » : question HTTP → agent publié → réponse JSON.
-#   POST {API}/workspaces/{WORKSPACE_ID}/webhooks/demander   {"question": "…"}
-#   → {"question", "reponse", "agent", "conversation"}
-# L'agent appelé est config.agentId (écrit par deployer.py) : changer de source (RAG M3,
-# Collections M5…) = changer d'agent, sans toucher à l'appelant.
-slug: demander
-name: formation/M7/Demander à l'agent
-description: Reçoit une question, la transmet à l'agent configuré (config.agentId) et renvoie sa réponse en JSON.
+# M7 — Automatisation (webhook) : question HTTP → agent publié → réponse JSON.
+#   POST {API}/workspaces/{WORKSPACE_ID}/webhooks/{slug}   {"question": "…"}
+#   → {"question", "reponse", "conversation"}
+# deployer.py remplace SLUG, NOM et AGENT_ID avant de pousser l'automatisation :
+# changer de source (une autre base, une collection…) = redéployer avec un autre agent, sans toucher à l'appelant.
+slug: SLUG
+name: NOM
+description: Reçoit une question, la transmet à l'agent et renvoie sa réponse en JSON.
 arguments:
   body:
     type: object
 when:
   endpoint: true
-validateArguments: true
 do:
+  # 1. Pas de question → 400
   - conditions:
       '!{{body.question}}':
         - set:
@@ -27,20 +27,22 @@ do:
               erreur: QUESTION_MANQUANTE
               message: 'Corps attendu : {"question": "…"}'
         - break: {}
-  # sendMessage : l'API Agent Factory, avec l'identité du workspace (l'agent doit être publié, sinon 403)
+  # 2. sendMessage : l'API des agents (l'agent doit être publié).
+  #    Le webhook est appelé sans jeton : il s'authentifie avec la clé API de l'agent, gardée en secret du workspace
+  #    et lue via la config (config.X = '{{secret.X}}' : {{secret.X}} écrit ici directement n'est pas résolu).
+  #    (forwardWorkspaceAuth ne suffit pas : il transmet le jeton de l'APPELANT, absent ici → 401)
   - fetch:
-      url: '{{global.apiUrl}}/workspaces/slug:agent-factory/webhooks/v1/agents/{{config.agentId}}/messages/send'
+      url: '{{global.apiUrl}}/workspaces/slug:agent-factory/webhooks/v1/agents/AGENT_ID/messages/send'
       method: POST
-      auth:
-        prismeai:
-          forwardWorkspaceAuth: true
+      headers:
+        x-prismeai-api-key: '{{config.SECRET}}'
       body:
         message:
           parts:
             - text: '{{body.question}}'
       outputMode: detailed_response
       output: envoi
-  # « Valide » dans l'Activité ne garantit pas que l'agent a répondu : on contrôle le statut
+  # 3. « Valide » dans l'Activité ne garantit pas que l'agent a répondu : on contrôle le statut
   - conditions:
       '{{envoi.status}} >= 400':
         - set:
@@ -56,11 +58,11 @@ do:
               statut_agent: '{{envoi.status}}'
               detail: '{{envoi.body}}'
         - break: {}
+  # 4. La réponse
   - set:
       name: resultat
       value:
         question: '{{body.question}}'
         reponse: '{{envoi.body.task.output.messages[0].parts[0].text}}'
-        agent: '{{config.agentId}}'
         conversation: '{{envoi.body.task.contextId}}'
 output: '{{resultat}}'
