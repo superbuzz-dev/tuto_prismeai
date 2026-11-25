@@ -1,7 +1,7 @@
 # M8 — Automatisation (webhook) : question HTTP → agent publié → réponse JSON.
 #   POST {API}/workspaces/{WORKSPACE_ID}/webhooks/{slug}   {"question": "…"}
 #   → {"question", "reponse", "conversation"}
-# deployer.py remplace SLUG, NOM et AGENT_ID avant de pousser l'automatisation :
+# creer_webhook.py (ou tech2/deployer.py) remplace SLUG, NOM et AGENT_ID avant de pousser l'automatisation :
 # changer de source (une autre base, une collection…) = redéployer avec un autre agent, sans toucher à l'appelant.
 slug: SLUG
 name: NOM

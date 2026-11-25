@@ -17,15 +17,15 @@ Le module est indépendant : sa base `M8_rag_vdm_code` (les 8 documents de `M3/d
 |---|---|
 | `creer_agent.py` | la base et l'agent publié `M8_Démarches_code` |
 | `automatisation/demander.yml` | l'automatisation (webhook) en DSUL : question → agent → JSON ; 400 si question manquante, 502 si l'agent échoue |
-| `deployer.py` | clé API de l'agent → secret du workspace, puis pousse l'automatisation ; `deployer.py "<nom d'agent>"` = autre source |
+| `creer_webhook.py` | clé API de l'agent → secret du workspace, puis pousse l'automatisation ; `creer_webhook.py "<nom d'agent>"` = autre source |
 | `appeler.py` | appel Python, sans jeton, avec gestion des erreurs (`--yml` : le webhook de tech2) |
 | `requetes.http`, `page.html` | appel depuis l'IDE et depuis un navigateur (remplacer `WORKSPACE_ID`) |
 
 ```bash
 python M8/creer_agent.py
-python M8/deployer.py
+python M8/creer_webhook.py
 python M8/appeler.py "Comment inscrire mon enfant à la cantine ?"
-python M8/deployer.py "M5_Équipements_code"      # même appelant, autre agent (voir piège 3)
+python M8/creer_webhook.py "M5_Équipements_code"      # même appelant, autre agent (voir piège 3)
 ```
 
 ## Variante tech2 : le module décrit dans des fichiers

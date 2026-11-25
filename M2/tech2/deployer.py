@@ -1,6 +1,6 @@
 """M2 / tech2 — Créer (ou mettre à jour) l'agent décrit par agent.yml + AGENT.md, puis le publier.
 
-    python M2/tech2/creer_agent.py
+    python M2/tech2/deployer.py
 
 Pour changer l'agent : modifier agent.yml ou AGENT.md, puis relancer le script.
 """

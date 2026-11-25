@@ -1,0 +1,5 @@
+# M1 / tech2 — Le workspace décrit dans un fichier, au format d'un export Prisme.ai (index.yml à la racine).
+# deployer.py met ce dossier dans une archive zip et l'importe : création, ou mise à jour s'il existe déjà.
+# Plus tard, on pourrait y ajouter automations/, pages/, imports/ (apps), security.yml.
+name: Formation Prisme.ai_yml
+description: Formation Prisme.ai pour développeurs — version déployée depuis des fichiers (tech2)

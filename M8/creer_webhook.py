@@ -1,8 +1,8 @@
 """M8 — Pousser l'automatisation (webhook) « M8_demander_code » dans le workspace, reliée à un agent publié.
 
     python M8/creer_agent.py                            # d'abord : la base et l'agent
-    python M8/deployer.py                               # agent « M8_Démarches_code »
-    python M8/deployer.py "M5_Équipements_code"         # variante : une autre source (agent publié de M5)
+    python M8/creer_webhook.py                               # agent « M8_Démarches_code »
+    python M8/creer_webhook.py "M5_Équipements_code"         # variante : une autre source (agent publié de M5)
 
 Le webhook est public (appelé sans jeton) : pour parler à l'agent, il utilise une clé API de cet agent
 (lecture seule, limitée à lui), rangée dans un secret du workspace. Le secret n'est donné qu'à la création

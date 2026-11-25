@@ -2,7 +2,7 @@
 la base « M8_rag_vdm_code » (les 8 documents de M3/documents/) et l'agent publié « M8_Démarches_code ».
 
     python M8/creer_agent.py
-    python M8/deployer.py        # ensuite : l'automatisation (webhook)
+    python M8/creer_webhook.py        # ensuite : l'automatisation (webhook)
 
 Même base et même agent qu'en M3, mais propres à M8 : le module ne dépend d'aucun autre.
 L'agent DOIT être publié : l'automatisation l'appelle avec l'identité du workspace (sinon 403).

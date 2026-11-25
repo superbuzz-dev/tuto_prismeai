@@ -32,7 +32,7 @@ pour interroger l'agent de la partie A.
 |---|---|
 | `tech2/agent.yml` | réglages de « M2_Support Prisme.ai_yml » et son outil (`base: prisme-docs`, retrouvée par son nom) |
 | `tech2/AGENT.md` | le prompt |
-| `tech2/creer_agent.py` | crée l'agent ou le **met à jour**, (re)crée l'outil, le publie, lui pose une question |
+| `tech2/deployer.py` | crée l'agent ou le **met à jour**, (re)crée l'outil, le publie, lui pose une question |
 
 ## Pièges (constatés sur l'instance Alten, 2026-11-25)
 
