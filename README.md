@@ -27,10 +27,11 @@ cp .env.example .env      # URL de l'API, jeton, WORKSPACE_ID (M1)
 ```
 
 Chaque module est indépendant : il crée ses propres agents et bases, nommés `MX_<nom>_code` (script) ou
-`MX_<nom>_yml` (variante `tech2/`, le module décrit dans des fichiers). M0 → M8 utilisent le SDK sans
-intermédiaire ; `commun.py` ne sert plus qu'à M9, M10 et `menage.py` (à réécrire).
+`MX_<nom>_yml` (variante `tech2/`, le module décrit dans des fichiers). Tous les scripts utilisent le SDK
+(et httpx pour ce qu'il ne couvre pas) sans bibliothèque maison.
 
-Ménage de la plateforme (anciens agents, bases, collections, workspaces) : `python menage.py` (inventaire),
-puis `python menage.py --supprimer` (confirmation demandée).
+Ménage de la plateforme (les objets créés par les scripts, `MX_…_code` / `MX_…_yml`) : `python menage.py`
+(inventaire), `python menage.py --module M3 --variante yml` (filtres), puis `--supprimer` (confirmation demandée).
+Les objets créés dans la console (sans suffixe) ne sont jamais touchés.
 
 L'ancienne version (plan v2, UC0 → UC3) est conservée dans git : tag `v2-final`.
