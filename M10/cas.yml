@@ -1,0 +1,14 @@
+# M10 — Les 3 tickets de resto de M6, avec la décision du contrôle : ce que le Rédacteur reçoit dans la chaîne.
+# Lu par redacteur_modeles.py et tech2/tester.py.
+- nom: 1-conforme
+  message: |
+    Dépense : Brasserie Le Vieux Port, 18/11/2026, 19,00 € TTC, repas, 1 couvert.
+    Décision du contrôle : conforme. Motif : 19,00 € pour 1 personne, sous le plafond de 25 € par personne.
+- nom: 2-depassement
+  message: |
+    Dépense : Restaurant La Bouillabaisse d'Or, 19/11/2026, 67,00 € TTC, repas, 1 couvert.
+    Décision du contrôle : non conforme. Motif : 67,00 € pour 1 personne, au-dessus du plafond de 25 € par personne.
+- nom: 3-invites-sans-nom
+  message: |
+    Dépense : Pizzeria Chez Etienne, 20/11/2026, 86,00 € TTC, repas, 4 couverts, « déjeuner avec des clients ».
+    Décision du contrôle : à vérifier. Motif : 4 couverts mais les invités ne sont pas nommés.

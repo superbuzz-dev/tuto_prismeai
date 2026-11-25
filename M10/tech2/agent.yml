@@ -1,0 +1,8 @@
+# M10 / tech2 — Le Rédacteur des frais (le prompt est dans AGENT.md).
+# Exercice : passer model de claude-haiku-5-5 à claude-sonnet-5-5, relancer deployer.py puis tester.py,
+# comparer coût et qualité, puis revenir à Haiku.
+name: M10_Frais - Rédacteur_yml
+description: Rédige la réponse au salarié à partir de la décision de contrôle.
+profile: simple
+model: claude-haiku-5-5
+temperature: 0.3
