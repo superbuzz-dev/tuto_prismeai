@@ -1,6 +1,6 @@
 # M1 — Créer un workspace (0,5 h)
 
-1 workspace « Formation Prisme.ai », qui contiendra tous les objets des modules M2 à M8.
+1 workspace « Formation Prisme.ai », qui contiendra tous les objets des modules suivants (M2 à M10 et le bonus).
 
 - **A / Console** : créer le workspace (nom, description), inviter les membres et leur donner un rôle,
   faire le tour du workspace.

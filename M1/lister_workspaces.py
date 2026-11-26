@@ -31,7 +31,9 @@ for ws in r.json():
 nom = sys.argv[1] if len(sys.argv) > 1 else "Formation Prisme.ai"
 trouves = [ws for ws in r.json() if ws["name"] == nom]
 if not trouves:
-    sys.exit(f"\nAucun workspace « {nom} » : vérifier majuscules et espaces du nom saisi dans la console.")
+    sys.exit(f"\nAucun workspace « {nom} » parmi ceux listés ci-dessus : vérifier majuscules et espaces,\n"
+             "ou que le workspace console a été créé avec le compte du jeton (sinon il n'apparaît pas).\n"
+             'Pour continuer avec le workspace du script : python M1/lister_workspaces.py "Formation Prisme.ai_code"')
 ws_id = trouves[0]["id"]
 set_key(".env", "WORKSPACE_ID", ws_id)
 print(f"\nWORKSPACE_ID = {ws_id}  ({nom})")
