@@ -25,6 +25,6 @@ Une seule bonne réponse par question. Corrigé en groupe à la fin.
 
 <details><summary>Corrigé</summary>
 
-1 b · 2 b · 3 c · 4 a · 5 b · 6 a · 7 b · 8 b (0,20 $ + 0,20 $) · 9 b · 10 a
+1 b · 2 b · 3 c · 4 a · 5 b · 6 b · 7 b · 8 b (0,20 $ + 0,20 $) · 9 b · 10 a
 
 </details>
