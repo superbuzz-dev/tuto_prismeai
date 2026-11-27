@@ -1,0 +1,74 @@
+# M11 — Automatisation (webhook) : deux documents financiers → agent d'analyse → analyse comparative en JSON.
+#   POST {API}/workspaces/{WORKSPACE_ID}/webhooks/{slug}
+#   {"document_1": {"nom": "…", "texte": "…"}, "document_2": {"nom": "…", "texte": "…"}}
+#   → {"analyse", "conversation"}
+# creer_webhook.py remplace SLUG, NOM, AGENT_ID et SECRET avant de pousser l'automatisation (comme en M8).
+slug: SLUG
+name: NOM
+description: Reçoit deux documents financiers, les transmet à l'agent d'analyse et renvoie l'analyse comparative.
+arguments:
+  body:
+    type: object
+when:
+  endpoint: true
+do:
+  # 1. Il faut les deux textes → sinon 400
+  - conditions:
+      '!{{body.document_1.texte}} || !{{body.document_2.texte}}':
+        - set:
+            name: $http
+            value:
+              status: 400
+              headers:
+                content-type: application/json
+        - set:
+            name: resultat
+            value:
+              erreur: DOCUMENTS_MANQUANTS
+              message: 'Corps attendu : {"document_1": {"nom", "texte"}, "document_2": {"nom", "texte"}}'
+        - break: {}
+  # 2. sendMessage : un seul message qui contient les deux documents, chacun dans sa balise
+  #    (authentification par la clé API de l'agent, lue via la config : voir M8)
+  - fetch:
+      url: '{{global.apiUrl}}/workspaces/slug:agent-factory/webhooks/v1/agents/AGENT_ID/messages/send'
+      method: POST
+      headers:
+        x-prismeai-api-key: '{{config.SECRET}}'
+      body:
+        message:
+          parts:
+            - text: |
+                Compare ces deux documents financiers.
+
+                <document_1 nom="{{body.document_1.nom}}">
+                {{body.document_1.texte}}
+                </document_1>
+
+                <document_2 nom="{{body.document_2.nom}}">
+                {{body.document_2.texte}}
+                </document_2>
+      outputMode: detailed_response
+      output: envoi
+  # 3. L'agent a-t-il répondu ?
+  - conditions:
+      '{{envoi.status}} >= 400':
+        - set:
+            name: $http
+            value:
+              status: 502
+              headers:
+                content-type: application/json
+        - set:
+            name: resultat
+            value:
+              erreur: AGENT_EN_ERREUR
+              statut_agent: '{{envoi.status}}'
+              detail: '{{envoi.body}}'
+        - break: {}
+  # 4. L'analyse
+  - set:
+      name: resultat
+      value:
+        analyse: '{{envoi.body.task.output.messages[0].parts[0].text}}'
+        conversation: '{{envoi.body.task.contextId}}'
+output: '{{resultat}}'

@@ -17,6 +17,7 @@ Un dossier par module ; chaque module se fait d'abord dans la console (A), puis 
 | [M9](M9/) | Supervision et monitoring |
 | [M10](M10/) | FinOps et quiz final |
 | [bonus](bonus_app_web/) | App web : page Builder (hors plan) |
+| [M11](M11/) | Use case : analyse financière comparative (Streamlit → webhook → agent), hors plan |
 
 ## Démarrage
 

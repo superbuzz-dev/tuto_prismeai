@@ -8,6 +8,8 @@ dependencies = [
     "httpx>=0.27",                  # appels REST et automatisations (webhook)
     "python-dotenv>=1.0",
     "pyyaml>=6.0",
+    "streamlit>=1.40",              # M11 : la page
+    "pypdf>=5.0",                   # M11 : lire le texte des PDF déposés
 ]
 
 [tool.setuptools]
