@@ -5,4 +5,4 @@ name: M2_Support Prisme.ai_yml
 description: "Expert Prisme.ai : répond aux questions fréquentes et renvoie vers la documentation officielle"
 profile: simple            # type « Répondeur » dans la console : FAQ, questions-réponses
 model: claude-haiku-5-5
-temperature: 0
+temperature: 0             # 0 = réponses stables ; plus haut = plus variées (voir README)

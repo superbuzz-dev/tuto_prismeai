@@ -26,7 +26,7 @@ reglages = dict(
     description="Expert Prisme.ai : répond aux questions fréquentes et renvoie vers la documentation officielle",
     profile="simple",                 # type « Répondeur » dans la console
     model="claude-haiku-5-5",
-    temperature=0,
+    temperature=0,                    # 0 = réponses stables (voir README « La température »)
     instructions=(Path(__file__).parent / "instructions.md").read_text(encoding="utf-8"),
 )
 

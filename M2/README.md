@@ -36,6 +36,29 @@ pour interroger l'agent de la partie A.
 | `tech2/AGENT.md` | le prompt |
 | `tech2/deployer.py` | crée l'agent ou le **met à jour**, le publie, lui pose une question |
 
+## La température
+
+`temperature` règle la part de hasard dans la réponse du modèle. Le modèle écrit sa réponse mot après mot
+(token après token) : à chaque pas, il attribue une probabilité à chaque suite possible, puis en tire une.
+
+- **0** : il prend presque toujours la suite la plus probable. La même question donne des réponses très
+  proches d'une fois sur l'autre, sans être garanties identiques mot pour mot.
+- **Valeur plus haute (0,7 à 1)** : les suites moins probables ont plus de chances d'être tirées. Les réponses
+  varient davantage et sont plus créatives, mais aussi moins prévisibles, avec plus de risque d'inventer.
+
+| Usage | Température conseillée |
+|---|---|
+| Support, FAQ, réponses sur documents (M2, M3) | 0 à 0,2 |
+| Rédaction, reformulation | 0,3 à 0,7 |
+| Idées, brainstorming | 0,7 à 1 |
+
+L'agent de M2 est un agent de support : on veut des réponses stables, fidèles aux instructions et faciles à
+tester. D'où `temperature=0` dans `creer_agent.py` et `tech2/agent.yml`.
+
+À essayer : poser 3 fois la même question avec `temperature=0`, puis avec `temperature=1`, et comparer.
+La température ne remplace pas de bonnes instructions : un agent à 0 peut se tromper, mais il se trompera
+de façon plus constante, donc plus facile à corriger.
+
 ## Pièges (constatés sur l'instance Alten, 2026-11-25)
 
 1. La réponse n'a pas de clé `output` : le texte est dans
