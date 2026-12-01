@@ -2,6 +2,7 @@
 
     python M1/creer_workspace.py                                  # « Formation Prisme.ai_code »
     python M1/creer_workspace.py "Formation Prisme.ai_test"       # un autre nom
+    python M1/creer_workspace.py "Formation Prisme.ai_test" "Ma description"   # nom et description
 
 Le SDK couvre Agent Factory et Storage, pas les workspaces du Builder : on appelle directement l'API REST
 (POST /workspaces), avec le même jeton et la même URL. Le workspace créé est vide (0 automatisation, 0 page,
@@ -21,6 +22,7 @@ http = httpx.Client(
     timeout=30,
 )
 nom = sys.argv[1] if len(sys.argv) > 1 else "Formation Prisme.ai_code"
+description = sys.argv[2] if len(sys.argv) > 2 else "Formation Prisme.ai pour développeurs — version créée par code"
 
 # 1. Déjà là ? (GET /workspaces : la liste de ses workspaces)
 ws = next((w for w in http.get("/workspaces", params={"limit": 100}).json() if w["name"] == nom), None)
@@ -29,7 +31,7 @@ ws = next((w for w in http.get("/workspaces", params={"limit": 100}).json() if w
 if ws is None:
     r = http.post("/workspaces", json={
         "name": nom,
-        "description": "Formation Prisme.ai pour développeurs — version créée par code",
+        "description": description,
     })
     if r.status_code == 429:       # créations limitées en fréquence
         sys.exit(f"Trop de requêtes : relancer dans {r.json().get('details', {}).get('retryAfter', 60)} s")

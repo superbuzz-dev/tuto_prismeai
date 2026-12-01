@@ -20,6 +20,7 @@ du Builder n'y sont pas : on appelle directement l'API REST, avec le même jeton
 
 ```bash
 python M1/creer_workspace.py                                  # « Formation Prisme.ai_code »
+python M1/creer_workspace.py "Mon workspace" "Ma description" # nom et description au choix
 python M1/lister_workspaces.py                                # « Formation Prisme.ai » (créé en console)
 python M1/lister_workspaces.py "Formation Prisme.ai_code"     # choisir le workspace des modules suivants
 ```
