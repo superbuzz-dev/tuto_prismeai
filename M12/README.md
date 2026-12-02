@@ -29,6 +29,30 @@ python M12/deployer.py           # relancer après chaque modification de app/*.
 Puis ouvrir l'URL affichée, déposer les deux fichiers de `M12/documents/` (ou de `M11/documents/`), cliquer
 « Lancer l'analyse » : « Analyse en cours… » s'affiche, puis l'analyse (~15 s).
 
+## Où est le texte de la page ?
+
+Tout le texte visible est écrit dans **`app/page.yml`**. La page contient trois blocs, de haut en bas :
+
+| Ce qu'on voit | Où le modifier dans `app/page.yml` |
+|---|---|
+| Bandeau : « Analyse financière comparative », le paragraphe, les 3 étapes | bloc 1 `RichText` : `content` (du HTML) ; son style dans le `css` du bloc |
+| Les deux champs de dépôt (« 📄 Rapport de référence… », « 📄 Rapport à comparer… ») et le bouton « ✨ Lancer l'analyse » | bloc 2 `Form` : les `title` de `document_1` et `document_2`, `submitLabel` pour le bouton |
+| Le résultat de l'analyse | bloc 3 `RichText` : vide au départ (`content: ''`). Son texte vient de `app/analyser.yml`, qui le remplit avec l'événement `analyse-prete` (message d'attente, analyse de l'agent ou erreur) |
+
+Les mots `SLUG` et `NOM` de `page.yml` sont remplacés par `deployer.py` au moment de l'envoi : c'est de là que vient
+le titre de l'onglet, « M12_Analyse financière_code ».
+
+`deployer.py` envoie la page au workspace par l'API, et la plateforme en garde sa propre copie. **Modifier
+`page.yml` ne change rien en ligne tant qu'on n'a pas relancé `python M12/deployer.py`.** La console Prisme.ai
+n'affiche pas les pages faites de blocs comme celle-ci : inutile de l'y chercher.
+
+## Où est la page ?
+
+L'URL a la forme `https://<slug du workspace>.pages.<domaine de l'instance>/fr/M12_analyse_financiere_code`.
+Le slug du workspace sert de sous-domaine : **si on change le slug du workspace, l'ancienne URL ne marche plus**.
+Pour retrouver la nouvelle, relancer `python M12/deployer.py` : il lit le slug actuel du workspace et affiche
+l'URL à la fin. On peut aussi lire le champ `slug` de `GET /workspaces/{WORKSPACE_ID}` et l'insérer dans l'URL.
+
 Exercices IDE : changer les couleurs du dégradé (`linear-gradient` du premier bloc), le texte du bandeau ou le
 libellé du bouton dans `app/page.yml`, relancer `deployer.py`, recharger la page.
 
