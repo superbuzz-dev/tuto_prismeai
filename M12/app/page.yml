@@ -1,0 +1,86 @@
+# M12 — La page « Analyse financière » : deux fichiers déposés (.md / .txt), un bouton, l'analyse affichée.
+# Le formulaire émet analyse-demandee ; l'automatisation analyser.yml répond par analyse-prete.
+# deployer.py remplace SLUG et NOM, puis pousse la page dans le workspace.
+slug: SLUG
+name:
+  fr: NOM
+description:
+  fr: Comparez deux rapports financiers avec l'agent d'analyse.
+blocks:
+  # 1. Bandeau d'accueil : du HTML (markdown: false) mis en forme par le css du bloc
+  - slug: RichText
+    markdown: false
+    content:
+      fr: |
+        <div class="hero">
+          <span class="badge">M12 · Agent + automatisation + page</span>
+          <h1>Analyse financière comparative</h1>
+          <p>Déposez deux rapports annuels (Markdown ou texte). L'agent compare les chiffres,
+             repère les tendances et vous propose des recommandations.</p>
+          <div class="etapes">
+            <div><b>1</b> Déposez les deux rapports</div>
+            <div><b>2</b> Lancez l'analyse</div>
+            <div><b>3</b> Lisez la synthèse (≈ 15 s)</div>
+          </div>
+        </div>
+    css: |
+      :block { max-width: 960px; margin: 32px auto 0; padding: 0 16px; font-family: system-ui, sans-serif; }
+      :block .hero { background: linear-gradient(135deg, #6d28d9 0%, #db2777 55%, #f59e0b 100%);
+        color: #fff; border-radius: 24px; padding: 40px 36px; box-shadow: 0 20px 50px -20px rgba(109,40,217,.6); }
+      :block .badge { display: inline-block; background: rgba(255,255,255,.2); border-radius: 999px;
+        padding: 4px 14px; font-size: 13px; letter-spacing: .03em; }
+      :block h1 { color: #fff; font-size: 36px; margin: 16px 0 8px; line-height: 1.15; }
+      :block p { font-size: 17px; opacity: .95; max-width: 640px; margin: 0; }
+      :block .etapes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+      :block .etapes div { background: rgba(255,255,255,.16); border-radius: 14px; padding: 10px 16px; font-size: 15px; }
+      :block .etapes b { display: inline-grid; place-items: center; width: 24px; height: 24px; margin-right: 8px;
+        border-radius: 50%; background: #fff; color: #db2777; font-size: 13px; }
+  # 2. Le formulaire : deux dépôts de fichiers ; le fichier est envoyé au workspace, le formulaire transmet son URL
+  - slug: Form
+    schema:
+      type: object
+      required:
+        - document_1
+        - document_2
+      properties:
+        document_1:
+          type: string
+          title:
+            fr: 📄 Rapport de référence (ex. 2024)
+          ui:widget: upload
+          ui:options:
+            upload:
+              accept: .md,.txt
+        document_2:
+          type: string
+          title:
+            fr: 📄 Rapport à comparer (ex. 2025)
+          ui:widget: upload
+          ui:options:
+            upload:
+              accept: .md,.txt
+    submitLabel:
+      fr: ✨ Lancer l'analyse
+    onSubmit: analyse-demandee
+    css: |
+      :block { max-width: 960px; margin: 24px auto 0; padding: 28px 32px; background: #fff;
+        border-radius: 24px; box-shadow: 0 10px 30px -12px rgba(15,23,42,.18); border: 1px solid #f1e8ff; }
+      :block label { font-weight: 600; color: #4c1d95; }
+      :block button[type=submit] { background: linear-gradient(90deg, #7c3aed, #db2777) !important; border: 0 !important;
+        color: #fff !important; border-radius: 999px !important; padding: 10px 28px !important; height: auto !important;
+        font-weight: 600; box-shadow: 0 8px 20px -8px rgba(219,39,119,.7); }
+  # 3. Le résultat : remplacé par chaque événement analyse-prete (attente, analyse ou erreur)
+  - slug: RichText
+    updateOn: analyse-prete
+    markdown: true
+    content: ''
+    css: |
+      :block { max-width: 960px; margin: 24px auto 48px; padding: 0 16px; font-family: system-ui, sans-serif; }
+      :block > *:not(:empty) { background: linear-gradient(180deg, #fdf4ff 0%, #fff 140px); border-radius: 24px;
+        padding: 28px 32px; border: 1px solid #f5d0fe; box-shadow: 0 10px 30px -12px rgba(15,23,42,.15); }
+      :block h1, :block h2, :block h3 { color: #6d28d9; }
+      :block table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 15px; }
+      :block th { background: #7c3aed; color: #fff; text-align: left; padding: 8px 12px; }
+      :block td { padding: 8px 12px; border-bottom: 1px solid #f3e8ff; }
+      :block tr:nth-child(even) td { background: #faf5ff; }
+      :block strong { color: #be185d; }

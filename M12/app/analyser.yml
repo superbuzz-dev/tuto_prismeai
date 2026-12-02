@@ -1,0 +1,60 @@
+# M12 — Automatisation déclenchée par la page : analyse-demandee → lecture des deux fichiers
+#   → automatisation WEBHOOK_M11 (le webhook de M11, appelé de l'intérieur par son slug) → analyse-prete.
+# L'agent et le webhook de M11 ne changent pas : M12 n'ajoute que la page et ce relais.
+# deployer.py remplace SLUG, NOM et WEBHOOK_M11 avant de pousser l'automatisation.
+slug: SLUG
+name: NOM
+description: Reçoit les deux fichiers déposés sur la page, les fait analyser par M11 et renvoie l'analyse au seul demandeur.
+arguments:
+  payload:
+    type: object
+    properties:
+      document_1:
+        type: string
+      document_2:
+        type: string
+when:
+  events:
+    - analyse-demandee
+do:
+  # 1. Faire patienter : l'agent met ~15 s. target.sessionId : seul le navigateur demandeur reçoit l'événement.
+  - emit:
+      event: analyse-prete
+      payload:
+        content: "### ⏳ Analyse en cours…\nL'agent lit les deux rapports et compare les chiffres (≈ 15 secondes)."
+      target:
+        sessionId: '{{source.sessionId}}'
+  # 2. Le widget « upload » du formulaire a envoyé chaque fichier au workspace : on reçoit son URL, on lit son texte
+  - fetch:
+      url: '{{payload.document_1}}'
+      output: texte_1
+  - fetch:
+      url: '{{payload.document_2}}'
+      output: texte_2
+  # 3. Le webhook de M11, appelé comme une instruction : même corps que celui qu'envoyait la page Streamlit
+  - WEBHOOK_M11:
+      body:
+        document_1:
+          nom: Rapport de référence
+          texte: '{{texte_1}}'
+        document_2:
+          nom: Rapport à comparer
+          texte: '{{texte_2}}'
+      output: resultat
+  # 4. M11 renvoie {analyse, conversation} ou {erreur, …}
+  - conditions:
+      '{{resultat.analyse}}':
+        - set:
+            name: texte
+            value: '{{resultat.analyse}}'
+      default:
+        - set:
+            name: texte
+            value: "### ⚠️ L'analyse n'a pas abouti\nCode : `{{resultat.erreur}}`. Vérifiez que les deux fichiers contiennent du texte, puis réessayez."
+  - emit:
+      event: analyse-prete
+      payload:
+        content: '{{texte}}'
+      target:
+        sessionId: '{{source.sessionId}}'
+output: '{{texte}}'
