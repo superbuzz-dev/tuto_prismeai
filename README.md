@@ -19,6 +19,7 @@ Un dossier par module ; chaque module se fait d'abord dans la console (A), puis 
 | [bonus](bonus_app_web/) | App web : page Builder (hors plan) |
 | [M11](M11/) | Use case : analyse financière comparative (Streamlit → webhook → agent), hors plan |
 | [M12](M12/) | Même use case dans une page Builder (page → automatisation → webhook M11 → agent), hors plan |
+| [M13](M13/) | Bibliothèque de prompts : agent « atelier » (intention → prompt) + Prompt Library de la plateforme, hors plan |
 
 ## Démarrage
 

@@ -23,7 +23,7 @@ from prismeai import PrismeAI
 load_dotenv()
 
 p = argparse.ArgumentParser()
-p.add_argument("--module", help="M2 … M11, ou Bonus")
+p.add_argument("--module", help="M2 … M13, ou Bonus")
 p.add_argument("--variante", choices=["code", "yml"])
 p.add_argument("--supprimer", action="store_true")
 args = p.parse_args()
