@@ -20,6 +20,7 @@ Un dossier par module ; chaque module se fait d'abord dans la console (A), puis 
 | [M11](M11/) | Use case : analyse financière comparative (Streamlit → webhook → agent), hors plan |
 | [M12](M12/) | Même use case dans une page Builder (page → automatisation → webhook M11 → agent), hors plan |
 | [M13](M13/) | Bibliothèque de prompts : agent « atelier » (intention → prompt) + Prompt Library de la plateforme, hors plan |
+| [M14](M14/) | Aide au novice dans un agent : description, suggestions, fiche d'aide, skill, guide (base + page), exemples, sous-agent support, badges d'origine, hors plan |
 
 ## Démarrage
 
@@ -59,6 +60,7 @@ deux champs de l'agent :
 | M10 | Rédaction |
 | M11 | Finance |
 | M13 | Prompts |
+| M14 | Aide |
 | bonus | App web |
 
 M0, M1, M9 et M12 ne créent pas d'agent (M12 réutilise celui de M11).

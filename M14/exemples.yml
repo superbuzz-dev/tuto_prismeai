@@ -1,0 +1,30 @@
+# Exemples de questions de l'agent M14_Démarches Marseille_code, publiés dans SA Prompt Library.
+# L'agent les liste quand un utilisateur demande des idées (badge 💡 Exemples).
+# name : identifiant unique (minuscules, tirets) ; title : libellé court ; question : le texte à copier.
+- name: cni-perdue
+  title: Carte d'identité perdue
+  question: Quelles pièces fournir pour refaire une carte d'identité perdue ?
+- name: passeport-delai
+  title: Délai d'un passeport
+  question: Combien de temps faut-il pour obtenir un passeport ?
+- name: acte-naissance
+  title: Acte de naissance
+  question: Comment obtenir une copie de mon acte de naissance ?
+- name: procuration
+  title: Voter par procuration
+  question: Comment donner procuration pour voter ?
+- name: inscription-ecole
+  title: Inscription à l'école
+  question: Comment inscrire mon enfant à l'école maternelle ?
+- name: cantine
+  title: Cantine scolaire
+  question: Comment inscrire mon enfant à la cantine et combien ça coûte ?
+- name: periscolaire
+  title: Activités périscolaires
+  question: Quelles activités périscolaires sont proposées après l'école ?
+- name: subvention-association
+  title: Subvention pour une association
+  question: Mon association peut-elle demander une subvention à la Ville ?
+- name: pause-fraicheur
+  title: Pause Fraîcheur
+  question: Qui peut bénéficier de l'aide Pause Fraîcheur ?
