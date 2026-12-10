@@ -16,6 +16,8 @@ from prismeai import PrismeAI
 
 load_dotenv()
 
+theme = "Prompts"   # thème du module : son filtre dans l'Explorer de Secure Chat
+
 client = PrismeAI(
     bearer_token=os.environ["PRISMEAI_ACCESS_TOKEN"],
     base_url=os.environ["PRISMEAI_API_URL"],
@@ -52,6 +54,9 @@ if not any(t.get("name") == "bibliotheque" for t in client.tools.list(agent["id"
         server=serveur,
     )
     print("Outil bibliothèque ajouté")
+
+# Thème : étiquette sur la carte (category) et filtre au-dessus de la grille (tags) dans l'Explorer de Secure Chat
+client.agents.update(agent["id"], category=theme, tags=[theme])
 
 # Publish : obligatoire pour lui envoyer des messages
 client.agents.publish(agent["id"])

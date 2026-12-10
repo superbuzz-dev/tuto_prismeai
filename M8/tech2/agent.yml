@@ -2,6 +2,8 @@
 # Toutes les clés sauf « tools » sont passées telles quelles à client.agents.create / client.agents.update.
 name: M8_Démarches_yml
 description: Répond aux questions des habitants sur les démarches de la Ville de Marseille
+category: "Automatisation"
+tags: ["Automatisation"]
 profile: simple
 model: claude-haiku-5-5
 temperature: 0

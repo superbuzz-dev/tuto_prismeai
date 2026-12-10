@@ -37,4 +37,52 @@ Ménage de la plateforme (les objets créés par les scripts, `MX_…_code` / `M
 (inventaire), `python menage.py --module M3 --variante yml` (filtres), puis `--supprimer` (confirmation demandée).
 Les objets créés dans la console (sans suffixe) ne sont jamais touchés.
 
+## Thèmes : retrouver les agents dans l'Explorer de Secure Chat
+
+Avec des dizaines d'agents, l'Explorer de Secure Chat (« Espace Agents », `/apps/secure-chat/explore`)
+devient vite une longue grille. Chaque agent de la formation porte donc le **thème de son module**, dans
+deux champs de l'agent :
+
+- `tags` : chaque tag devient un **bouton de filtre** au-dessus de la grille (« Tous », puis un bouton par
+  tag avec le nombre d'agents) ; c'est le champ qui sert à s'y retrouver ;
+- `category` : une **étiquette** sur la carte de l'agent, sans filtre.
+
+| Module | Thème |
+|---|---|
+| M2 | Support Prisme.ai |
+| M3 | Démarches |
+| M4 | Sécurité |
+| M5 | Équipements |
+| M6 | Notes de frais |
+| M7 | Droits d'accès |
+| M8 | Automatisation |
+| M10 | Rédaction |
+| M11 | Finance |
+| M13 | Prompts |
+| bonus | App web |
+
+M0, M1, M9 et M12 ne créent pas d'agent (M12 réutilise celui de M11).
+
+Où c'est écrit :
+
+- variante `tech2/` : deux lignes dans le `agent.yml`, passées telles quelles à l'API comme les autres clés :
+  ```yaml
+  category: "Démarches"
+  tags: ["Démarches"]
+  ```
+- script `MX_…_code` : une variable `theme` en tête du script, puis
+  `client.agents.update(agent["id"], category=theme, tags=[theme])` juste avant la publication
+  (un agent déjà créé reçoit donc aussi son thème quand on relance le script).
+
+À savoir :
+
+- un changement de `tags` ou `category` reste en **brouillon** : l'Explorer ne le montre qu'après
+  `client.agents.publish(...)` (les scripts et les `deployer.py` publient déjà) ;
+- les sous-agents de M6 et M7 portent aussi le thème, mais ne sont pas publiés : seul l'orchestrateur
+  apparaît dans l'Explorer ;
+- un seul tag par agent, pris dans le tableau ci-dessus : chaque nouveau tag ajoute un bouton dans
+  l'Explorer, pour tous les utilisateurs de l'organisation ; pas de tag de test ;
+- l'Explorer charge les agents par lots de 50 (« Voir plus ») ; le filtre semble ne porter que sur les
+  agents déjà chargés.
+
 L'ancienne version (plan v2, UC0 → UC3) est conservée dans git : tag `v2-final`.

@@ -1,6 +1,8 @@
 # Sous-agent 2/3 du processus "note de frais" (le prompt est dans AGENT.md)
 name: M7_Frais - Contrôleur_yml
 description: Vérifie qu'une dépense respecte la politique de frais de l'entreprise.
+category: "Droits d'accès"
+tags: ["Droits d'accès"]
 profile: simple
 model: claude-haiku-5-5
 temperature: 0

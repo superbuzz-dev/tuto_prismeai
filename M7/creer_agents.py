@@ -15,6 +15,8 @@ from prismeai import PrismeAI
 
 load_dotenv()
 
+theme = "Droits d'accès"   # thème du module : son filtre dans l'Explorer de Secure Chat
+
 client = PrismeAI(
     bearer_token=os.environ["PRISMEAI_ACCESS_TOKEN"],
     base_url=os.environ["PRISMEAI_API_URL"],
@@ -86,6 +88,7 @@ for s in sous_agents:
         print("Sous-agent créé :", s["name"])
     else:
         print("Sous-agent déjà existant :", s["name"])
+    client.agents.update(agent["id"], category=theme, tags=[theme])     # thème du module (Explorer)
     liens.append({"agent_id": agent["id"], "name": s["outil"], "description": s["description"]})
 
 # ---------------------------------------------------------------- L'orchestrateur
@@ -115,6 +118,9 @@ if orchestrateur is None:
     print("Orchestrateur créé :", nom)
 else:
     print("Orchestrateur déjà existant :", nom)
+
+# Thème : étiquette sur la carte (category) et filtre au-dessus de la grille (tags) dans l'Explorer de Secure Chat
+client.agents.update(orchestrateur["id"], category=theme, tags=[theme])
 
 # Publish : l'orchestrateur seul
 client.agents.publish(orchestrateur["id"])

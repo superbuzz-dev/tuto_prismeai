@@ -16,6 +16,8 @@ from prismeai import PrismeAI
 
 load_dotenv()
 
+theme = "Équipements"   # thème du module : son filtre dans l'Explorer de Secure Chat
+
 client = PrismeAI(
     bearer_token=os.environ["PRISMEAI_ACCESS_TOKEN"],
     base_url=os.environ["PRISMEAI_API_URL"],
@@ -82,6 +84,9 @@ client.agents.update(agent["id"], tool_permissions={
     "tools": [{"tool": f"equipements__{outil}", "policy": "always_ask"}
               for outil in ("data_insert", "data_update", "data_upsert", "data_delete")],
 })
+
+# Thème : étiquette sur la carte (category) et filtre au-dessus de la grille (tags) dans l'Explorer de Secure Chat
+client.agents.update(agent["id"], category=theme, tags=[theme])
 
 # Publish
 client.agents.publish(agent["id"])

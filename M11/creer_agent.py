@@ -15,6 +15,8 @@ from prismeai import PrismeAI
 
 load_dotenv()
 
+theme = "Finance"   # thème du module : son filtre dans l'Explorer de Secure Chat
+
 client = PrismeAI(
     bearer_token=os.environ["PRISMEAI_ACCESS_TOKEN"],
     base_url=os.environ["PRISMEAI_API_URL"],
@@ -37,6 +39,9 @@ if agent is None:
 else:
     client.agents.update(agent["id"], model="claude-haiku-5-5", instructions=instructions)
     print("Agent mis à jour :", agent["id"])
+
+# Thème : étiquette sur la carte (category) et filtre au-dessus de la grille (tags) dans l'Explorer de Secure Chat
+client.agents.update(agent["id"], category=theme, tags=[theme])
 
 # Publish : obligatoire pour être appelé depuis une automatisation
 client.agents.publish(agent["id"])

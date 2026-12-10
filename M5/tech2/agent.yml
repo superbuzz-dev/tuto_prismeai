@@ -2,6 +2,8 @@
 # Toutes les clés sauf « tools » sont passées telles quelles à client.agents.create / client.agents.update.
 name: M5_Équipements_yml
 description: Renseigne sur les équipements municipaux de Marseille et met la liste à jour
+category: "Équipements"
+tags: ["Équipements"]
 profile: simple
 model: claude-haiku-5-5
 temperature: 0

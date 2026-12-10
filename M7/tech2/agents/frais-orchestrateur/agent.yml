@@ -1,6 +1,8 @@
 # Orchestrateur du processus "note de frais" (le prompt est dans AGENT.md)
 name: M7_Frais - Orchestrateur_yml
 description: Traite une note de frais de bout en bout en déléguant aux agents spécialisés.
+category: "Droits d'accès"
+tags: ["Droits d'accès"]
 profile: orchestrator      # 300k tokens, 5 $, profondeur 3
 model: claude-sonnet-5-5   # c'est lui qui raisonne ; les sous-agents restent en Haiku
 temperature: 0

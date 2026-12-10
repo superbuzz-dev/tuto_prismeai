@@ -15,6 +15,8 @@ from prismeai import PrismeAI
 
 load_dotenv()
 
+theme = "Support Prisme.ai"   # thème du module : son filtre dans l'Explorer de Secure Chat
+
 client = PrismeAI(
     bearer_token=os.environ["PRISMEAI_ACCESS_TOKEN"],
     base_url=os.environ["PRISMEAI_API_URL"],
@@ -27,6 +29,8 @@ reglages = dict(
     profile="simple",                 # type « Répondeur » dans la console
     model="claude-haiku-5-5",
     temperature=0,                    # 0 = réponses stables (voir README « La température »)
+    category=theme,                   # étiquette sur la carte de l'agent dans l'Explorer de Secure Chat
+    tags=[theme],                     # filtre au-dessus de la grille de l'Explorer
     instructions=(Path(__file__).parent / "instructions.md").read_text(encoding="utf-8"),
 )
 

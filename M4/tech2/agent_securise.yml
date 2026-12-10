@@ -1,6 +1,8 @@
 # M4 / tech2 — Même agent que agent_nu.yml (même prompt, même outil) + 5 guardrails du catalogue.
 name: M4_Démarches sécurisé_yml
 description: Démarches de la Ville de Marseille (M4), protégé par des guardrails
+category: "Sécurité"
+tags: ["Sécurité"]
 profile: simple
 model: claude-haiku-5-5
 temperature: 0

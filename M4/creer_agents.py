@@ -12,6 +12,8 @@ from prismeai import PrismeAI
 
 load_dotenv()
 
+theme = "Sécurité"   # thème du module : son filtre dans l'Explorer de Secure Chat
+
 client = PrismeAI(
     bearer_token=os.environ["PRISMEAI_ACCESS_TOKEN"],
     base_url=os.environ["PRISMEAI_API_URL"],
@@ -89,6 +91,9 @@ for nom, protections in agents.items():
     # Add guardrails : agents.create les ignore, on les pose par un update
     agent = client.agents.update(agent["id"], guardrails=protections)
     print("  guardrails :", [g["id"] for g in agent.get("guardrails") or []])
+
+    # Thème : étiquette sur la carte (category) et filtre au-dessus de la grille (tags) dans l'Explorer de Secure Chat
+    client.agents.update(agent["id"], category=theme, tags=[theme])
 
     # Publish
     client.agents.publish(agent["id"])

@@ -2,6 +2,8 @@
 # Toutes les clés sauf « tools » sont passées telles quelles à client.agents.create / client.agents.update.
 name: M3_Démarches usagers_yml
 description: Répond aux habitants sur les démarches de la Ville de Marseille
+category: "Démarches"
+tags: ["Démarches"]
 profile: simple
 model: claude-haiku-5-5
 

@@ -12,6 +12,8 @@ from prismeai import PrismeAI
 
 load_dotenv()
 
+theme = "Démarches"   # thème du module : son filtre dans l'Explorer de Secure Chat
+
 client = PrismeAI(
     bearer_token=os.environ["PRISMEAI_ACCESS_TOKEN"],
     base_url=os.environ["PRISMEAI_API_URL"],
@@ -52,6 +54,9 @@ if agent is None:
     print("Agent créé :", agent["id"])
 else:
     print("Agent déjà existant :", agent["id"])
+
+# Thème : étiquette sur la carte (category) et filtre au-dessus de la grille (tags) dans l'Explorer de Secure Chat
+client.agents.update(agent["id"], category=theme, tags=[theme])
 
 # Publish
 client.agents.publish(agent["id"])

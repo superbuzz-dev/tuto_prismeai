@@ -3,6 +3,8 @@
 # comparer coût et qualité, puis revenir à Haiku.
 name: M10_Frais - Rédacteur_yml
 description: Rédige la réponse au salarié à partir de la décision de contrôle.
+category: "Rédaction"
+tags: ["Rédaction"]
 profile: simple
 model: claude-haiku-5-5
 temperature: 0.3

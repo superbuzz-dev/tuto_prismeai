@@ -1,6 +1,8 @@
 # Sous-agent 1/3 du processus "note de frais" (le prompt est dans AGENT.md)
 name: M6_Frais - Extracteur_yml
 description: Lit un justificatif de dépense (ticket, facture) et en extrait les informations clés.
+category: "Notes de frais"
+tags: ["Notes de frais"]
 profile: simple
 model: claude-haiku-5-5
 temperature: 0

@@ -3,6 +3,8 @@
 # Agent simple : pas de base de connaissances, pas d'outil ; le RAG, c'est M3.
 name: M2_Support Prisme.ai_yml
 description: "Expert Prisme.ai : répond aux questions fréquentes et renvoie vers la documentation officielle"
+category: "Support Prisme.ai"     # étiquette affichée sur la carte de l'agent (Explorer de Secure Chat)
+tags: ["Support Prisme.ai"]       # un filtre par tag au-dessus de la grille de l'Explorer : le thème du module
 profile: simple            # type « Répondeur » dans la console : FAQ, questions-réponses
 model: claude-haiku-5-5
 temperature: 0             # 0 = réponses stables ; plus haut = plus variées (voir README)

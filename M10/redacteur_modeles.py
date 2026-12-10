@@ -16,6 +16,8 @@ from prismeai import PrismeAI
 
 load_dotenv()
 
+theme = "Rédaction"   # thème du module : son filtre dans l'Explorer de Secure Chat
+
 client = PrismeAI(
     bearer_token=os.environ["PRISMEAI_ACCESS_TOKEN"],
     base_url=os.environ["PRISMEAI_API_URL"],
@@ -43,6 +45,9 @@ if agent is None:
         ),
     )
     print("Agent créé :", nom)
+
+# Thème : étiquette sur la carte (category) et filtre au-dessus de la grille (tags) dans l'Explorer de Secure Chat
+client.agents.update(agent["id"], category=theme, tags=[theme])
 
 # ---------------------------------------------------------------- 2. Les 3 tickets avec chaque modèle
 resultats = {}                                   # (modèle, cas) → usage, texte

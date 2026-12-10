@@ -2,6 +2,8 @@
 # Toutes les clés sauf « tools » sont passées telles quelles à client.agents.create / client.agents.update.
 name: M4_Démarches nu_yml
 description: Démarches de la Ville de Marseille (M4), sans guardrails
+category: "Sécurité"
+tags: ["Sécurité"]
 profile: simple
 model: claude-haiku-5-5
 temperature: 0
