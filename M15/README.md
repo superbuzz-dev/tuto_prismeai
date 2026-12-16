@@ -19,7 +19,19 @@ charge ensuite de l'embedding.
                  Storage, en tâche de fond : lecture → découpage → embeddings → index   (~10 s)
                    ▼
                  base M15_rag_redaction_code  ◄── outil base_equipe (file_search) du même agent
+                                              ◄── agent « M15_Consultation base équipe_code » (lecture seule)
 ```
+
+## Deux agents sur la même base
+
+| Agent | Outils | Pour qui |
+|---|---|---|
+| `M15_Rédacteur de documents_code` | `integrer_document` (écriture, accord demandé) + `base_equipe` (lecture) | les rédacteurs |
+| `M15_Consultation base équipe_code` | `base_equipe` (lecture) **seulement** | tous les autres |
+
+La lecture seule vient des **outils**, pas du prompt : sans outil d'écriture, l'agent ne peut rien verser, même
+si on le lui demande. Il répond alors qu'il est en lecture seule et renvoie vers le rédacteur. Pour réserver le
+rédacteur à quelques personnes, on règle ses droits d'accès (voir M7).
 
 ## Pourquoi un outil, et pas « juste » le chat
 
@@ -39,17 +51,38 @@ branché sur un webhook.
 | `automatisation/integrer.yml` | le webhook : contrôle des arguments → fichier Storage → document de la base |
 | `creer_webhook.py` | pousse le webhook dans le workspace (remplace `SLUG`, `NOM`, `BASE_ID`) |
 | `instructions.md` | le rôle de l'agent : rédiger, ne rien inventer, verser seulement sur demande |
-| `creer_agent.py` | l'agent, ses 2 outils, la politique `always_ask`, les suggestions, le thème |
+| `creer_agent.py` | l'agent rédacteur, ses 2 outils, la politique `always_ask`, les suggestions, le thème |
+| `lecture.md` | le rôle de l'agent en lecture seule : répondre depuis la base, citer la source, ne rien ajouter |
+| `creer_agent_lecture.py` | l'agent en lecture seule (un seul outil : `file_search` sur la base) |
 | `tester.py` | le scénario complet, sans intervention : les accords sont donnés par le script |
 
 ```bash
 python M15/creer_base.py
 python M15/creer_webhook.py
 python M15/creer_agent.py
-python M15/tester.py        # Bilan : 8 / 8 vérifications OK, 2 passages de suite (testé le 2026-12-16)
+python M15/creer_agent_lecture.py
+python M15/tester.py        # Bilan : 11 / 11 vérifications OK (testé le 2026-12-16)
 ```
 
 `tester.py` **vide la base** au départ : c'est une base d'exercice.
+
+## Variante tech2 : le module décrit dans des fichiers
+
+| Fichier | Rôle |
+|---|---|
+| `tech2/base.yml` | la base `M15_rag_redaction_yml` (vide) |
+| `tech2/webhook.yml` | le webhook `M15_integrer_document_yml` : quelle base, quel DSUL (celui de `automatisation/`, commun) |
+| `tech2/agents/redacteur/agent.yml` + `AGENT.md` | l'agent `M15_Rédacteur de documents_yml` : `tool_permissions`, `starters`, outil `function` désigné par `webhook:` (slug), outil `file_search` désigné par `base:` (nom) |
+| `tech2/agents/lecture/agent.yml` + `AGENT.md` | l'agent `M15_Consultation base équipe_yml` : un seul outil, `file_search` |
+| `tech2/deployer.py` | déploie base → webhook → agents ; relançable, ne crée rien en double |
+
+```bash
+python M15/tech2/deployer.py
+python M15/tester.py --yml  # Bilan : 11 / 11 vérifications OK (testé le 2026-12-16)
+```
+
+Dans `agent.yml`, les outils désignent la base et le webhook **par leur nom**, jamais par un id ou une URL :
+`deployer.py` remplace `base:` par `vector_store_id` et `webhook:` par l'`url` complète du webhook.
 
 ## Ce que vérifie le test
 
@@ -63,6 +96,9 @@ python M15/tester.py        # Bilan : 8 / 8 vérifications OK, 2 passages de sui
 | recherche dans la base | le chunk est retrouvé | score ~0,80 |
 | nouvelle conversation : « quel est le code wifi ? » | l'agent répond depuis la base et cite le document | ~2 s |
 | document long (README de M14, 1 100 mots) | l'agent réécrit les 1 100 mots dans l'appel d'outil | **~12-14 s** |
+| agent en lecture seule : ses outils | `base_equipe` seulement | |
+| lecture seule : « combien de places ? » | « 12 », avec la source | ~2 s |
+| lecture seule : « ajoute ce document » | il refuse, renvoie vers le rédacteur, la base est inchangée | ~2 s |
 
 ## Formats (vérifiés sur l'instance Alten, 2026-12-16)
 

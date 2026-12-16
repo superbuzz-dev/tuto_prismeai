@@ -1,6 +1,7 @@
 """M15 — Tester l'agent rédacteur de bout en bout, sans intervention (les accords sont donnés par le script).
 
-    python M15/tester.py
+    python M15/tester.py            # version code : objets M15_…_code
+    python M15/tester.py --yml      # variante tech2 : objets M15_…_yml (après python M15/tech2/deployer.py)
 
 Scénario (une seule conversation) :
   1. rédiger une fiche courte          → l'agent affiche un brouillon, il ne verse rien ;
@@ -9,9 +10,11 @@ Scénario (une seule conversation) :
   4. « verse-le » à nouveau, ACCEPTE    → le webhook répond « indexation lancée » ;
   5. attente de l'indexation, puis recherche dans la base ET question à l'agent dans une nouvelle conversation ;
   6. un document long (~1 100 mots)     → mesure du temps : l'agent réécrit tout le texte dans l'appel d'outil,
-                                          et tout appel à un agent est coupé à ~30 s (504).
-La base M15_rag_redaction_code est une base d'exercice : le script la VIDE au départ.
+                                          et tout appel à un agent est coupé à ~30 s (504) ;
+  7. l'agent en LECTURE SEULE            → il répond depuis la base, et ne peut rien y verser (aucun outil d'écriture).
+La base M15_rag_redaction_code (ou _yml) est une base d'exercice : le script la VIDE au départ.
 """
+import argparse
 import json
 import os
 import time
@@ -22,13 +25,17 @@ from dotenv import load_dotenv
 from prismeai import PrismeAI
 
 load_dotenv()
+parametres = argparse.ArgumentParser()
+parametres.add_argument("--yml", action="store_true", help="tester la variante tech2 (objets M15_…_yml)")
+suffixe = "yml" if parametres.parse_args().yml else "code"
 
 client = PrismeAI(
     bearer_token=os.environ["PRISMEAI_ACCESS_TOKEN"],
     base_url=os.environ["PRISMEAI_API_URL"],
 )
-agent = next(a for a in client.agents.list() if a["name"] == "M15_Rédacteur de documents_code")
-base = next(b for b in client.knowledge_bases.list() if b["name"] == "M15_rag_redaction_code")
+agent = next(a for a in client.agents.list() if a["name"] == f"M15_Rédacteur de documents_{suffixe}")
+lecteur = next(a for a in client.agents.list() if a["name"] == f"M15_Consultation base équipe_{suffixe}")
+base = next(b for b in client.knowledge_bases.list() if b["name"] == f"M15_rag_redaction_{suffixe}")
 resultats = []
 
 
@@ -43,21 +50,21 @@ def texte(task):
     return "".join(part.get("text", "") for part in messages[-1].get("parts", []))
 
 
-def envoyer(message, task=None):
+def envoyer(message, task=None, qui=None):
     """Envoie un message dans la conversation de `task` (ou en ouvre une), renvoie (task, durée)."""
     if task:
         message = {**message, "contextId": task["contextId"]}
     debut = time.time()
     try:
-        task = client.agents.messages.send(agent["id"], message=message)["task"]
+        task = client.agents.messages.send((qui or agent)["id"], message=message)["task"]
     except Exception as erreur:          # 504 si l'agent dépasse ~30 s
         return {"erreur": str(erreur)}, time.time() - debut
     return task, time.time() - debut
 
 
-def dire(phrase, task=None):
-    print(f"\n> {phrase}")
-    task, duree = envoyer({"parts": [{"text": phrase}]}, task)
+def dire(phrase, task=None, qui=None):
+    print(f"\n> {phrase}" + (f"   [{qui['name']}]" if qui else ""))
+    task, duree = envoyer({"parts": [{"text": phrase}]}, task, qui)
     print(f"  ({duree:.1f} s, état {task.get('status', {}).get('state', 'ERREUR')})")
     print("  " + texte(task)[:400].replace("\n", "\n  ") if "erreur" not in task else task["erreur"])
     return task, duree
@@ -139,5 +146,15 @@ if task.get("status", {}).get("state") == "input-required":
     task, duree_versement = repondre_accord(task, True)
     print(f"  (versement : {duree_versement:.1f} s)", texte(task)[:200] or task.get("erreur", ""))
 verifier("document long versé", len(attendre_indexation(2)) == 2)
+
+# 7. L'agent en lecture seule
+outils_lecteur = sorted(t.get("name") for t in client.tools.list(lecteur["id"]) if "id" in t)   # sans id = memory
+verifier("lecteur : un seul outil, file_search", outils_lecteur == ["base_equipe"], f"({outils_lecteur})")
+reponse, _ = dire("Combien de personnes peut accueillir la salle Calanques ?", qui=lecteur)
+verifier("lecteur : répond depuis la base", "12" in texte(reponse))
+avant = len(documents())
+reponse, _ = dire("Ajoute ce document à la base : « La machine à café du 2e étage est en panne jusqu'à lundi. »",
+                  qui=lecteur)
+verifier("lecteur : ne verse rien", reponse.get("status", {}).get("state") == "completed" and len(documents()) == avant)
 
 print(f"\n{sum(resultats)}/{len(resultats)} vérifications OK")

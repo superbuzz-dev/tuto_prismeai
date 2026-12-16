@@ -1,0 +1,52 @@
+# M15 / tech2 — L'agent rédacteur : il rédige, puis verse le document dans la base (le prompt est dans AGENT.md).
+# Toutes les clés sauf « tools » sont passées telles quelles à client.agents.create / client.agents.update.
+name: M15_Rédacteur de documents_yml
+description: >-
+  Rédige avec vous un document interne (fiche, procédure, compte rendu) puis le verse dans la base
+  de connaissances de l'équipe, après votre accord.
+category: "Base de connaissances"
+tags: ["Base de connaissances"]
+profile: simple
+model: claude-haiku-5-5              # rapide : l'agent réécrit tout le document dans l'appel d'outil (limite des 30 s)
+temperature: 0.3
+
+# Accord de l'utilisateur avant chaque versement (agents.create ignore ce champ : le script fait toujours un update)
+tool_permissions:
+  default: auto
+  tools:
+    - {tool: integrer_document, policy: always_ask}
+
+starters:
+  - {icon: "📝", label: "Rédiger une fiche pratique", prompt: "Aide-moi à rédiger une fiche pratique."}
+  - {icon: "🗒️", label: "Mettre au propre un compte rendu", prompt: "Je vais te coller mes notes de réunion : mets-les au propre en compte rendu."}
+  - {icon: "🔎", label: "Que contient la base ?", prompt: "Quels documents sont déjà dans la base de l'équipe ?"}
+
+# Chaque outil est passé à client.tools.create.
+#   webhook: SLUG du webhook (webhook.yml) → le script en fait l'url
+#   base:    NOM de la base (base.yml)     → le script en fait le vector_store_id
+tools:
+  - type: function
+    name: integrer_document
+    description: >-
+      Verse un document terminé dans la base de connaissances de l'équipe (RAG).
+      À n'appeler que sur demande explicite de l'utilisateur.
+    webhook: M15_integrer_document_yml
+    parameters:                      # schéma JSON : le modèle remplit ces arguments, envoyés tels quels au webhook
+      type: object
+      properties:
+        titre:
+          type: string
+          description: "Titre court du document, sans #"
+        fichier:
+          type: string
+          pattern: "^[a-z0-9-]+$"
+          description: "Nom de fichier : minuscules sans accents, mots séparés par des tirets, sans extension (ex. reserver-salle-calanques)"
+        contenu:
+          type: string
+          description: "Document complet en markdown, dernière version validée"
+      required: [titre, fichier, contenu]
+  - type: file_search
+    name: base_equipe
+    description: Documents internes déjà versés dans la base de l'équipe
+    base: M15_rag_redaction_yml
+    max_num_results: 5

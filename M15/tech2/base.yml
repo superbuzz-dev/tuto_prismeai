@@ -1,0 +1,8 @@
+# M15 / tech2 — Définition de la base de connaissances (vide : c'est l'agent rédacteur qui la remplit).
+# Toutes les clés sont passées telles quelles à client.knowledge_bases.create.
+name: M15_rag_redaction_yml
+description: Documents rédigés avec l'agent M15 et versés dans la base par lui (après accord de l'utilisateur)
+parser: unstructured                 # preset « Qualité » de la console
+chunking_strategy:
+  type: semantic
+  semantic: {min_tokens: 500, max_tokens: 2000}

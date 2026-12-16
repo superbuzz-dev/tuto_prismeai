@@ -1,0 +1,6 @@
+# M15 / tech2 — Le webhook qui verse un texte dans la base : quelle automatisation, sous quel nom, vers quelle base.
+# Pas de clé ni de secret : l'agent l'appelle au nom de l'utilisateur du chat (forwardWorkspaceAuth, voir le DSUL).
+slug: M15_integrer_document_yml                    # URL : {API}/workspaces/{WORKSPACE_ID}/webhooks/M15_integrer_document_yml
+name: M15_Intégrer un document dans la base_yml
+base: M15_rag_redaction_yml                        # NOM de la base (base.yml) : le script met son id à la place de BASE_ID
+automatisation: ../automatisation/integrer.yml     # le DSUL, commun avec la version code

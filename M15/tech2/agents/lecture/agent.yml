@@ -1,0 +1,21 @@
+# M15 / tech2 — L'agent en LECTURE SEULE sur la même base (le prompt est dans AGENT.md).
+# Lecture seule = un seul outil, file_search : sans outil d'écriture, il ne peut rien verser, quoi qu'on lui demande.
+# Toutes les clés sauf « tools » sont passées telles quelles à client.agents.create / client.agents.update.
+name: M15_Consultation base équipe_yml
+description: Répond à vos questions à partir des documents internes de l'équipe (consultation seule).
+category: "Base de connaissances"
+tags: ["Base de connaissances"]
+profile: simple
+model: claude-haiku-5-5
+temperature: 0
+
+starters:
+  - {icon: "🔎", label: "Que contient la base ?", prompt: "Quels documents contient la base de l'équipe ?"}
+  - {icon: "❓", label: "Poser une question", prompt: "Comment réserver une salle de réunion ?"}
+
+tools:
+  - type: file_search
+    name: base_equipe
+    description: "Documents internes de l'équipe : fiches pratiques, procédures, comptes rendus, notes"
+    base: M15_rag_redaction_yml      # NOM de la base (base.yml) : le script met son id dans vector_store_id
+    max_num_results: 5
