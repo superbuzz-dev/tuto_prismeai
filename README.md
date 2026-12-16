@@ -21,6 +21,7 @@ Un dossier par module ; chaque module se fait d'abord dans la console (A), puis 
 | [M12](M12/) | Même use case dans une page Builder (page → automatisation → webhook M11 → agent), hors plan |
 | [M13](M13/) | Bibliothèque de prompts : agent « atelier » (intention → prompt) + Prompt Library de la plateforme, hors plan |
 | [M14](M14/) | Aide au novice dans un agent : description, suggestions, fiche d'aide, skill, guide (base + page), exemples, sous-agent support, badges d'origine, hors plan |
+| [M15](M15/) | Agent rédacteur qui verse ses documents dans la base de connaissances (outil function → webhook → Storage), après accord de l'utilisateur, hors plan |
 
 ## Démarrage
 
@@ -61,6 +62,7 @@ deux champs de l'agent :
 | M11 | Finance |
 | M13 | Prompts |
 | M14 | Aide |
+| M15 | Base de connaissances |
 | bonus | App web |
 
 M0, M1, M9 et M12 ne créent pas d'agent (M12 réutilise celui de M11).

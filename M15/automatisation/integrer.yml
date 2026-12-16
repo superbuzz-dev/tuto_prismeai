@@ -1,0 +1,100 @@
+# M15 — Automatisation (webhook) : un texte rédigé par l'agent → un fichier Storage → un document de la base.
+#   POST {API}/workspaces/{WORKSPACE_ID}/webhooks/{slug}
+#   {"titre": "…", "fichier": "nom-sans-accents", "contenu": "… (markdown)"}
+#   → {"statut": "indexation lancée", "document_id", "fichier"}
+# Appelée par l'outil « function » de l'agent : le corps reçu = les arguments choisis par le modèle.
+# L'agent appelle le webhook AU NOM de l'utilisateur du chat : forwardWorkspaceAuth retransmet ce jeton
+# à Storage, donc on écrit dans la base avec les droits de l'utilisateur (pas de clé ni de secret).
+# creer_webhook.py remplace SLUG, NOM et BASE_ID avant de pousser l'automatisation.
+slug: SLUG
+name: NOM
+description: Reçoit un document rédigé par l'agent M15 et l'ajoute à la base M15_rag_redaction_code (indexation par la plateforme).
+arguments:
+  body:
+    type: object
+when:
+  endpoint: true
+do:
+  # 1. Il faut un titre et un contenu → sinon 400 (le modèle voit le message et peut se corriger)
+  - conditions:
+      '!{{body.titre}} || !{{body.fichier}} || !{{body.contenu}}':
+        - set:
+            name: $http
+            value:
+              status: 400
+              headers:
+                content-type: application/json
+        - set:
+            name: resultat
+            value:
+              erreur: DOCUMENT_INCOMPLET
+              message: 'Arguments attendus : {"titre": "…", "fichier": "…", "contenu": "…"}'
+        - break: {}
+  # 2. Le texte devient un fichier .md dans Storage (même appel que client.files.upload du SDK)
+  - fetch:
+      url: '{{global.apiUrl}}/workspaces/slug:storage/files'
+      method: POST
+      auth:
+        prismeai:
+          forwardWorkspaceAuth: true
+      multipart:
+        - fieldname: file
+          value: '{{body.contenu}}'
+          filename: '{{body.fichier}}.md'      # ASCII : Storage abîme les accents d'un nom de fichier
+          contentType: text/markdown
+        - fieldname: public
+          value: 'false'
+      outputMode: detailed_response
+      output: fichier
+  - conditions:
+      '{{fichier.status}} >= 400':
+        - set:
+            name: $http
+            value:
+              status: 502
+              headers:
+                content-type: application/json
+        - set:
+            name: resultat
+            value:
+              erreur: FICHIER_REFUSE
+              statut_storage: '{{fichier.status}}'
+              detail: '{{fichier.body}}'
+        - break: {}
+  # 3. Le fichier devient un document de la base (même appel que client.knowledge_bases.documents.add).
+  #    La plateforme fait le reste en tâche de fond : lecture, découpage, embeddings, index.
+  - fetch:
+      url: '{{global.apiUrl}}/workspaces/slug:storage/webhooks/v1/knowledge_bases/BASE_ID/documents'
+      method: POST
+      auth:
+        prismeai:
+          forwardWorkspaceAuth: true
+      body:
+        native_file_id: '{{fichier.body[0].id}}'
+        tags:
+          origine: agent_m15
+      outputMode: detailed_response
+      output: document
+  - conditions:
+      '{{document.status}} >= 400':
+        - set:
+            name: $http
+            value:
+              status: 502
+              headers:
+                content-type: application/json
+        - set:
+            name: resultat
+            value:
+              erreur: DOCUMENT_REFUSE
+              statut_storage: '{{document.status}}'
+              detail: '{{document.body}}'
+        - break: {}
+  # 4. On répond tout de suite : l'indexation prend ~10-30 s, l'agent n'a pas à l'attendre (limite des 30 s)
+  - set:
+      name: resultat
+      value:
+        statut: indexation lancée
+        document_id: '{{document.body.id}}'
+        fichier: '{{body.fichier}}.md'
+output: '{{resultat}}'
